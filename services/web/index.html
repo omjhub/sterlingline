@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SterlingLine Merchant Dashboard</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:880px;margin:2rem auto;padding:0 1rem;color:#1b2430}
+h1{color:#14365d;margin-bottom:.25rem}p.sub{margin-top:0;color:#5b6675}
+table{width:100%;border-collapse:collapse;margin:1rem 0}
+td,th{border-bottom:1px solid #dde2e8;padding:.45rem;text-align:left;font-size:.9rem}
+form{display:flex;gap:.5rem;flex-wrap:wrap}input,button{padding:.5rem;font-size:.95rem}
+button{background:#14365d;color:#fff;border:0;border-radius:4px;cursor:pointer}
+</style></head><body>
+<h1>SterlingLine</h1><p class="sub">Merchant dashboard</p>
+<h2>Accounts</h2><table id="acc"></table>
+<h2>New transfer</h2>
+<form id="f">
+<input name="from_account" placeholder="From (ACC001)" required>
+<input name="to_account" placeholder="To (ACC002)" required>
+<input name="amount_gbp" type="number" min="0.01" step="0.01" placeholder="Amount (GBP)" required>
+<input name="reference" placeholder="Reference" maxlength="18">
+<button>Send</button></form>
+<h2>Recent transfers</h2><table id="tx"></table>
+<script>
+const API = "/api/v1";
+const gbp = p => (p / 100).toLocaleString("en-GB", {style: "currency", currency: "GBP"});
+async function load() {
+  const a = await (await fetch(`${API}/accounts`)).json();
+  document.getElementById("acc").innerHTML = "<tr><th>ID</th><th>Owner</th><th>Balance</th></tr>" +
+    a.map(x => `<tr><td>${x.id}</td><td>${x.owner}</td><td>${gbp(x.balance_pence)}</td></tr>`).join("");
+  const t = await (await fetch(`${API}/transfers`)).json();
+  document.getElementById("tx").innerHTML = "<tr><th>From</th><th>To</th><th>Amount</th><th>Status</th><th>Reason</th></tr>" +
+    t.map(x => `<tr><td>${x.from_account}</td><td>${x.to_account}</td><td>${gbp(x.amount_pence)}</td><td>${x.status}</td><td>${x.reason || ""}</td></tr>`).join("");
+}
+document.getElementById("f").onsubmit = async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  await fetch(`${API}/transfers`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      from_account: d.from_account,
+      to_account: d.to_account,
+      amount_pence: Math.round(d.amount_gbp * 100),
+      reference: d.reference
+    })
+  });
+  e.target.reset();
+  setTimeout(load, 800);
+};
+load();
+setInterval(load, 3000);
+</script></body></html>
