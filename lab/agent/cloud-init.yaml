@@ -1,0 +1,25 @@
+#cloud-config
+# Definition of the self-hosted build agent VM (sterling-lab).
+# Rebuild with:
+#   multipass launch 24.04 --name sterling-lab --cpus 2 --memory 4G --disk 30G \
+#     --cloud-init lab/agent/cloud-init.yaml
+# Agent registration is done once by hand afterwards with a one-day PAT
+# (Agent Pools: Read & manage), then the PAT is revoked. See docs/runbooks.
+
+package_update: true
+package_upgrade: true
+
+packages:
+  - git
+  - python3
+  - python3-venv
+  - python3-pip
+  - jq
+  - unattended-upgrades
+
+# Security updates install automatically.
+write_files:
+  - path: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
