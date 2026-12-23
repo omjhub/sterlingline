@@ -10,13 +10,10 @@ resource "azuredevops_project" "sterlingline" {
   version_control    = "Git"
   work_item_template = var.azdo_process_name
 
-  features = {
-    boards       = "enabled"
-    pipelines    = "enabled"
-    repositories = "disabled"
-    testplans    = "disabled"
-    artifacts    = "enabled"
-  }
+  # Project services (Repos off, Test Plans off) are not managed here: the
+  # Feature Management API needs the vso.features scopes, which a custom-scoped
+  # PAT cannot be given in the Azure DevOps UI. They are set once by hand
+  # (Project settings, Overview, Azure DevOps services) and recorded in ADR-0001.
 
   lifecycle {
     # Deleting the project would delete every work item and pipeline run.
