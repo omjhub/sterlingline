@@ -47,6 +47,10 @@ Option 3.
 - Installing the Azure Pipelines and Azure Boards GitHub apps (a person must consent).
   The provider documents that a GitHub App service connection cannot be created by code;
   it is read with a data source.
+- Switching off Azure Repos and Test Plans for the project (Project settings, Overview,
+  Azure DevOps services). The provider sets these through the Feature Management API,
+  which needs vso.features scopes that a custom-scoped PAT cannot be given; a
+  full-access PAT was rejected as too broad.
 - Creating the short-lived Azure DevOps PAT and the HCP Terraform token used by Terraform,
   and the HCP Terraform organisation and workspace that hold the state.
 
