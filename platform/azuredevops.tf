@@ -82,6 +82,14 @@ resource "azuredevops_build_definition" "ci" {
       share_secrets = false
     }
   }
+
+  lifecycle {
+    # For YAML pipelines Azure DevOps keeps reporting "projectCollection" here;
+    # the effective scope is enforced by enforce_job_scope = true in
+    # azuredevops_project_pipeline_settings, so this field is ignored to avoid
+    # a permanent false difference in every plan.
+    ignore_changes = [job_authorization_scope]
+  }
 }
 
 # Authorise only this pipeline (not all pipelines) to use the agent pool and
