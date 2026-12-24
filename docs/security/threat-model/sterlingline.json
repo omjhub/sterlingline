@@ -1,0 +1,3646 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "SterlingLine v1.0.0",
+    "owner": "Omajuwa Okotie",
+    "description": "Threat model of the SterlingLine payments platform as received (v1.0.0): merchant API, transfer worker, merchant dashboard, PostgreSQL and Redis. Drawn as the system is today, not as it will be.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "diagrams": [
+      {
+        "version": "2.6.2",
+        "title": "Level 0: context",
+        "description": "SterlingLine and the people and systems it talks to",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "diagramType": "STRIDE",
+        "id": 0,
+        "cells": [
+          {
+            "position": {
+              "x": 450,
+              "y": 190
+            },
+            "size": {
+              "width": 300,
+              "height": 290
+            },
+            "attrs": {
+              "label": {
+                "text": "SterlingLine (in scope)"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "416625f0-9d6b-42f6-b338-ef9d257fad60",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "SterlingLine (in scope)",
+              "description": "Everything SterlingLine runs and is responsible for",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 520,
+              "y": 250
+            },
+            "size": {
+              "width": 160,
+              "height": 160
+            },
+            "attrs": {
+              "text": {
+                "text": "SterlingLine\npayments platform"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "283774e1-591c-4393-86e7-64e38fffaf48"
+                },
+                {
+                  "group": "right",
+                  "id": "41cb0a22-19d7-476e-b8d1-f19e650d4b99"
+                },
+                {
+                  "group": "bottom",
+                  "id": "ce7bc80c-91f7-4cff-aaf2-630e8b69f25a"
+                },
+                {
+                  "group": "left",
+                  "id": "26319c80-eca7-4329-b97b-df71885475a3"
+                }
+              ]
+            },
+            "id": "784e99ba-a89a-4c13-8051-5b0ff8b0df22",
+            "data": {
+              "name": "SterlingLine\npayments platform",
+              "description": "Merchant API, transfer worker and merchant dashboard (v1.0.0)",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 80,
+              "y": 120
+            },
+            "size": {
+              "width": 160,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Merchant"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "5cc97738-cc5d-4484-b2b5-8d9d5f13bf62"
+                },
+                {
+                  "group": "right",
+                  "id": "1f75db74-d12e-40a6-ad41-01e01bbf5afd"
+                },
+                {
+                  "group": "bottom",
+                  "id": "f607f8cc-c298-43ce-abee-5a18ee30e56e"
+                },
+                {
+                  "group": "left",
+                  "id": "c82ff24b-57ee-430e-9b86-0a0a26324c7b"
+                }
+              ]
+            },
+            "id": "ef3d6b5e-9f40-4eac-a047-3747fd347a05",
+            "data": {
+              "name": "Merchant",
+              "description": "Small business using the dashboard and the API to send payments",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 80,
+              "y": 420
+            },
+            "size": {
+              "width": 160,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Mobile wallet\ncustomer"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "59eb374f-3c02-4a0f-9c49-f9e549704d1a"
+                },
+                {
+                  "group": "right",
+                  "id": "aba83cc6-46ac-42a5-a634-63adaf7ceb15"
+                },
+                {
+                  "group": "bottom",
+                  "id": "5e3ed6fd-758d-4a77-bfe4-74f02041fb8d"
+                },
+                {
+                  "group": "left",
+                  "id": "54fed28e-7aa0-4ade-a57f-b699cf0fd682"
+                }
+              ]
+            },
+            "id": "db88bb77-30eb-4640-86b4-21603a792585",
+            "data": {
+              "name": "Mobile wallet\ncustomer",
+              "description": "Customer using the SterlingLine mobile wallet",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 520,
+              "y": 40
+            },
+            "size": {
+              "width": 160,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "SterlingLine\nengineer"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "f3d1ce8c-808d-4ac1-b7ce-6c29bc97ce98"
+                },
+                {
+                  "group": "right",
+                  "id": "49891732-4c3a-4d6a-b6a2-f360483eaa0a"
+                },
+                {
+                  "group": "bottom",
+                  "id": "6ec94650-a813-4ca8-b2e0-11f762f84700"
+                },
+                {
+                  "group": "left",
+                  "id": "74ff7dd1-2cdb-4281-af98-dc8665d2874c"
+                }
+              ]
+            },
+            "id": "89bf2735-3407-4e15-8b11-69dd63fa5dc7",
+            "data": {
+              "name": "SterlingLine\nengineer",
+              "description": "Releases by SSH today (no pipeline)",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 960,
+              "y": 120
+            },
+            "size": {
+              "width": 160,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Sponsor bank"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "13627be7-cd9d-43dc-8cfc-080f94f9bab3"
+                },
+                {
+                  "group": "right",
+                  "id": "ab172f64-0354-4633-88cb-38d17433bbc8"
+                },
+                {
+                  "group": "bottom",
+                  "id": "3139d4fc-d933-40e1-9547-0df9bf93df3d"
+                },
+                {
+                  "group": "left",
+                  "id": "2b67cd02-dd2f-431a-806e-7a690cc23f8b"
+                }
+              ]
+            },
+            "id": "eae55cfa-f974-4031-b72a-e67452e69e77",
+            "data": {
+              "name": "Sponsor bank",
+              "description": "Holds client money and settles payments; sets the security requirements",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 960,
+              "y": 420
+            },
+            "size": {
+              "width": 160,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "KYC provider"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "ca3cf020-b873-42df-b8ce-70e061dbfc05"
+                },
+                {
+                  "group": "right",
+                  "id": "5a2bddc8-6811-404c-b771-78f584e615d0"
+                },
+                {
+                  "group": "bottom",
+                  "id": "4dda39f4-45aa-4841-88b5-7f193dd3afcf"
+                },
+                {
+                  "group": "left",
+                  "id": "5ef1177c-d0a0-4063-907b-ce659725b6fe"
+                }
+              ]
+            },
+            "id": "c34aeedd-50bc-45a3-956d-245af124c77d",
+            "data": {
+              "name": "KYC provider",
+              "description": "Checks identity documents for new merchants",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Payments and dashboard (HTTP)",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Payments and dashboard (HTTP)",
+              "description": "Transfer requests, balances and transfer history",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTP",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "37bcd333-e874-46b4-9261-172f81d4b6d6",
+            "source": {
+              "cell": "ef3d6b5e-9f40-4eac-a047-3747fd347a05"
+            },
+            "target": {
+              "cell": "784e99ba-a89a-4c13-8051-5b0ff8b0df22"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Wallet API calls",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Wallet API calls",
+              "description": "Wallet sign-in and payments",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "eb358360-c9bf-4806-aae9-033f49fb5e3b",
+                  "threatId": "e908af18-974c-4fdc-a71e-afd33264c86e",
+                  "number": 3,
+                  "title": "T02 Wallet tokens read by a man-in-the-middle proxy on public Wi-Fi",
+                  "type": "Information disclosure",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "20",
+                  "description": "Wallet tokens read by a man-in-the-middle proxy on public Wi-Fi.\n\nLikelihood 4 x impact 5 = 20. Source: plan; incident 4.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "HTTPS only, HSTS, SPKI pinning with a backup pin. Requirement: SR-08, SR-14, SR-20. Phase 3."
+                }
+              ],
+              "isTrustBoundary": false
+            },
+            "id": "a6156f6e-6553-43e0-83f6-45f685a8c027",
+            "source": {
+              "cell": "db88bb77-30eb-4640-86b4-21603a792585"
+            },
+            "target": {
+              "cell": "784e99ba-a89a-4c13-8051-5b0ff8b0df22"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Manual SSH release",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Manual SSH release",
+              "description": "git pull and docker compose up on the server",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "SSH",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "317b784c-830e-4307-a506-afab2e57b554",
+            "source": {
+              "cell": "89bf2735-3407-4e15-8b11-69dd63fa5dc7"
+            },
+            "target": {
+              "cell": "784e99ba-a89a-4c13-8051-5b0ff8b0df22"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Settlement and reports",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Settlement and reports",
+              "description": "Instructions to move client money; daily reconciliation",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "d7402c09-c1b7-4296-9387-4fe5890f3869",
+            "source": {
+              "cell": "784e99ba-a89a-4c13-8051-5b0ff8b0df22"
+            },
+            "target": {
+              "cell": "eae55cfa-f974-4031-b72a-e67452e69e77"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "KYC documents and results",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "KYC documents and results",
+              "description": "Identity documents out, verification results back",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "05206697-96eb-4416-9b57-19bc0dcc1f31",
+                  "threatId": "2e91200e-8856-4f74-95ba-fe0ec090d404",
+                  "number": 6,
+                  "title": "T04 KYC identity documents exposed in publicly readable storage",
+                  "type": "Information disclosure",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "20",
+                  "description": "KYC identity documents exposed in publicly readable storage.\n\nLikelihood 4 x impact 5 = 20. Source: plan; incident 2.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "Storage defined in Terraform with Checkov and Conftest; private endpoints; daily drift detection. Requirement: SR-18. Phase 1."
+                }
+              ],
+              "isTrustBoundary": false
+            },
+            "id": "efc8660c-78e6-41cf-a36c-a44fc282d4f0",
+            "source": {
+              "cell": "784e99ba-a89a-4c13-8051-5b0ff8b0df22"
+            },
+            "target": {
+              "cell": "c34aeedd-50bc-45a3-956d-245af124c77d"
+            }
+          },
+          {
+            "position": {
+              "x": 760,
+              "y": 560
+            },
+            "size": {
+              "width": 420,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Level 0: context. SterlingLine as one box and who it talks to.\nWallet, sponsor bank and KYC flows come from the client brief;\nthey are not in the v1.0.0 codebase."
+              }
+            },
+            "visible": true,
+            "shape": "td-text-block",
+            "zIndex": 11,
+            "id": "267168ef-1c12-4d95-96a4-d937a8df9e3c",
+            "data": {
+              "type": "tm.Text",
+              "name": "Level 0: context. SterlingLine as one box and who it talks to.\nWallet, sponsor bank and KYC flows come from the client brief;\nthey are not in the v1.0.0 codebase.",
+              "hasOpenThreats": false
+            }
+          }
+        ]
+      },
+      {
+        "version": "2.6.2",
+        "title": "Level 1: inside v1.0.0",
+        "description": "Containers, stores, flows and trust boundaries of v1.0.0",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "diagramType": "STRIDE",
+        "id": 1,
+        "cells": [
+          {
+            "position": {
+              "x": 20,
+              "y": 60
+            },
+            "size": {
+              "width": 230,
+              "height": 580
+            },
+            "attrs": {
+              "label": {
+                "text": "Internet (untrusted)"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "a14b1d59-2e5b-4bd9-b00e-79e4a7b8523d",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Internet (untrusted)",
+              "description": "Anyone on the internet",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 330,
+              "y": 40
+            },
+            "size": {
+              "width": 500,
+              "height": 680
+            },
+            "attrs": {
+              "label": {
+                "text": "SterlingLine host (Docker network)"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "fcd7a4c4-e00a-44c5-8805-8c78d55b67f4",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "SterlingLine host (Docker network)",
+              "description": "Containers on one server; port 8000 and 8080 published",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 920,
+              "y": 150
+            },
+            "size": {
+              "width": 280,
+              "height": 420
+            },
+            "attrs": {
+              "label": {
+                "text": "Data tier"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "1110aa38-ff3f-40b5-ba98-86a1b8936bb2",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Data tier",
+              "description": "Database and queue; same host today, no network separation",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 50,
+              "y": 110
+            },
+            "size": {
+              "width": 160,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Merchant browser"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "e368ffe9-1a2a-465c-a9a7-3cfbcb81fa2a"
+                },
+                {
+                  "group": "right",
+                  "id": "4abdd927-1013-4870-99b6-72d039449350"
+                },
+                {
+                  "group": "bottom",
+                  "id": "46219ae5-c7a1-4860-ac6b-ccc18e4df319"
+                },
+                {
+                  "group": "left",
+                  "id": "29293776-283e-4956-a5c6-48296b271aa5"
+                }
+              ]
+            },
+            "id": "9f3b2caf-24cd-4164-a4ce-02ccaef5821e",
+            "data": {
+              "name": "Merchant browser",
+              "description": "Runs the dashboard page served by web",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 50,
+              "y": 310
+            },
+            "size": {
+              "width": 160,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "API client\n(merchant system\nor anyone)"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "02ef3200-8430-47a8-9a8b-5f4a3c125e8b"
+                },
+                {
+                  "group": "right",
+                  "id": "437db72d-0d85-4064-a4cb-dd67b6f2a52f"
+                },
+                {
+                  "group": "bottom",
+                  "id": "aa698141-8564-4756-86d1-4f25f380338c"
+                },
+                {
+                  "group": "left",
+                  "id": "a6ea1d3d-3657-4eb8-af62-a4268b448d57"
+                }
+              ]
+            },
+            "id": "a1ba5492-aef5-4814-b131-98d0f3af78b5",
+            "data": {
+              "name": "API client\n(merchant system\nor anyone)",
+              "description": "Calls the API directly on port 8000; no authentication exists",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "afd5382a-9230-4771-9a8d-ddd76aff909e",
+                  "threatId": "3583d2e1-443b-4b83-b60b-56a12a9163c9",
+                  "number": 29,
+                  "title": "T23 A merchant can deny sending a transfer, because no request is tied to an authenticated client identity",
+                  "type": "Repudiation",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "12",
+                  "description": "A merchant can deny sending a transfer, because no request is tied to an authenticated client identity.\n\nLikelihood 3 x impact 4 = 12. Source: analyst review.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "Client credentials per merchant; security event log with client ID. Requirement: SR-06, SR-09. Phase 1, 4."
+                }
+              ],
+              "hasOpenThreats": true,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 50,
+              "y": 520
+            },
+            "size": {
+              "width": 160,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Engineer"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "5685a6e9-ce13-4f70-ac3e-c5c0ab4decbb"
+                },
+                {
+                  "group": "right",
+                  "id": "38f905eb-e731-4ee7-9caf-d181fad0d663"
+                },
+                {
+                  "group": "bottom",
+                  "id": "77b188ac-5f30-4a3e-9364-b3ceefa64d0d"
+                },
+                {
+                  "group": "left",
+                  "id": "5c626a03-18c8-43ba-8c72-5ecf9ad1d520"
+                }
+              ]
+            },
+            "id": "99951c09-4bfb-4992-b323-80b4a86d1466",
+            "data": {
+              "name": "Engineer",
+              "description": "Releases by SSH",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 390,
+              "y": 100
+            },
+            "size": {
+              "width": 110,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "web\n(nginx)"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "ba544d07-2a1f-48e7-be0a-c5432eb27bf3"
+                },
+                {
+                  "group": "right",
+                  "id": "61e0e525-d955-4dd7-9c32-39279be6f943"
+                },
+                {
+                  "group": "bottom",
+                  "id": "3e16f1dd-bf5b-45d6-a4c0-35462b8cee15"
+                },
+                {
+                  "group": "left",
+                  "id": "170b802e-5dfa-4f13-a3d7-f45e23ce09ad"
+                }
+              ]
+            },
+            "id": "ee57ad3d-19b3-4302-b0df-8ba444a05c60",
+            "data": {
+              "name": "web\n(nginx)",
+              "description": "Serves index.html on :8080 and proxies /api/ to api:8000. Runs as root",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "a7055fa6-8576-4ed0-a2c6-ff992e22a3be",
+                  "threatId": "2c957195-f4e2-44ed-b872-ef9ebda3e58d",
+                  "number": 17,
+                  "title": "T13 A flaw in a container running as root on a full base image gives an attacker root on the host",
+                  "type": "Elevation of privilege",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "15",
+                  "description": "A flaw in a container running as root on a full base image gives an attacker root on the host.\n\nLikelihood 3 x impact 5 = 15. Source: plan; F05.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "Non-root, read-only filesystem, no capabilities, minimal images, Falco detections. Requirement: SR-23 (new). Phase 2."
+                },
+                {
+                  "id": "866d4d1d-f619-47da-9ad4-6fb24b7b80ea",
+                  "threatId": "298cee9d-ae3c-4bc5-92d1-e132acb75d19",
+                  "number": 26,
+                  "title": "T21 No security headers (HSTS, nosniff, Cache-Control: no-store), so pages can be downgraded, mis-sniffed or cached with merchant data",
+                  "type": "Information disclosure",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "9",
+                  "description": "No security headers (HSTS, nosniff, Cache-Control: no-store), so pages can be downgraded, mis-sniffed or cached with merchant data.\n\nLikelihood 3 x impact 3 = 9. Source: analyst review of nginx.conf.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "Set the headers in nginx; ZAP baseline scan in CI. Requirement: SR-14. Phase 1."
+                }
+              ],
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": true,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 640,
+              "y": 200
+            },
+            "size": {
+              "width": 110,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "api\n(FastAPI)"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "8fabaee1-d797-4ada-addd-609442cb068a"
+                },
+                {
+                  "group": "right",
+                  "id": "0beecae0-125b-43f6-ae0a-67078fb69ec1"
+                },
+                {
+                  "group": "bottom",
+                  "id": "4a3165ac-ffc5-4242-9cde-b4e5bec1b1f0"
+                },
+                {
+                  "group": "left",
+                  "id": "2752b5c2-48b2-4882-a23a-60af855d4bf1"
+                }
+              ]
+            },
+            "id": "4a5006cd-1ee0-482d-a8f5-6187a5572899",
+            "data": {
+              "name": "api\n(FastAPI)",
+              "description": "Accepts transfers, lists accounts and transfers. No auth. Port 8000 published to the host",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "2d5a1f77-98ca-45eb-acef-170822740b61",
+                  "threatId": "9a1220c2-0812-421f-b848-7b9b019d6eef",
+                  "number": 1,
+                  "title": "T01 Anyone can call POST /api/v1/transfers and move money from any account",
+                  "type": "Spoofing",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "25",
+                  "description": "Anyone can call POST /api/v1/transfers and move money from any account.\n\nLikelihood 5 x impact 5 = 25. Source: plan; proved in Step 3.1 (Screenshot 09).\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "OAuth 2.1 client credentials (Keycloak), account ownership check on every call. Requirement: SR-01, SR-09. Phase 1."
+                },
+                {
+                  "id": "44bd1f1d-355d-41dd-a006-45c697931c1b",
+                  "threatId": "5e3deeb8-f2ad-4a7a-94fb-f20701e5fe36",
+                  "number": 2,
+                  "title": "T01 Anyone can call POST /api/v1/transfers and move money from any account",
+                  "type": "Elevation of privilege",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "25",
+                  "description": "Anyone can call POST /api/v1/transfers and move money from any account.\n\nLikelihood 5 x impact 5 = 25. Source: plan; proved in Step 3.1 (Screenshot 09).\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "OAuth 2.1 client credentials (Keycloak), account ownership check on every call. Requirement: SR-01, SR-09. Phase 1."
+                },
+                {
+                  "id": "c2708b76-6dc4-46ed-a1c8-5a4ea363e725",
+                  "threatId": "583ad46e-ec3b-4fe0-9350-09970c9ca6a0",
+                  "number": 16,
+                  "title": "T12 /readyz returns raw exception text, revealing internal hostnames and database role names",
+                  "type": "Information disclosure",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "9",
+                  "description": "/readyz returns raw exception text, revealing internal hostnames and database role names.\n\nLikelihood 3 x impact 3 = 9. Source: plan; F11.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "Generic 503 body; detail to logs only. Requirement: SR-05. Phase 1."
+                },
+                {
+                  "id": "d9659352-f559-43a0-a78e-a4be492a1317",
+                  "threatId": "7b7e90d1-c6db-4ff1-8ae5-c15e4115c9bb",
+                  "number": 18,
+                  "title": "T15 GET /api/v1/accounts and GET /api/v1/transfers return every merchant's name, balance and payment history to anyone",
+                  "type": "Information disclosure",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "20",
+                  "description": "GET /api/v1/accounts and GET /api/v1/transfers return every merchant's name, balance and payment history to anyone.\n\nLikelihood 5 x impact 4 = 20. Source: AC-10.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "Authentication and ownership filtering on every read. Requirement: SR-01. Phase 1."
+                },
+                {
+                  "id": "1d902c18-fa7f-4f81-b4ac-8706e0554108",
+                  "threatId": "66d4c9fe-6407-49f9-ad75-acd92b122102",
+                  "number": 20,
+                  "title": "T17 An amount larger than BIGINT causes a 500 error instead of a 4xx, and shows how the service fails",
+                  "type": "Denial of service",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "8",
+                  "description": "An amount larger than BIGINT causes a 500 error instead of a 4xx, and shows how the service fails.\n\nLikelihood 4 x impact 2 = 8. Source: AC-11; F12.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "Upper bound in the request model; contract tests. Requirement: SR-03, SR-05. Phase 1."
+                },
+                {
+                  "id": "bbffd073-afb6-4c2c-a5e5-74c77b21ca1d",
+                  "threatId": "0d52eeae-c6cc-4daa-937e-011b1b402691",
+                  "number": 32,
+                  "title": "T25 Account and reference fields have no length limit (TEXT columns, free-text model), so huge strings fill the database and slow every dashboard that renders them every 3 seconds",
+                  "type": "Denial of service",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Low",
+                  "score": "6",
+                  "description": "Account and reference fields have no length limit (TEXT columns, free-text model), so huge strings fill the database and slow every dashboard that renders them every 3 seconds.\n\nLikelihood 3 x impact 2 = 6. Source: STRIDE GPT (Gemini).\nSTRIDE GPT (Gemini) finding, reviewed by OO.",
+                  "mitigation": "Length limits and the ACC-number allow list in the request model. Requirement: SR-03. Phase 1."
+                },
+                {
+                  "id": "83044200-6ec2-49aa-9d80-d8a15ad89a43",
+                  "threatId": "bd2653bd-8eb8-4ac7-a6cb-40a72e0f7cf2",
+                  "number": 33,
+                  "title": "T26 An attacker uses a published Starlette 0.41.3 advisory against the public API; impact depends on the advisory (check f03-pip-audit.md), made worse because the container runs as root",
+                  "type": "Denial of service",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "12",
+                  "description": "An attacker uses a published Starlette 0.41.3 advisory against the public API; impact depends on the advisory (check f03-pip-audit.md), made worse because the container runs as root.\n\nLikelihood 3 x impact 4 = 12. Source: STRIDE GPT (Gemini); its remote-code-execution claim reduced to what the advisories show.\nSTRIDE GPT (Gemini) finding, reviewed by OO.",
+                  "mitigation": "Upgrade FastAPI and Starlette; dependency scanning in CI; non-root containers. Requirement: SR-15, SR-23. Phase 1."
+                },
+                {
+                  "id": "7cefcb8b-19b5-4468-94a6-22435b9a5999",
+                  "threatId": "775632e6-cd39-42c3-978f-ce1a08c8bbce",
+                  "number": 34,
+                  "title": "T26 An attacker uses a published Starlette 0.41.3 advisory against the public API; impact depends on the advisory (check f03-pip-audit.md), made worse because the container runs as root",
+                  "type": "Elevation of privilege",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "12",
+                  "description": "An attacker uses a published Starlette 0.41.3 advisory against the public API; impact depends on the advisory (check f03-pip-audit.md), made worse because the container runs as root.\n\nLikelihood 3 x impact 4 = 12. Source: STRIDE GPT (Gemini); its remote-code-execution claim reduced to what the advisories show.\nSTRIDE GPT (Gemini) finding, reviewed by OO.",
+                  "mitigation": "Upgrade FastAPI and Starlette; dependency scanning in CI; non-root containers. Requirement: SR-15, SR-23. Phase 1."
+                }
+              ],
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 640,
+              "y": 430
+            },
+            "size": {
+              "width": 110,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "worker"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "b333105c-78c9-423b-bb9b-baa5128bfd8e"
+                },
+                {
+                  "group": "right",
+                  "id": "f87502f7-06c6-4165-b159-8cc357a31804"
+                },
+                {
+                  "group": "bottom",
+                  "id": "a4212bb3-6718-45f0-9a80-225258e77388"
+                },
+                {
+                  "group": "left",
+                  "id": "f1410125-d08d-4afa-9553-0045565db02a"
+                }
+              ]
+            },
+            "id": "10fad0cf-64df-46b6-84de-4a0b6e0d1129",
+            "data": {
+              "name": "worker",
+              "description": "Pops transfer IDs, runs the fraud check, debits and credits in one DB transaction",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "71140999-4938-4659-8a37-fff37c9ff6a9",
+                  "threatId": "74b50cdb-7487-4cb2-bf6a-632dcc7bfad6",
+                  "number": 10,
+                  "title": "T08 A bad fraud rule (v2 flags every amount divisible by 8) blocks about 12.5% of genuine payments when switched on",
+                  "type": "Denial of service",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "12",
+                  "description": "A bad fraud rule (v2 flags every amount divisible by 8) blocks about 12.5% of genuine payments when switched on.\n\nLikelihood 3 x impact 4 = 12. Source: plan; incident 5; F13.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "Feature flags, canary release watching the block rate, automatic rollback. Requirement: SR-24 (new). Phase 5."
+                },
+                {
+                  "id": "2a495ef7-077c-4c93-b2e9-b4e587d181ab",
+                  "threatId": "3cc4c6c1-fd0f-48d9-a34a-3c8d279d3329",
+                  "number": 30,
+                  "title": "T24 Once more than one worker runs, two opposite transfers (A to B, B to A) lock the accounts in different orders and deadlock; PostgreSQL aborts one, and because BRPOP already removed it, that transfer is lost",
+                  "type": "Denial of service",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "8",
+                  "description": "Once more than one worker runs, two opposite transfers (A to B, B to A) lock the accounts in different orders and deadlock; PostgreSQL aborts one, and because BRPOP already removed it, that transfer is lost.\n\nLikelihood 2 x impact 4 = 8. Source: STRIDE GPT (Gemini); not possible in v1.0.0, which runs one worker.\nSTRIDE GPT (Gemini) finding, reviewed by OO.",
+                  "mitigation": "Lock accounts in a fixed order (sorted IDs); Redis Streams with acknowledgement so an aborted transfer is retried. Requirement: SR-12, SR-13. Phase 1."
+                },
+                {
+                  "id": "f47f91d3-3377-4557-933e-60f09719c762",
+                  "threatId": "c375866f-fe0a-4ca9-bc30-4efacb914c29",
+                  "number": 31,
+                  "title": "T24 Once more than one worker runs, two opposite transfers (A to B, B to A) lock the accounts in different orders and deadlock; PostgreSQL aborts one, and because BRPOP already removed it, that transfer is lost",
+                  "type": "Repudiation",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "8",
+                  "description": "Once more than one worker runs, two opposite transfers (A to B, B to A) lock the accounts in different orders and deadlock; PostgreSQL aborts one, and because BRPOP already removed it, that transfer is lost.\n\nLikelihood 2 x impact 4 = 8. Source: STRIDE GPT (Gemini); not possible in v1.0.0, which runs one worker.\nSTRIDE GPT (Gemini) finding, reviewed by OO.",
+                  "mitigation": "Lock accounts in a fixed order (sorted IDs); Redis Streams with acknowledgement so an aborted transfer is retried. Requirement: SR-12, SR-13. Phase 1."
+                }
+              ],
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 390,
+              "y": 450
+            },
+            "size": {
+              "width": 110,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "Docker host\n(compose)"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "394886eb-f5f3-4403-b1bb-0426ab2dc7ec"
+                },
+                {
+                  "group": "right",
+                  "id": "eab68235-9963-4378-8312-ca19977fa90a"
+                },
+                {
+                  "group": "bottom",
+                  "id": "68a3f2c2-f323-4e46-b609-23dd42b57817"
+                },
+                {
+                  "group": "left",
+                  "id": "54f1ca45-15df-4d24-a1fa-7c4ffb0e8400"
+                }
+              ]
+            },
+            "id": "bf16b3bc-6620-4b77-be40-2881f1816db6",
+            "data": {
+              "name": "Docker host\n(compose)",
+              "description": "Server running all containers; changed by hand over SSH",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "ef1f1043-0d3d-490a-9b39-488ca1b77294",
+                  "threatId": "fb68d659-84ed-4497-ab2f-5a210d3eb4a2",
+                  "number": 9,
+                  "title": "T07 A hijacked dependency or base image enters the build, because nothing is locked, hashed or pinned by digest",
+                  "type": "Tampering",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "25",
+                  "description": "A hijacked dependency or base image enters the build, because nothing is locked, hashed or pinned by digest.\n\nLikelihood 5 x impact 5 = 25. Source: plan; incident 3; F03, F04.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "Hashed lockfiles, digest pins, SCA in CI, SBOM, signing, Kyverno verify at deploy. Requirement: SR-15, SR-17. Phase 1, 2."
+                }
+              ],
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 620,
+              "y": 610
+            },
+            "size": {
+              "width": 160,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Config\n(compose, .env,\ncode defaults)"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 1.5
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 1.5
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "a2134865-4418-4a8d-863e-2c768c0288a4"
+                },
+                {
+                  "group": "right",
+                  "id": "ceaf1e53-3277-455c-94f9-01adbf89f07f"
+                },
+                {
+                  "group": "bottom",
+                  "id": "ca61ca99-d9bc-4cd5-be1f-2267a0d32810"
+                },
+                {
+                  "group": "left",
+                  "id": "6b154c0b-00c7-4c7b-af7e-51056c0ff9c6"
+                }
+              ]
+            },
+            "id": "fc7e7f0f-5b1f-4ce0-ab42-3a157afd4d0a",
+            "data": {
+              "name": "Config\n(compose, .env,\ncode defaults)",
+              "description": "Database password in plain text (F06)",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "821464fd-2700-413b-b244-49f10f13c147",
+                  "threatId": "f5b53788-7c09-4697-8c79-ba02faec5868",
+                  "number": 23,
+                  "title": "T19 The database password is in the repository and repeated as code defaults, so anyone with the code can reach the database",
+                  "type": "Information disclosure",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "20",
+                  "description": "The database password is in the repository and repeated as code defaults, so anyone with the code can reach the database.\n\nLikelihood 4 x impact 5 = 20. Source: AC-14; F06.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "Secrets from OpenBao and Key Vault, no defaults in code, rotate the exposed password. Requirement: SR-07. Phase 3."
+                }
+              ],
+              "hasOpenThreats": true,
+              "isALog": false,
+              "storesCredentials": true,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 980,
+              "y": 200
+            },
+            "size": {
+              "width": 160,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "PostgreSQL\n(accounts,\ntransfers)"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 1.5
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 1.5
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "2834566d-96f5-4113-95d1-9872e77b7681"
+                },
+                {
+                  "group": "right",
+                  "id": "42412896-ec44-45f4-bd4d-babad8fce983"
+                },
+                {
+                  "group": "bottom",
+                  "id": "4da70445-9db4-486c-9be6-271766a1b436"
+                },
+                {
+                  "group": "left",
+                  "id": "43b53d5a-3694-4ab1-825b-b354c52ccbcf"
+                }
+              ]
+            },
+            "id": "01843764-0bb9-4303-9fa8-b81cfebbfcd1",
+            "data": {
+              "name": "PostgreSQL\n(accounts,\ntransfers)",
+              "description": "Merchant names, balances, transfer history. Not encrypted in transit",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "74bd6c43-b5fd-410b-8fe4-eb585a4845ad",
+                  "threatId": "9eb092fb-2795-4daf-b894-f25d1d768ca5",
+                  "number": 24,
+                  "title": "T20 Anyone with the database password can change balances directly as the database superuser (the app logs in as the bootstrap user), and no audit trail records it",
+                  "type": "Tampering",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "15",
+                  "description": "Anyone with the database password can change balances directly as the database superuser (the app logs in as the bootstrap user), and no audit trail records it.\n\nLikelihood 3 x impact 5 = 15. Source: analyst review; superuser detail from STRIDE GPT.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "Separate least-privilege DB roles for api and worker, database audit logging, balance reconciliation. Requirement: SR-06, SR-07. Phase 3, 4."
+                },
+                {
+                  "id": "d2594499-bb0c-44c6-b6dd-d0c02fe2ccea",
+                  "threatId": "183fa07f-486a-42c7-814e-6fd92d8eabee",
+                  "number": 25,
+                  "title": "T20 Anyone with the database password can change balances directly as the database superuser (the app logs in as the bootstrap user), and no audit trail records it",
+                  "type": "Repudiation",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "15",
+                  "description": "Anyone with the database password can change balances directly as the database superuser (the app logs in as the bootstrap user), and no audit trail records it.\n\nLikelihood 3 x impact 5 = 15. Source: analyst review; superuser detail from STRIDE GPT.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "Separate least-privilege DB roles for api and worker, database audit logging, balance reconciliation. Requirement: SR-06, SR-07. Phase 3, 4."
+                }
+              ],
+              "hasOpenThreats": true,
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 980,
+              "y": 450
+            },
+            "size": {
+              "width": 160,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Redis\n(transfer queue)"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 1.5
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 1.5
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "bcbcd642-861b-4260-9e78-a8eeb67f940a"
+                },
+                {
+                  "group": "right",
+                  "id": "7c16f128-e172-40e4-aae7-8147829658b0"
+                },
+                {
+                  "group": "bottom",
+                  "id": "e86bd23a-c234-48a9-96e2-17ce31a28f27"
+                },
+                {
+                  "group": "left",
+                  "id": "dd7e1d1b-dcf0-4c75-adca-506843764808"
+                }
+              ]
+            },
+            "id": "661b6cf2-b0a2-4d9c-8ddd-2d5ce11e4524",
+            "data": {
+              "name": "Redis\n(transfer queue)",
+              "description": "List of pending transfer IDs; BRPOP removes items before they are processed (F10)",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "f870fc75-dd8b-4745-ba41-21b7483aff69",
+                  "threatId": "60831481-f777-4353-824a-1a8f73f5ed7d",
+                  "number": 21,
+                  "title": "T18 Redis has no authentication, so anything on the network can add, remove or reorder queued transfers",
+                  "type": "Tampering",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "12",
+                  "description": "Redis has no authentication, so anything on the network can add, remove or reorder queued transfers.\n\nLikelihood 3 x impact 4 = 12. Source: analyst review of docker-compose.yml.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "Redis AUTH with per-service ACLs, network policy so only api and worker can reach it, TLS. Requirement: SR-07, SR-08. Phase 3."
+                },
+                {
+                  "id": "3b748497-4a2a-4962-a029-b73b4d44cb64",
+                  "threatId": "b3e4c29d-9588-4526-a6c2-026f0726e90e",
+                  "number": 22,
+                  "title": "T18 Redis has no authentication, so anything on the network can add, remove or reorder queued transfers",
+                  "type": "Spoofing",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "12",
+                  "description": "Redis has no authentication, so anything on the network can add, remove or reorder queued transfers.\n\nLikelihood 3 x impact 4 = 12. Source: analyst review of docker-compose.yml.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "Redis AUTH with per-service ACLs, network policy so only api and worker can reach it, TLS. Requirement: SR-07, SR-08. Phase 3."
+                }
+              ],
+              "hasOpenThreats": true,
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Dashboard and transfer form (HTTP :8080)",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Dashboard and transfer form (HTTP :8080)",
+              "description": "Page load and form posts",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTP",
+              "threats": [
+                {
+                  "id": "3a920b9a-a8d6-4fb2-b6fb-2e552afbef18",
+                  "threatId": "3f5976e8-651c-40f4-ae12-ddc9b16dae44",
+                  "number": 27,
+                  "title": "T22 The dashboard is served over plain HTTP on the public internet, so traffic can be read and the page changed in transit",
+                  "type": "Information disclosure",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "12",
+                  "description": "The dashboard is served over plain HTTP on the public internet, so traffic can be read and the page changed in transit.\n\nLikelihood 3 x impact 4 = 12. Source: F07.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "TLS 1.2+ at the gateway with cert-manager; HSTS. Requirement: SR-08, SR-14. Phase 3."
+                },
+                {
+                  "id": "e4078797-dd40-4727-9812-afafd5435487",
+                  "threatId": "ed13db87-3940-42ef-9bcd-59f45423ee49",
+                  "number": 28,
+                  "title": "T22 The dashboard is served over plain HTTP on the public internet, so traffic can be read and the page changed in transit",
+                  "type": "Tampering",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "12",
+                  "description": "The dashboard is served over plain HTTP on the public internet, so traffic can be read and the page changed in transit.\n\nLikelihood 3 x impact 4 = 12. Source: F07.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "TLS 1.2+ at the gateway with cert-manager; HSTS. Requirement: SR-08, SR-14. Phase 3."
+                }
+              ],
+              "isTrustBoundary": false
+            },
+            "id": "0c811e01-1ea8-4435-86ac-d79deeffbc8a",
+            "source": {
+              "cell": "9f3b2caf-24cd-4164-a4ce-02ccaef5821e"
+            },
+            "target": {
+              "cell": "ee57ad3d-19b3-4302-b0df-8ba444a05c60"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Page and transfer list",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Page and transfer list",
+              "description": "HTML/JS; transfer fields inserted with innerHTML (F02)",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTP",
+              "threats": [
+                {
+                  "id": "8e35fb68-c0a1-4260-9f9c-d02365b2e6a5",
+                  "threatId": "e711a13c-9f41-4055-a665-c78a1149d536",
+                  "number": 7,
+                  "title": "T05 Script stored in a transfer field runs in other merchants' browsers and can steal their sessions",
+                  "type": "Tampering",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "16",
+                  "description": "Script stored in a transfer field runs in other merchants' browsers and can steal their sessions.\n\nLikelihood 4 x impact 4 = 16. Source: plan; proved in Step 3.1 (Screenshot 10).\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "Output encoding with textContent, account ID allow list, strict CSP. Requirement: SR-02, SR-03. Phase 1."
+                },
+                {
+                  "id": "fb5bd61a-a2f4-477d-97f2-18e42edefeb5",
+                  "threatId": "9f6eb551-6eb8-4693-b03d-bdf4f63829fd",
+                  "number": 8,
+                  "title": "T05 Script stored in a transfer field runs in other merchants' browsers and can steal their sessions",
+                  "type": "Information disclosure",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "16",
+                  "description": "Script stored in a transfer field runs in other merchants' browsers and can steal their sessions.\n\nLikelihood 4 x impact 4 = 16. Source: plan; proved in Step 3.1 (Screenshot 10).\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "Output encoding with textContent, account ID allow list, strict CSP. Requirement: SR-02, SR-03. Phase 1."
+                }
+              ],
+              "isTrustBoundary": false
+            },
+            "id": "f424dddc-8f26-46bd-b259-26a10806f5b4",
+            "source": {
+              "cell": "ee57ad3d-19b3-4302-b0df-8ba444a05c60"
+            },
+            "target": {
+              "cell": "9f3b2caf-24cd-4164-a4ce-02ccaef5821e"
+            },
+            "vertices": [
+              {
+                "x": 300,
+                "y": 230
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "/api/v1 calls (HTTP :8000, no auth)",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "/api/v1 calls (HTTP :8000, no auth)",
+              "description": "POST /transfers, GET /accounts, GET /transfers (F01)",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTP",
+              "threats": [
+                {
+                  "id": "329347a0-9812-4411-8226-408151f4abda",
+                  "threatId": "b16eb841-9ce6-4819-8e9b-b7149a9272a0",
+                  "number": 13,
+                  "title": "T10 A transfer flood or salary-day spike exhausts the API, and the unbounded Redis queue grows until it runs out of memory",
+                  "type": "Denial of service",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "12",
+                  "description": "A transfer flood or salary-day spike exhausts the API, and the unbounded Redis queue grows until it runs out of memory.\n\nLikelihood 4 x impact 3 = 12. Source: plan; loadtest/salary-day.js; Redis memory point from STRIDE GPT.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "Rate limits at the gateway, autoscaling, queue length limit and back-pressure. Requirement: SR-11. Phase 3, 4."
+                },
+                {
+                  "id": "d5f29910-1208-479f-ac96-d9150dd1cb9f",
+                  "threatId": "10d30608-c1c4-4a0d-a522-9fd728a9b05d",
+                  "number": 19,
+                  "title": "T16 A captured transfer request is replayed and pays out twice, because there is no idempotency key",
+                  "type": "Tampering",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "16",
+                  "description": "A captured transfer request is replayed and pays out twice, because there is no idempotency key.\n\nLikelihood 4 x impact 4 = 16. Source: AC-03.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "Idempotency key per transfer, stored and checked server-side. Requirement: SR-04. Phase 1."
+                }
+              ],
+              "isTrustBoundary": false
+            },
+            "id": "13124d78-6b45-4140-9122-fc8b892f71d8",
+            "source": {
+              "cell": "a1ba5492-aef5-4814-b131-98d0f3af78b5"
+            },
+            "target": {
+              "cell": "4a5006cd-1ee0-482d-a8f5-6187a5572899"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Proxied /api/v1 calls",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Proxied /api/v1 calls",
+              "description": "nginx forwards the browser's API calls",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "98a06892-a30f-4b9d-b2de-889ce0949590",
+            "source": {
+              "cell": "ee57ad3d-19b3-4302-b0df-8ba444a05c60"
+            },
+            "target": {
+              "cell": "4a5006cd-1ee0-482d-a8f5-6187a5572899"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Insert transfer, read accounts (SQL)",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Insert transfer, read accounts (SQL)",
+              "description": "Plain TCP, password auth",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [
+                {
+                  "id": "241b896f-57be-4617-95ea-140d00286c87",
+                  "threatId": "007409b4-0256-4045-bccd-b1f20cbac195",
+                  "number": 11,
+                  "title": "T09 Plain-text traffic between services can be read or changed inside the network",
+                  "type": "Information disclosure",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "15",
+                  "description": "Plain-text traffic between services can be read or changed inside the network.\n\nLikelihood 3 x impact 5 = 15. Source: plan; F07.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "mTLS between services (Istio ambient), TLS to PostgreSQL and Redis. Requirement: SR-08. Phase 3."
+                },
+                {
+                  "id": "aa710795-4e60-447f-8b3d-c15f72173df7",
+                  "threatId": "44267f41-ba85-4de9-bfe0-da6e7a10e9f8",
+                  "number": 12,
+                  "title": "T09 Plain-text traffic between services can be read or changed inside the network",
+                  "type": "Tampering",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "15",
+                  "description": "Plain-text traffic between services can be read or changed inside the network.\n\nLikelihood 3 x impact 5 = 15. Source: plan; F07.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "mTLS between services (Istio ambient), TLS to PostgreSQL and Redis. Requirement: SR-08. Phase 3."
+                }
+              ],
+              "isTrustBoundary": false
+            },
+            "id": "79f2f9d2-d7b3-4f4e-9fe5-015093d58307",
+            "source": {
+              "cell": "4a5006cd-1ee0-482d-a8f5-6187a5572899"
+            },
+            "target": {
+              "cell": "01843764-0bb9-4303-9fa8-b81cfebbfcd1"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Enqueue transfer ID",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Enqueue transfer ID",
+              "description": "LPUSH, no auth",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Redis",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "ea10f8ac-e5a9-4172-9298-a5c37f380383",
+            "source": {
+              "cell": "4a5006cd-1ee0-482d-a8f5-6187a5572899"
+            },
+            "target": {
+              "cell": "661b6cf2-b0a2-4d9c-8ddd-2d5ce11e4524"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Pop transfer ID",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Pop transfer ID",
+              "description": "BRPOP; item gone before commit (F10)",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "Redis",
+              "threats": [
+                {
+                  "id": "f29765f2-698c-40a3-94f2-5ddb9df5cfb1",
+                  "threatId": "be924014-c92c-4166-94c1-8c3a381a0380",
+                  "number": 14,
+                  "title": "T11 A transfer is lost if the worker stops after BRPOP removes it and before it commits, with no record it existed in the queue",
+                  "type": "Repudiation",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "12",
+                  "description": "A transfer is lost if the worker stops after BRPOP removes it and before it commits, with no record it existed in the queue.\n\nLikelihood 3 x impact 4 = 12. Source: plan; F10.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "Redis Streams with acknowledgement, reconciliation of stuck PENDING transfers, audit log. Requirement: SR-13, SR-06. Phase 1."
+                },
+                {
+                  "id": "24f1e950-7883-48dd-9e96-0e6d7223e612",
+                  "threatId": "6cc5dc80-02ea-42af-ac2c-8cb91e7d72f4",
+                  "number": 15,
+                  "title": "T11 A transfer is lost if the worker stops after BRPOP removes it and before it commits, with no record it existed in the queue",
+                  "type": "Denial of service",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "12",
+                  "description": "A transfer is lost if the worker stops after BRPOP removes it and before it commits, with no record it existed in the queue.\n\nLikelihood 3 x impact 4 = 12. Source: plan; F10.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "Redis Streams with acknowledgement, reconciliation of stuck PENDING transfers, audit log. Requirement: SR-13, SR-06. Phase 1."
+                }
+              ],
+              "isTrustBoundary": false
+            },
+            "id": "8c166b9b-98f6-477f-a5be-50d9bdebc8fe",
+            "source": {
+              "cell": "661b6cf2-b0a2-4d9c-8ddd-2d5ce11e4524"
+            },
+            "target": {
+              "cell": "10fad0cf-64df-46b6-84de-4a0b6e0d1129"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Lock, debit, credit, set status",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Lock, debit, credit, set status",
+              "description": "SELECT ... FOR UPDATE in one transaction",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "28fc67ef-41f2-436b-9433-92fc49f792b9",
+            "source": {
+              "cell": "10fad0cf-64df-46b6-84de-4a0b6e0d1129"
+            },
+            "target": {
+              "cell": "01843764-0bb9-4303-9fa8-b81cfebbfcd1"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Manual SSH release",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Manual SSH release",
+              "description": "No pipeline, no record of what is live (F08)",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "SSH",
+              "threats": [
+                {
+                  "id": "39167c09-acac-4d09-ae8a-a33821ea1d74",
+                  "threatId": "10a5cec5-0be7-4cd0-8918-c3fbbfa0efbe",
+                  "number": 4,
+                  "title": "T03 An unreviewed manual SSH release changes production, and nothing records who changed what",
+                  "type": "Tampering",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "20",
+                  "description": "An unreviewed manual SSH release changes production, and nothing records who changed what.\n\nLikelihood 4 x impact 5 = 20. Source: plan; incident 1; F08.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "Azure Pipelines, GitOps with Argo CD, signed commits, main ruleset. Requirement: SR-16. Phase 0, 3."
+                },
+                {
+                  "id": "921700eb-cbfd-47a2-bccb-484d41b0cb5d",
+                  "threatId": "5907e1e2-620a-4da6-8bdf-dd1a7528b2c8",
+                  "number": 5,
+                  "title": "T03 An unreviewed manual SSH release changes production, and nothing records who changed what",
+                  "type": "Repudiation",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "20",
+                  "description": "An unreviewed manual SSH release changes production, and nothing records who changed what.\n\nLikelihood 4 x impact 5 = 20. Source: plan; incident 1; F08.\nAI-drafted (Claude), reviewed by OO.",
+                  "mitigation": "Azure Pipelines, GitOps with Argo CD, signed commits, main ruleset. Requirement: SR-16. Phase 0, 3."
+                }
+              ],
+              "isTrustBoundary": false
+            },
+            "id": "2e6d3498-7ca2-41a8-9c1b-0eb080e4e0a4",
+            "source": {
+              "cell": "99951c09-4bfb-4992-b323-80b4a86d1466"
+            },
+            "target": {
+              "cell": "bf16b3bc-6620-4b77-be40-2881f1816db6"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "DB password",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "DB password",
+              "description": "Read at start-up",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "d969d801-c9ef-428b-b0a4-4ed2167e86c4",
+            "source": {
+              "cell": "fc7e7f0f-5b1f-4ce0-ab42-3a157afd4d0a"
+            },
+            "target": {
+              "cell": "4a5006cd-1ee0-482d-a8f5-6187a5572899"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "DB password",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "DB password",
+              "description": "Read at start-up",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "7d50d711-7f10-45f8-a014-440117622a8d",
+            "source": {
+              "cell": "fc7e7f0f-5b1f-4ce0-ab42-3a157afd4d0a"
+            },
+            "target": {
+              "cell": "10fad0cf-64df-46b6-84de-4a0b6e0d1129"
+            }
+          },
+          {
+            "position": {
+              "x": 860,
+              "y": 640
+            },
+            "size": {
+              "width": 340,
+              "height": 40
+            },
+            "attrs": {
+              "text": {
+                "text": "Level 1: SterlingLine v1.0.0 as it is today."
+              }
+            },
+            "visible": true,
+            "shape": "td-text-block",
+            "zIndex": 11,
+            "id": "8222ada7-01c0-4956-8d3d-104ca9072eb5",
+            "data": {
+              "type": "tm.Text",
+              "name": "Level 1: SterlingLine v1.0.0 as it is today.",
+              "hasOpenThreats": false
+            }
+          }
+        ]
+      }
+    ],
+    "diagramTop": 2,
+    "reviewer": "",
+    "threatTop": 34
+  }
+}

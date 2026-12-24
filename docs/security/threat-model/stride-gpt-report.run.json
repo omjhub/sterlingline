@@ -1,0 +1,46 @@
+{
+  "stride_gpt_version": "0.21.0",
+  "python_version": "3.12.16",
+  "started_at": "2026-12-24T05:56:40.055896Z",
+  "finished_at": "2026-12-24T06:04:54.470076Z",
+  "architect": {
+    "provider": "Google AI API",
+    "model_name": "gemini-3.8-flash"
+  },
+  "worker": {
+    "provider": "Google AI API",
+    "model_name": "gemini-3.8-flash"
+  },
+  "detected_app_type": "web",
+  "app_type_source": "default",
+  "target_path": "docs/security/threat-model/stride-gpt-input.md",
+  "target_git_sha": null,
+  "config_hash": "22c263ec67d62f6d441619a4219ab9eccfbca57cd6dd576e302947b95d7d7677",
+  "references_loaded": [
+    "mitre_enterprise"
+  ],
+  "run_summary": {
+    "status": "completed",
+    "subsystems_planned": null,
+    "subsystems_analyzed": null,
+    "subsystem_outcomes": {},
+    "synthesis_error_class": null,
+    "llm_calls": 3,
+    "tool_calls": 2,
+    "resumed_subsystems": [],
+    "rerun_subsystems": [],
+    "token_usage_total": {
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_prompt_tokens": null,
+      "uncached_prompt_tokens": null
+    },
+    "token_usage_by_phase": {},
+    "token_usage_by_subsystem": {},
+    "synthesis_items_dropped": 0,
+    "synthesis_dropped": [],
+    "key_files_found": null,
+    "key_files_shown": null
+  },
+  "mode": "quick"
+}
