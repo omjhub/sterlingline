@@ -51,6 +51,8 @@ ASVS covers the application. These come from the sponsor bank's list and cover h
 | SR-20 | The mobile wallet pins the API's public key, with a backup pin | Sponsor bank req. 4 | Incident 4, T02 | mitmproxy test | 3 |
 | SR-21 | No customer PII leaves the platform in an LLM prompt | UK GDPR, client AI policy | P02 | Langfuse trace review | 2 |
 | SR-22 | Deployed images contain no source control metadata (`.git`) or build-only tools | v5.0.0-13.4.1 | F05 | Image scan, Dockerfile review | 2 |
+| SR-23 | Containers run as a non-root user on minimal images pinned by digest, with a read-only filesystem and no added Linux capabilities | CIS Docker Benchmark, sponsor bank req. 2 (ASVS does not cover container hardening) | F05, T13 | Kyverno policy, Trivy config scan | 2 |
+| SR-24 | Risky changes such as new fraud rules ship behind a feature flag and a canary that watches the block rate, with automatic rollback | Sponsor bank req. 1 | F13, T08 | Canary analysis report, flag audit log | 5 |
 
 ## Out of scope for v1.0.0
 
@@ -65,3 +67,4 @@ These ASVS chapters do not apply yet, and the reason is recorded so a reviewer c
 | Date | Change | By |
 |---|---|---|
 | 2026-12-24 | First draft from ASVS 5.0.0 Level 2 and the sponsor bank list | OO |
+| 2026-12-24 | Added SR-23 and SR-24 for gaps found in the STRIDE review (T13, T08) | OO |
