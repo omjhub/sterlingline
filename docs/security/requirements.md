@@ -53,12 +53,14 @@ ASVS covers the application. These come from the sponsor bank's list and cover h
 | SR-22 | Deployed images contain no source control metadata (`.git`) or build-only tools | v5.0.0-13.4.1 | F05 | Image scan, Dockerfile review | 2 |
 | SR-23 | Containers run as a non-root user on minimal images pinned by digest, with a read-only filesystem and no added Linux capabilities | CIS Docker Benchmark, sponsor bank req. 2 (ASVS does not cover container hardening) | F05, T13 | Kyverno policy, Trivy config scan | 2 |
 | SR-24 | Risky changes such as new fraud rules ship behind a feature flag and a canary that watches the block rate, with automatic rollback | Sponsor bank req. 1 | F13, T08 | Canary analysis report, flag audit log | 5 |
+| SR-25 | KYC personal data is deleted automatically five years after the business relationship ends, unless another law requires it to be kept, and each deletion is logged | Money Laundering Regulations 2017 reg. 40, UK GDPR storage limitation | P03, DR-05 | Lifecycle rule policy check, deletion log | 1 |
+| SR-26 | KYC documents are accessible only to the compliance role and the onboarding service, every access is logged and reviewed, they are used only for anti-money-laundering checks, and the KYC provider works under a processing agreement | v5.0.0-8.2.2, Money Laundering Regulations 2017 reg. 41, UK GDPR Art. 28 | P08, P09, DR-02, DR-06, DR-08 | Access review, audit log, signed agreement | 1 |
 
 ## Out of scope for v1.0.0
 
 These ASVS chapters do not apply yet, and the reason is recorded so a reviewer can challenge it:
 
-- **V5 File handling**: there is no upload in v1.0.0. KYC document upload arrives in Phase 1 and V5 is added then.
+- **V5 File handling**: there is no upload in v1.0.0. KYC document upload arrives in Phase 1 and V5 is added then; the DPIA (`dpia-kyc.md`) already sets its privacy requirements (SR-25, SR-26).
 - **V6 Authentication (passwords, MFA)** and **V7 Session management**: merchants are API clients using OAuth client credentials (SR-09), not browser sign-ins. Dashboard sign-in through Keycloak is reviewed against V6 and V7 when it is added.
 - **V17 WebRTC**: not used.
 
@@ -68,3 +70,4 @@ These ASVS chapters do not apply yet, and the reason is recorded so a reviewer c
 |---|---|---|
 | 2026-12-24 | First draft from ASVS 5.0.0 Level 2 and the sponsor bank list | OO |
 | 2026-12-24 | Added SR-23 and SR-24 for gaps found in the STRIDE review (T13, T08) | OO |
+| 2026-12-24 | Added SR-25 and SR-26 from the KYC DPIA | OO |
