@@ -37,7 +37,7 @@ case "$cmd" in
   apply)
     # Apply exactly the plan that was reviewed, then delete the plan file
     # (it can contain values read from the providers).
-    terraform apply platform.tfplan "$@"
+    terraform apply -parallelism=1 platform.tfplan "$@"
     rm -f platform.tfplan
     ;;
   *)

@@ -54,6 +54,8 @@ resource "azuredevops_workitemtracking_field" "risk" {
   )
 }
 
+# Azure DevOps rejects parallel changes to one work item type (TF401349), so
+# scripts/platform.sh applies with -parallelism=1.
 resource "azuredevops_workitemtrackingprocess_field" "risk" {
   for_each          = local.risk_fields
   process_id        = azuredevops_workitemtrackingprocess_process.sterlingline_agile.id
@@ -63,6 +65,9 @@ resource "azuredevops_workitemtrackingprocess_field" "risk" {
 }
 
 resource "azuredevops_workitemquery" "open_risks" {
+  # The query can only reference the fields once they are on the Risk type.
+  depends_on = [azuredevops_workitemtrackingprocess_field.risk]
+
   project_id = azuredevops_project.sterlingline.id
   name       = "Open risks by score"
   area       = "Shared Queries"
@@ -76,11 +81,9 @@ resource "azuredevops_workitemquery" "open_risks" {
   WIQL
 }
 
-resource "azuredevops_dashboard" "risk" {
-  project_id  = azuredevops_project.sterlingline.id
-  name        = "Risk register"
-  description = "Open risks by score and by treatment. Widgets are added by hand (ADR-0001)."
-}
+# The "Risk register" dashboard is created by hand: the dashboard API needs a
+# token scope beyond Work Items, and widgets cannot be managed by the provider
+# anyway. Recorded as a manual item in ADR-0001.
 
 import {
   to = azuredevops_workitemtrackingprocess_process.sterlingline_agile
