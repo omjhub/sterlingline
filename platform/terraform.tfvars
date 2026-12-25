@@ -9,3 +9,5 @@ required_approvals = 0
 required_checks = [
   { context = "sterlingline-ci", integration_id = 9426 }
 ]
+
+boards_process_id = "f95d5d84-25cf-4013-9cd5-00972a018835"

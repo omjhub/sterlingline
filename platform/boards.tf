@@ -1,0 +1,97 @@
+# Risk register in Azure Boards, managed as code.
+# The SterlingLine Agile process was created by hand in Step 2; the import block
+# at the end brings it under Terraform. Its ID is in var.boards_process_id.
+
+locals {
+  agile_process_type_id = "adcc42ab-9882-485e-a3ed-7678f01f66bc" # Microsoft's built-in Agile process
+
+  risk_fields = {
+    likelihood  = { name = "Likelihood", ref = "Custom.Likelihood", type = "integer", list = "score" }
+    impact      = { name = "Impact", ref = "Custom.Impact", type = "integer", list = "score" }
+    risk_score  = { name = "Risk score", ref = "Custom.RiskScore", type = "integer", list = null }
+    treatment   = { name = "Treatment", ref = "Custom.Treatment", type = "string", list = "treatment" }
+    review_date = { name = "Review date", ref = "Custom.ReviewDate", type = "dateTime", list = null }
+    threats     = { name = "Linked threats", ref = "Custom.LinkedThreats", type = "string", list = null }
+  }
+}
+
+resource "azuredevops_workitemtrackingprocess_process" "sterlingline_agile" {
+  name                   = "SterlingLine Agile"
+  parent_process_type_id = local.agile_process_type_id
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "azuredevops_workitemtrackingprocess_list" "score" {
+  name  = "SterlingLine score 1 to 5"
+  type  = "integer"
+  items = ["1", "2", "3", "4", "5"]
+}
+
+resource "azuredevops_workitemtrackingprocess_list" "treatment" {
+  name  = "SterlingLine risk treatment"
+  items = ["Reduce", "Accept", "Transfer", "Avoid"]
+}
+
+resource "azuredevops_workitemtrackingprocess_workitemtype" "risk" {
+  process_id  = azuredevops_workitemtrackingprocess_process.sterlingline_agile.id
+  name        = "Risk"
+  description = "A business risk with owner, treatment and review date"
+}
+
+# Custom fields are organisation-wide; each is then added to the Risk type.
+resource "azuredevops_workitemtracking_field" "risk" {
+  for_each       = local.risk_fields
+  name           = each.value.name
+  reference_name = each.value.ref
+  type           = each.value.type
+  picklist_id = (
+    each.value.list == "score" ? azuredevops_workitemtrackingprocess_list.score.id :
+    each.value.list == "treatment" ? azuredevops_workitemtrackingprocess_list.treatment.id :
+    null
+  )
+}
+
+resource "azuredevops_workitemtrackingprocess_field" "risk" {
+  for_each          = local.risk_fields
+  process_id        = azuredevops_workitemtrackingprocess_process.sterlingline_agile.id
+  work_item_type_id = azuredevops_workitemtrackingprocess_workitemtype.risk.reference_name
+  field_id          = azuredevops_workitemtracking_field.risk[each.key].reference_name
+  required          = contains(["likelihood", "impact", "treatment", "review_date"], each.key)
+}
+
+resource "azuredevops_workitemquery" "open_risks" {
+  project_id = azuredevops_project.sterlingline.id
+  name       = "Open risks by score"
+  area       = "Shared Queries"
+  wiql       = <<-WIQL
+    SELECT [System.Id], [System.Title], [Custom.RiskScore], [Custom.Treatment], [System.AssignedTo], [Custom.ReviewDate]
+    FROM WorkItems
+    WHERE [System.TeamProject] = @project
+      AND [System.WorkItemType] = 'Risk'
+      AND [System.State] <> 'Closed'
+    ORDER BY [Custom.RiskScore] DESC
+  WIQL
+}
+
+resource "azuredevops_dashboard" "risk" {
+  project_id  = azuredevops_project.sterlingline.id
+  name        = "Risk register"
+  description = "Open risks by score and by treatment. Widgets are added by hand (ADR-0001)."
+}
+
+import {
+  to = azuredevops_workitemtrackingprocess_process.sterlingline_agile
+  id = var.boards_process_id
+}
+
+variable "boards_process_id" {
+  description = "ID of the SterlingLine Agile process (see the Phase 0 guide, Step 7.1)"
+  type        = string
+  validation {
+    condition     = can(regex("^[0-9a-f-]{36}$", var.boards_process_id))
+    error_message = "Must be the process ID, a 36-character GUID."
+  }
+}
