@@ -33,7 +33,7 @@
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "416625f0-9d6b-42f6-b338-ef9d257fad60",
+            "id": "957457cc-e7f0-40a2-b176-02e564564c08",
             "zIndex": -1,
             "data": {
               "type": "tm.BoundaryBox",
@@ -131,23 +131,23 @@
               "items": [
                 {
                   "group": "top",
-                  "id": "283774e1-591c-4393-86e7-64e38fffaf48"
+                  "id": "e2fa026c-8587-4bce-ad18-d194e4e52b9f"
                 },
                 {
                   "group": "right",
-                  "id": "41cb0a22-19d7-476e-b8d1-f19e650d4b99"
+                  "id": "97f15e14-4dae-44ab-94c6-c7effa091cc7"
                 },
                 {
                   "group": "bottom",
-                  "id": "ce7bc80c-91f7-4cff-aaf2-630e8b69f25a"
+                  "id": "187ed29a-45ad-4ca0-adb3-00b8a4936a37"
                 },
                 {
                   "group": "left",
-                  "id": "26319c80-eca7-4329-b97b-df71885475a3"
+                  "id": "8c5944b4-a5e3-4bd8-92a1-526d78ba52ea"
                 }
               ]
             },
-            "id": "784e99ba-a89a-4c13-8051-5b0ff8b0df22",
+            "id": "08eabdcd-0def-4fad-844a-d42b58d29e7b",
             "data": {
               "name": "SterlingLine\npayments platform",
               "description": "Merchant API, transfer worker and merchant dashboard (v1.0.0)",
@@ -251,23 +251,23 @@
               "items": [
                 {
                   "group": "top",
-                  "id": "5cc97738-cc5d-4484-b2b5-8d9d5f13bf62"
+                  "id": "4fd93c00-3df5-4de1-a2f2-22eb0014e597"
                 },
                 {
                   "group": "right",
-                  "id": "1f75db74-d12e-40a6-ad41-01e01bbf5afd"
+                  "id": "2f39dd38-f3e1-4dd9-92e1-1bcb2f1ba7e5"
                 },
                 {
                   "group": "bottom",
-                  "id": "f607f8cc-c298-43ce-abee-5a18ee30e56e"
+                  "id": "1783f64c-71a0-479e-882c-335108a2352b"
                 },
                 {
                   "group": "left",
-                  "id": "c82ff24b-57ee-430e-9b86-0a0a26324c7b"
+                  "id": "60af8cdf-0f18-423d-8d56-ecba26d8f73f"
                 }
               ]
             },
-            "id": "ef3d6b5e-9f40-4eac-a047-3747fd347a05",
+            "id": "86de89f6-4932-4142-93b9-3dc11b927c83",
             "data": {
               "name": "Merchant",
               "description": "Small business using the dashboard and the API to send payments",
@@ -368,23 +368,23 @@
               "items": [
                 {
                   "group": "top",
-                  "id": "59eb374f-3c02-4a0f-9c49-f9e549704d1a"
+                  "id": "d8a06ce3-39c7-4747-a58a-aee2be12ceff"
                 },
                 {
                   "group": "right",
-                  "id": "aba83cc6-46ac-42a5-a634-63adaf7ceb15"
+                  "id": "c07ceb95-139b-4070-a852-878007b03985"
                 },
                 {
                   "group": "bottom",
-                  "id": "5e3ed6fd-758d-4a77-bfe4-74f02041fb8d"
+                  "id": "98d7412c-909c-4c92-91df-b942fa6f9e55"
                 },
                 {
                   "group": "left",
-                  "id": "54fed28e-7aa0-4ade-a57f-b699cf0fd682"
+                  "id": "3f4e4670-247b-403a-bc69-b1317b38cbc4"
                 }
               ]
             },
-            "id": "db88bb77-30eb-4640-86b4-21603a792585",
+            "id": "5dea5809-1b7d-47c9-b196-63b4676b0958",
             "data": {
               "name": "Mobile wallet\ncustomer",
               "description": "Customer using the SterlingLine mobile wallet",
@@ -485,23 +485,23 @@
               "items": [
                 {
                   "group": "top",
-                  "id": "f3d1ce8c-808d-4ac1-b7ce-6c29bc97ce98"
+                  "id": "182e9ea4-768f-4b29-a149-00acd2539eb8"
                 },
                 {
                   "group": "right",
-                  "id": "49891732-4c3a-4d6a-b6a2-f360483eaa0a"
+                  "id": "05963d52-f9c1-43bc-91dd-0cd208a2d9e6"
                 },
                 {
                   "group": "bottom",
-                  "id": "6ec94650-a813-4ca8-b2e0-11f762f84700"
+                  "id": "90d4ea31-f1eb-4673-899c-1f27bfe9e8d6"
                 },
                 {
                   "group": "left",
-                  "id": "74ff7dd1-2cdb-4281-af98-dc8665d2874c"
+                  "id": "4b97c522-6b00-4270-b471-5595b439f5a6"
                 }
               ]
             },
-            "id": "89bf2735-3407-4e15-8b11-69dd63fa5dc7",
+            "id": "f58891c4-d484-42c0-a876-d9885d14cc53",
             "data": {
               "name": "SterlingLine\nengineer",
               "description": "Releases by SSH today (no pipeline)",
@@ -602,23 +602,23 @@
               "items": [
                 {
                   "group": "top",
-                  "id": "13627be7-cd9d-43dc-8cfc-080f94f9bab3"
+                  "id": "41169798-07de-4465-8c02-24c2008dc215"
                 },
                 {
                   "group": "right",
-                  "id": "ab172f64-0354-4633-88cb-38d17433bbc8"
+                  "id": "f861bf40-f525-49ab-b63f-3d2bf474a094"
                 },
                 {
                   "group": "bottom",
-                  "id": "3139d4fc-d933-40e1-9547-0df9bf93df3d"
+                  "id": "2a244d54-6749-46b8-ad3e-600c512b3f0e"
                 },
                 {
                   "group": "left",
-                  "id": "2b67cd02-dd2f-431a-806e-7a690cc23f8b"
+                  "id": "a4ce76f1-2fbf-493b-81d4-a4716a9a4bc3"
                 }
               ]
             },
-            "id": "eae55cfa-f974-4031-b72a-e67452e69e77",
+            "id": "ed832132-4eb4-4d51-bc15-f786ab08222b",
             "data": {
               "name": "Sponsor bank",
               "description": "Holds client money and settles payments; sets the security requirements",
@@ -719,23 +719,23 @@
               "items": [
                 {
                   "group": "top",
-                  "id": "ca3cf020-b873-42df-b8ce-70e061dbfc05"
+                  "id": "34492115-433c-4a46-b823-76a79cce5082"
                 },
                 {
                   "group": "right",
-                  "id": "5a2bddc8-6811-404c-b771-78f584e615d0"
+                  "id": "caf197a1-2784-479f-88e2-8ef528d88059"
                 },
                 {
                   "group": "bottom",
-                  "id": "4dda39f4-45aa-4841-88b5-7f193dd3afcf"
+                  "id": "d27d7c84-0bf5-4dc7-8951-403e219de1a1"
                 },
                 {
                   "group": "left",
-                  "id": "5ef1177c-d0a0-4063-907b-ce659725b6fe"
+                  "id": "f65dbaf9-3663-449e-a9d5-86f677869a39"
                 }
               ]
             },
-            "id": "c34aeedd-50bc-45a3-956d-245af124c77d",
+            "id": "42eb15ad-59aa-412e-93fc-5148b4dbb98f",
             "data": {
               "name": "KYC provider",
               "description": "Checks identity documents for new merchants",
@@ -808,12 +808,12 @@
               "threats": [],
               "isTrustBoundary": false
             },
-            "id": "37bcd333-e874-46b4-9261-172f81d4b6d6",
+            "id": "a8e6e79f-cce4-4359-af65-63d84f46badc",
             "source": {
-              "cell": "ef3d6b5e-9f40-4eac-a047-3747fd347a05"
+              "cell": "86de89f6-4932-4142-93b9-3dc11b927c83"
             },
             "target": {
-              "cell": "784e99ba-a89a-4c13-8051-5b0ff8b0df22"
+              "cell": "08eabdcd-0def-4fad-844a-d42b58d29e7b"
             }
           },
           {
@@ -875,8 +875,8 @@
               "protocol": "HTTPS",
               "threats": [
                 {
-                  "id": "eb358360-c9bf-4806-aae9-033f49fb5e3b",
-                  "threatId": "e908af18-974c-4fdc-a71e-afd33264c86e",
+                  "id": "fb6aaabc-3a5d-41ec-9384-c2d2d42e89d2",
+                  "threatId": "99c08339-8fe0-4a53-b206-83921d7702cc",
                   "number": 3,
                   "title": "T02 Wallet tokens read by a man-in-the-middle proxy on public Wi-Fi",
                   "type": "Information disclosure",
@@ -884,18 +884,18 @@
                   "status": "Open",
                   "severity": "High",
                   "score": "20",
-                  "description": "Wallet tokens read by a man-in-the-middle proxy on public Wi-Fi.\n\nLikelihood 4 x impact 5 = 20. Source: plan; incident 4.\nAI-drafted (Claude), reviewed by OO.",
+                  "description": "Wallet tokens read by a man-in-the-middle proxy on public Wi-Fi.\n\nLikelihood 4 x impact 5 = 20. Source: plan; incident 4.\nReviewed by OO.",
                   "mitigation": "HTTPS only, HSTS, SPKI pinning with a backup pin. Requirement: SR-08, SR-14, SR-20. Phase 3."
                 }
               ],
               "isTrustBoundary": false
             },
-            "id": "a6156f6e-6553-43e0-83f6-45f685a8c027",
+            "id": "76864777-b786-401c-8d25-ef5de3e64ba2",
             "source": {
-              "cell": "db88bb77-30eb-4640-86b4-21603a792585"
+              "cell": "5dea5809-1b7d-47c9-b196-63b4676b0958"
             },
             "target": {
-              "cell": "784e99ba-a89a-4c13-8051-5b0ff8b0df22"
+              "cell": "08eabdcd-0def-4fad-844a-d42b58d29e7b"
             }
           },
           {
@@ -958,12 +958,12 @@
               "threats": [],
               "isTrustBoundary": false
             },
-            "id": "317b784c-830e-4307-a506-afab2e57b554",
+            "id": "9fcf7899-de33-4cc4-a60d-e8c612b047b1",
             "source": {
-              "cell": "89bf2735-3407-4e15-8b11-69dd63fa5dc7"
+              "cell": "f58891c4-d484-42c0-a876-d9885d14cc53"
             },
             "target": {
-              "cell": "784e99ba-a89a-4c13-8051-5b0ff8b0df22"
+              "cell": "08eabdcd-0def-4fad-844a-d42b58d29e7b"
             }
           },
           {
@@ -1026,12 +1026,12 @@
               "threats": [],
               "isTrustBoundary": false
             },
-            "id": "d7402c09-c1b7-4296-9387-4fe5890f3869",
+            "id": "bb3926ed-7bfc-4abe-ba8a-70d206424b06",
             "source": {
-              "cell": "784e99ba-a89a-4c13-8051-5b0ff8b0df22"
+              "cell": "08eabdcd-0def-4fad-844a-d42b58d29e7b"
             },
             "target": {
-              "cell": "eae55cfa-f974-4031-b72a-e67452e69e77"
+              "cell": "ed832132-4eb4-4d51-bc15-f786ab08222b"
             }
           },
           {
@@ -1093,8 +1093,8 @@
               "protocol": "HTTPS",
               "threats": [
                 {
-                  "id": "05206697-96eb-4416-9b57-19bc0dcc1f31",
-                  "threatId": "2e91200e-8856-4f74-95ba-fe0ec090d404",
+                  "id": "adacf0f2-d6d8-4481-8e96-1dc90a31e22d",
+                  "threatId": "3992b26f-5812-43d0-9f66-bd2542d55601",
                   "number": 6,
                   "title": "T04 KYC identity documents exposed in publicly readable storage",
                   "type": "Information disclosure",
@@ -1102,18 +1102,18 @@
                   "status": "Open",
                   "severity": "High",
                   "score": "20",
-                  "description": "KYC identity documents exposed in publicly readable storage.\n\nLikelihood 4 x impact 5 = 20. Source: plan; incident 2.\nAI-drafted (Claude), reviewed by OO.",
-                  "mitigation": "Storage defined in Terraform with Checkov and Conftest; private endpoints; daily drift detection. Requirement: SR-18. Phase 1."
+                  "description": "KYC identity documents exposed in publicly readable storage.\n\nLikelihood 4 x impact 5 = 20. Source: plan; incident 2.\nReviewed by OO.",
+                  "mitigation": "Private-by-default storage with customer-managed keys, created only through Terraform with Checkov and Conftest gates; daily drift detection. Requirement: SR-18, SR-28. Phase 1."
                 }
               ],
               "isTrustBoundary": false
             },
-            "id": "efc8660c-78e6-41cf-a36c-a44fc282d4f0",
+            "id": "d45ab177-8eb7-4951-a78c-6d475cae875f",
             "source": {
-              "cell": "784e99ba-a89a-4c13-8051-5b0ff8b0df22"
+              "cell": "08eabdcd-0def-4fad-844a-d42b58d29e7b"
             },
             "target": {
-              "cell": "c34aeedd-50bc-45a3-956d-245af124c77d"
+              "cell": "42eb15ad-59aa-412e-93fc-5148b4dbb98f"
             }
           },
           {
@@ -1133,7 +1133,7 @@
             "visible": true,
             "shape": "td-text-block",
             "zIndex": 11,
-            "id": "267168ef-1c12-4d95-96a4-d937a8df9e3c",
+            "id": "246952f2-c25f-47eb-a99d-2291cf3b9f30",
             "data": {
               "type": "tm.Text",
               "name": "Level 0: context. SterlingLine as one box and who it talks to.\nWallet, sponsor bank and KYC flows come from the client brief;\nthey are not in the v1.0.0 codebase.",
@@ -1157,7 +1157,7 @@
             },
             "size": {
               "width": 230,
-              "height": 580
+              "height": 700
             },
             "attrs": {
               "label": {
@@ -1166,7 +1166,7 @@
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "a14b1d59-2e5b-4bd9-b00e-79e4a7b8523d",
+            "id": "d61a3226-4e1d-4c40-99db-43dd841c2e14",
             "zIndex": -1,
             "data": {
               "type": "tm.BoundaryBox",
@@ -1192,7 +1192,7 @@
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "fcd7a4c4-e00a-44c5-8805-8c78d55b67f4",
+            "id": "22d28f9f-9a51-4915-91f2-f8570a3c8ad4",
             "zIndex": -1,
             "data": {
               "type": "tm.BoundaryBox",
@@ -1213,17 +1213,17 @@
             },
             "attrs": {
               "label": {
-                "text": "Data tier"
+                "text": "Data tier (logical only: same host and Docker network in v1.0.0)"
               }
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "1110aa38-ff3f-40b5-ba98-86a1b8936bb2",
+            "id": "1152af7d-d324-4efb-a506-762d90cee772",
             "zIndex": -1,
             "data": {
               "type": "tm.BoundaryBox",
-              "name": "Data tier",
-              "description": "Database and queue; same host today, no network separation",
+              "name": "Data tier (logical only: same host and Docker network in v1.0.0)",
+              "description": "Not a network boundary today: no segmentation between app and data containers. Becomes a real boundary with network policies in Phase 3",
               "isTrustBoundary": true,
               "hasOpenThreats": false
             }
@@ -1316,23 +1316,23 @@
               "items": [
                 {
                   "group": "top",
-                  "id": "e368ffe9-1a2a-465c-a9a7-3cfbcb81fa2a"
+                  "id": "6d22041c-0eb3-4170-bffd-fb93ac7c803c"
                 },
                 {
                   "group": "right",
-                  "id": "4abdd927-1013-4870-99b6-72d039449350"
+                  "id": "e5ce2a9a-7316-4d94-b81d-9c441aa219af"
                 },
                 {
                   "group": "bottom",
-                  "id": "46219ae5-c7a1-4860-ac6b-ccc18e4df319"
+                  "id": "a8c18392-d44e-4551-9ff1-8346b8c84a9d"
                 },
                 {
                   "group": "left",
-                  "id": "29293776-283e-4956-a5c6-48296b271aa5"
+                  "id": "73e7116e-972e-439d-a50a-45981e4da3cc"
                 }
               ]
             },
-            "id": "9f3b2caf-24cd-4164-a4ce-02ccaef5821e",
+            "id": "d025ce90-1ec6-48d8-91c0-fc6ca8a211ff",
             "data": {
               "name": "Merchant browser",
               "description": "Runs the dashboard page served by web",
@@ -1433,23 +1433,23 @@
               "items": [
                 {
                   "group": "top",
-                  "id": "02ef3200-8430-47a8-9a8b-5f4a3c125e8b"
+                  "id": "567008ad-6b88-4087-9ed2-1c79828ea7d1"
                 },
                 {
                   "group": "right",
-                  "id": "437db72d-0d85-4064-a4cb-dd67b6f2a52f"
+                  "id": "ec790ae9-5400-49db-b35b-b9cf9a7b8105"
                 },
                 {
                   "group": "bottom",
-                  "id": "aa698141-8564-4756-86d1-4f25f380338c"
+                  "id": "9bbdfa7c-1e64-4476-9685-b6e89171785c"
                 },
                 {
                   "group": "left",
-                  "id": "a6ea1d3d-3657-4eb8-af62-a4268b448d57"
+                  "id": "cc3474e3-3f2f-4f40-a256-a5cf3f2adfaf"
                 }
               ]
             },
-            "id": "a1ba5492-aef5-4814-b131-98d0f3af78b5",
+            "id": "708cf7d4-4ef6-4b96-b1a7-d7c138006402",
             "data": {
               "name": "API client\n(merchant system\nor anyone)",
               "description": "Calls the API directly on port 8000; no authentication exists",
@@ -1459,8 +1459,8 @@
               "reasonOutOfScope": "",
               "threats": [
                 {
-                  "id": "afd5382a-9230-4771-9a8d-ddd76aff909e",
-                  "threatId": "3583d2e1-443b-4b83-b60b-56a12a9163c9",
+                  "id": "93dab98c-b20f-49e6-8064-075f88943062",
+                  "threatId": "5fd7a5bc-3d4b-4efd-bb41-5c157c31adcc",
                   "number": 29,
                   "title": "T23 A merchant can deny sending a transfer, because no request is tied to an authenticated client identity",
                   "type": "Repudiation",
@@ -1468,7 +1468,7 @@
                   "status": "Open",
                   "severity": "Medium",
                   "score": "12",
-                  "description": "A merchant can deny sending a transfer, because no request is tied to an authenticated client identity.\n\nLikelihood 3 x impact 4 = 12. Source: analyst review.\nAI-drafted (Claude), reviewed by OO.",
+                  "description": "A merchant can deny sending a transfer, because no request is tied to an authenticated client identity.\n\nLikelihood 3 x impact 4 = 12. Source: analyst review.\nReviewed by OO.",
                   "mitigation": "Client credentials per merchant; security event log with client ID. Requirement: SR-06, SR-09. Phase 1, 4."
                 }
               ],
@@ -1564,26 +1564,143 @@
               "items": [
                 {
                   "group": "top",
-                  "id": "5685a6e9-ce13-4f70-ac3e-c5c0ab4decbb"
+                  "id": "7bf7f0fe-cb1a-48ba-8d6e-dd9c862140af"
                 },
                 {
                   "group": "right",
-                  "id": "38f905eb-e731-4ee7-9caf-d181fad0d663"
+                  "id": "4a00e578-0ef7-4543-988b-d2ddc10d8373"
                 },
                 {
                   "group": "bottom",
-                  "id": "77b188ac-5f30-4a3e-9364-b3ceefa64d0d"
+                  "id": "84cdc742-5841-46a2-8953-3aeae54065e3"
                 },
                 {
                   "group": "left",
-                  "id": "5c626a03-18c8-43ba-8c72-5ecf9ad1d520"
+                  "id": "c8dd580e-3c07-4c76-9a4a-308ec0d6b6d6"
                 }
               ]
             },
-            "id": "99951c09-4bfb-4992-b323-80b4a86d1466",
+            "id": "d4f78c6b-b9cc-48bb-8c8c-4cc944cf8375",
             "data": {
               "name": "Engineer",
               "description": "Releases by SSH",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 50,
+              "y": 660
+            },
+            "size": {
+              "width": 160,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Packages and\nbase images\n(PyPI, Docker Hub)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": ""
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "0ac96db3-186c-4605-ae51-ba31ebc8581e"
+                },
+                {
+                  "group": "right",
+                  "id": "f7302adf-7fc2-43d9-8051-d035fcf056a4"
+                },
+                {
+                  "group": "bottom",
+                  "id": "398381ab-521d-4af8-935f-9710ce567ea4"
+                },
+                {
+                  "group": "left",
+                  "id": "f03eeb45-0eb6-4852-844c-b59a0ec2eb51"
+                }
+              ]
+            },
+            "id": "c81daaa5-0d54-45f4-85cc-b9b26a89e2a1",
+            "data": {
+              "name": "Packages and\nbase images\n(PyPI, Docker Hub)",
+              "description": "Upstream sources pulled at build time, unpinned and unhashed (F04)",
               "type": "tm.Actor",
               "isTrustBoundary": false,
               "outOfScope": false,
@@ -1681,23 +1798,23 @@
               "items": [
                 {
                   "group": "top",
-                  "id": "ba544d07-2a1f-48e7-be0a-c5432eb27bf3"
+                  "id": "6edff0ae-2736-4fbf-b0e2-c951ab4b48a5"
                 },
                 {
                   "group": "right",
-                  "id": "61e0e525-d955-4dd7-9c32-39279be6f943"
+                  "id": "100547c9-130d-468c-9fd6-f126c1d0af9a"
                 },
                 {
                   "group": "bottom",
-                  "id": "3e16f1dd-bf5b-45d6-a4c0-35462b8cee15"
+                  "id": "db680f7e-4797-4bd9-be59-b34763a47ddd"
                 },
                 {
                   "group": "left",
-                  "id": "170b802e-5dfa-4f13-a3d7-f45e23ce09ad"
+                  "id": "67fe76c6-1961-48a0-9ffb-1983c540427c"
                 }
               ]
             },
-            "id": "ee57ad3d-19b3-4302-b0df-8ba444a05c60",
+            "id": "336aabfb-8f28-4803-9fb3-8dbe8e186958",
             "data": {
               "name": "web\n(nginx)",
               "description": "Serves index.html on :8080 and proxies /api/ to api:8000. Runs as root",
@@ -1707,21 +1824,21 @@
               "reasonOutOfScope": "",
               "threats": [
                 {
-                  "id": "a7055fa6-8576-4ed0-a2c6-ff992e22a3be",
-                  "threatId": "2c957195-f4e2-44ed-b872-ef9ebda3e58d",
+                  "id": "04cf606c-3ca1-4056-ba9b-37c172157b47",
+                  "threatId": "d2c03cc8-5d1b-4d22-8e6f-dee697f03cab",
                   "number": 17,
-                  "title": "T13 A flaw in a container running as root on a full base image gives an attacker root on the host",
+                  "title": "T13 web, api and worker run as root on full base images with default capabilities, so any code execution in a container has full control inside it and a container escape to the host is easier and more damaging",
                   "type": "Elevation of privilege",
                   "modelType": "STRIDE",
                   "status": "Open",
                   "severity": "High",
                   "score": "15",
-                  "description": "A flaw in a container running as root on a full base image gives an attacker root on the host.\n\nLikelihood 3 x impact 5 = 15. Source: plan; F05.\nAI-drafted (Claude), reviewed by OO.",
-                  "mitigation": "Non-root, read-only filesystem, no capabilities, minimal images, Falco detections. Requirement: SR-23 (new). Phase 2."
+                  "description": "web, api and worker run as root on full base images with default capabilities, so any code execution in a container has full control inside it and a container escape to the host is easier and more damaging.\n\nLikelihood 3 x impact 5 = 15. Source: plan; F05; reworded and widened in Phase 0 review.\nReviewed by OO.",
+                  "mitigation": "Non-root, read-only filesystem, no capabilities, minimal images, Falco detections. Requirement: SR-23. Phase 1."
                 },
                 {
-                  "id": "866d4d1d-f619-47da-9ad4-6fb24b7b80ea",
-                  "threatId": "298cee9d-ae3c-4bc5-92d1-e132acb75d19",
+                  "id": "19199ef1-49ab-4e76-8f40-838054a6d266",
+                  "threatId": "8b38cb5d-e7a5-4877-80b2-2adc5fc5bd05",
                   "number": 26,
                   "title": "T21 No security headers (HSTS, nosniff, Cache-Control: no-store), so pages can be downgraded, mis-sniffed or cached with merchant data",
                   "type": "Information disclosure",
@@ -1729,7 +1846,7 @@
                   "status": "Open",
                   "severity": "Medium",
                   "score": "9",
-                  "description": "No security headers (HSTS, nosniff, Cache-Control: no-store), so pages can be downgraded, mis-sniffed or cached with merchant data.\n\nLikelihood 3 x impact 3 = 9. Source: analyst review of nginx.conf.\nAI-drafted (Claude), reviewed by OO.",
+                  "description": "No security headers (HSTS, nosniff, Cache-Control: no-store), so pages can be downgraded, mis-sniffed or cached with merchant data.\n\nLikelihood 3 x impact 3 = 9. Source: analyst review of nginx.conf.\nReviewed by OO.",
                   "mitigation": "Set the headers in nginx; ZAP baseline scan in CI. Requirement: SR-14. Phase 1."
                 }
               ],
@@ -1828,23 +1945,23 @@
               "items": [
                 {
                   "group": "top",
-                  "id": "8fabaee1-d797-4ada-addd-609442cb068a"
+                  "id": "4e126190-844a-4fec-ae77-e82aa9ec1ccb"
                 },
                 {
                   "group": "right",
-                  "id": "0beecae0-125b-43f6-ae0a-67078fb69ec1"
+                  "id": "9834edbe-2055-4485-96ad-b27288f193f8"
                 },
                 {
                   "group": "bottom",
-                  "id": "4a3165ac-ffc5-4242-9cde-b4e5bec1b1f0"
+                  "id": "e730f3ad-deb6-447a-8c74-272f71cf3ce9"
                 },
                 {
                   "group": "left",
-                  "id": "2752b5c2-48b2-4882-a23a-60af855d4bf1"
+                  "id": "8b7a080b-0b64-4202-b676-11fb1e324451"
                 }
               ]
             },
-            "id": "4a5006cd-1ee0-482d-a8f5-6187a5572899",
+            "id": "6a319ae3-8fef-48d1-806d-24413eb0310f",
             "data": {
               "name": "api\n(FastAPI)",
               "description": "Accepts transfers, lists accounts and transfers. No auth. Port 8000 published to the host",
@@ -1854,8 +1971,8 @@
               "reasonOutOfScope": "",
               "threats": [
                 {
-                  "id": "2d5a1f77-98ca-45eb-acef-170822740b61",
-                  "threatId": "9a1220c2-0812-421f-b848-7b9b019d6eef",
+                  "id": "9565cbcb-64d9-4acf-83f0-4d94d04f06f8",
+                  "threatId": "a4b7f913-3193-4aab-934e-53f58245d970",
                   "number": 1,
                   "title": "T01 Anyone can call POST /api/v1/transfers and move money from any account",
                   "type": "Spoofing",
@@ -1863,12 +1980,12 @@
                   "status": "Open",
                   "severity": "High",
                   "score": "25",
-                  "description": "Anyone can call POST /api/v1/transfers and move money from any account.\n\nLikelihood 5 x impact 5 = 25. Source: plan; proved in Step 3.1 (Screenshot 09).\nAI-drafted (Claude), reviewed by OO.",
+                  "description": "Anyone can call POST /api/v1/transfers and move money from any account.\n\nLikelihood 5 x impact 5 = 25. Source: plan; proved in Step 3.1 (Screenshot 09).\nReviewed by OO.",
                   "mitigation": "OAuth 2.1 client credentials (Keycloak), account ownership check on every call. Requirement: SR-01, SR-09. Phase 1."
                 },
                 {
-                  "id": "44bd1f1d-355d-41dd-a006-45c697931c1b",
-                  "threatId": "5e3deeb8-f2ad-4a7a-94fb-f20701e5fe36",
+                  "id": "df859fca-eb6b-4581-a2b1-6c5a390b093d",
+                  "threatId": "9e0b587a-cb6b-4ac0-996b-26e53ea00d5e",
                   "number": 2,
                   "title": "T01 Anyone can call POST /api/v1/transfers and move money from any account",
                   "type": "Elevation of privilege",
@@ -1876,12 +1993,12 @@
                   "status": "Open",
                   "severity": "High",
                   "score": "25",
-                  "description": "Anyone can call POST /api/v1/transfers and move money from any account.\n\nLikelihood 5 x impact 5 = 25. Source: plan; proved in Step 3.1 (Screenshot 09).\nAI-drafted (Claude), reviewed by OO.",
+                  "description": "Anyone can call POST /api/v1/transfers and move money from any account.\n\nLikelihood 5 x impact 5 = 25. Source: plan; proved in Step 3.1 (Screenshot 09).\nReviewed by OO.",
                   "mitigation": "OAuth 2.1 client credentials (Keycloak), account ownership check on every call. Requirement: SR-01, SR-09. Phase 1."
                 },
                 {
-                  "id": "c2708b76-6dc4-46ed-a1c8-5a4ea363e725",
-                  "threatId": "583ad46e-ec3b-4fe0-9350-09970c9ca6a0",
+                  "id": "b187af3e-fcf5-498d-9970-5bdee2021dc1",
+                  "threatId": "9a0c9ff7-8350-4bb0-b705-a663afd330b9",
                   "number": 16,
                   "title": "T12 /readyz returns raw exception text, revealing internal hostnames and database role names",
                   "type": "Information disclosure",
@@ -1889,12 +2006,12 @@
                   "status": "Open",
                   "severity": "Medium",
                   "score": "9",
-                  "description": "/readyz returns raw exception text, revealing internal hostnames and database role names.\n\nLikelihood 3 x impact 3 = 9. Source: plan; F11.\nAI-drafted (Claude), reviewed by OO.",
+                  "description": "/readyz returns raw exception text, revealing internal hostnames and database role names.\n\nLikelihood 3 x impact 3 = 9. Source: plan; F11.\nReviewed by OO.",
                   "mitigation": "Generic 503 body; detail to logs only. Requirement: SR-05. Phase 1."
                 },
                 {
-                  "id": "d9659352-f559-43a0-a78e-a4be492a1317",
-                  "threatId": "7b7e90d1-c6db-4ff1-8ae5-c15e4115c9bb",
+                  "id": "e8455803-2725-4854-91e9-0957f2489555",
+                  "threatId": "0b06a845-72fb-43b0-ad4c-0d787f0dc9cd",
                   "number": 18,
                   "title": "T15 GET /api/v1/accounts and GET /api/v1/transfers return every merchant's name, balance and payment history to anyone",
                   "type": "Information disclosure",
@@ -1902,12 +2019,12 @@
                   "status": "Open",
                   "severity": "High",
                   "score": "20",
-                  "description": "GET /api/v1/accounts and GET /api/v1/transfers return every merchant's name, balance and payment history to anyone.\n\nLikelihood 5 x impact 4 = 20. Source: AC-10.\nAI-drafted (Claude), reviewed by OO.",
+                  "description": "GET /api/v1/accounts and GET /api/v1/transfers return every merchant's name, balance and payment history to anyone.\n\nLikelihood 5 x impact 4 = 20. Source: AC-10.\nReviewed by OO.",
                   "mitigation": "Authentication and ownership filtering on every read. Requirement: SR-01. Phase 1."
                 },
                 {
-                  "id": "1d902c18-fa7f-4f81-b4ac-8706e0554108",
-                  "threatId": "66d4c9fe-6407-49f9-ad75-acd92b122102",
+                  "id": "e991f7b2-9313-476f-bb36-68d4452aa5d3",
+                  "threatId": "b61e6836-1b1e-4266-9b40-c4b2b40ac3ad",
                   "number": 20,
                   "title": "T17 An amount larger than BIGINT causes a 500 error instead of a 4xx, and shows how the service fails",
                   "type": "Denial of service",
@@ -1915,25 +2032,25 @@
                   "status": "Open",
                   "severity": "Medium",
                   "score": "8",
-                  "description": "An amount larger than BIGINT causes a 500 error instead of a 4xx, and shows how the service fails.\n\nLikelihood 4 x impact 2 = 8. Source: AC-11; F12.\nAI-drafted (Claude), reviewed by OO.",
+                  "description": "An amount larger than BIGINT causes a 500 error instead of a 4xx, and shows how the service fails.\n\nLikelihood 4 x impact 2 = 8. Source: AC-11; F12.\nReviewed by OO.",
                   "mitigation": "Upper bound in the request model; contract tests. Requirement: SR-03, SR-05. Phase 1."
                 },
                 {
-                  "id": "bbffd073-afb6-4c2c-a5e5-74c77b21ca1d",
-                  "threatId": "0d52eeae-c6cc-4daa-937e-011b1b402691",
+                  "id": "7723366c-cb9b-43b0-a334-20f2aa09f656",
+                  "threatId": "5bee3ce0-a361-4adb-ba79-a5e73bd85e6a",
                   "number": 32,
-                  "title": "T25 Account and reference fields have no length limit (TEXT columns, free-text model), so huge strings fill the database and slow every dashboard that renders them every 3 seconds",
+                  "title": "T25 Account and reference fields have no length limit, so huge strings stored once slow or crash the dashboard for every merchant, because it re-renders the shared transfer list every 3 seconds",
                   "type": "Denial of service",
                   "modelType": "STRIDE",
                   "status": "Open",
-                  "severity": "Low",
-                  "score": "6",
-                  "description": "Account and reference fields have no length limit (TEXT columns, free-text model), so huge strings fill the database and slow every dashboard that renders them every 3 seconds.\n\nLikelihood 3 x impact 2 = 6. Source: STRIDE GPT (Gemini).\nSTRIDE GPT (Gemini) finding, reviewed by OO.",
-                  "mitigation": "Length limits and the ACC-number allow list in the request model. Requirement: SR-03. Phase 1."
+                  "severity": "Medium",
+                  "score": "12",
+                  "description": "Account and reference fields have no length limit, so huge strings stored once slow or crash the dashboard for every merchant, because it re-renders the shared transfer list every 3 seconds.\n\nLikelihood 3 x impact 4 = 12. Source: STRIDE GPT (Gemini); impact raised in Phase 0 review.\nSTRIDE GPT (Gemini) finding, reviewed by OO.",
+                  "mitigation": "Length limits and the account ID allow list in the request model. Requirement: SR-03. Phase 1."
                 },
                 {
-                  "id": "83044200-6ec2-49aa-9d80-d8a15ad89a43",
-                  "threatId": "bd2653bd-8eb8-4ac7-a6cb-40a72e0f7cf2",
+                  "id": "e127cdaa-2639-4332-879e-99377e5b59f5",
+                  "threatId": "5af64750-635e-424f-9702-7fa1c4296d4f",
                   "number": 33,
                   "title": "T26 An attacker uses a published Starlette 0.41.3 advisory against the public API; impact depends on the advisory (check f03-pip-audit.md), made worse because the container runs as root",
                   "type": "Denial of service",
@@ -1945,8 +2062,8 @@
                   "mitigation": "Upgrade FastAPI and Starlette; dependency scanning in CI; non-root containers. Requirement: SR-15, SR-23. Phase 1."
                 },
                 {
-                  "id": "7cefcb8b-19b5-4468-94a6-22435b9a5999",
-                  "threatId": "775632e6-cd39-42c3-978f-ce1a08c8bbce",
+                  "id": "bfd20e9a-b0d9-433d-9c59-4387da1686d3",
+                  "threatId": "eeed1a54-77c3-4e60-8593-ab01f33aa918",
                   "number": 34,
                   "title": "T26 An attacker uses a published Starlette 0.41.3 advisory against the public API; impact depends on the advisory (check f03-pip-audit.md), made worse because the container runs as root",
                   "type": "Elevation of privilege",
@@ -2053,23 +2170,23 @@
               "items": [
                 {
                   "group": "top",
-                  "id": "b333105c-78c9-423b-bb9b-baa5128bfd8e"
+                  "id": "4160bb8b-0b7a-4963-bb9f-2899273e5c66"
                 },
                 {
                   "group": "right",
-                  "id": "f87502f7-06c6-4165-b159-8cc357a31804"
+                  "id": "5d02f15e-ea5c-48a4-a087-f5455318986f"
                 },
                 {
                   "group": "bottom",
-                  "id": "a4212bb3-6718-45f0-9a80-225258e77388"
+                  "id": "f9ec3c1e-343e-48d1-8e55-674d6cd48848"
                 },
                 {
                   "group": "left",
-                  "id": "f1410125-d08d-4afa-9553-0045565db02a"
+                  "id": "79849c86-4e27-423f-8162-1ab40db6f6a6"
                 }
               ]
             },
-            "id": "10fad0cf-64df-46b6-84de-4a0b6e0d1129",
+            "id": "9eedd49f-f2f8-403d-842f-f881b8886492",
             "data": {
               "name": "worker",
               "description": "Pops transfer IDs, runs the fraud check, debits and credits in one DB transaction",
@@ -2079,43 +2196,56 @@
               "reasonOutOfScope": "",
               "threats": [
                 {
-                  "id": "71140999-4938-4659-8a37-fff37c9ff6a9",
-                  "threatId": "74b50cdb-7487-4cb2-bf6a-632dcc7bfad6",
+                  "id": "cb8ad3cf-bf3d-4ccf-9498-574c65570b9a",
+                  "threatId": "2f634abf-c3bc-4f91-b928-5e77ceb147c5",
                   "number": 10,
-                  "title": "T08 A bad fraud rule (v2 flags every amount divisible by 8) blocks about 12.5% of genuine payments when switched on",
+                  "title": "T08 A bad fraud rule (v2 flags every amount divisible by 8) blocks about 12.5% of genuine payments when switched on, breaching the impact tolerance for making a payment",
                   "type": "Denial of service",
                   "modelType": "STRIDE",
                   "status": "Open",
-                  "severity": "Medium",
-                  "score": "12",
-                  "description": "A bad fraud rule (v2 flags every amount divisible by 8) blocks about 12.5% of genuine payments when switched on.\n\nLikelihood 3 x impact 4 = 12. Source: plan; incident 5; F13.\nAI-drafted (Claude), reviewed by OO.",
-                  "mitigation": "Feature flags, canary release watching the block rate, automatic rollback. Requirement: SR-24 (new). Phase 5."
+                  "severity": "High",
+                  "score": "15",
+                  "description": "A bad fraud rule (v2 flags every amount divisible by 8) blocks about 12.5% of genuine payments when switched on, breaching the impact tolerance for making a payment.\n\nLikelihood 3 x impact 5 = 15. Source: plan; incident 5; F13; impact raised in Phase 0 review.\nReviewed by OO.",
+                  "mitigation": "Feature flags, canary release with a block-rate threshold, automatic rollback. Requirement: SR-24. Phase 5."
                 },
                 {
-                  "id": "2a495ef7-077c-4c93-b2e9-b4e587d181ab",
-                  "threatId": "3cc4c6c1-fd0f-48d9-a34a-3c8d279d3329",
+                  "id": "abc1adc0-fd4d-400a-9de1-a533f3aa7d07",
+                  "threatId": "86c4ba7a-bd32-4d23-8f39-36b85e8c9303",
                   "number": 30,
-                  "title": "T24 Once more than one worker runs, two opposite transfers (A to B, B to A) lock the accounts in different orders and deadlock; PostgreSQL aborts one, and because BRPOP already removed it, that transfer is lost",
+                  "title": "T24 Once more than one worker runs, two opposite transfers (A to B, B to A) lock the accounts in different orders and deadlock; PostgreSQL aborts one, and because BRPOP already removed it, that transfer is lost. Release blocker: fix before a second worker runs",
                   "type": "Denial of service",
                   "modelType": "STRIDE",
                   "status": "Open",
                   "severity": "Medium",
-                  "score": "8",
-                  "description": "Once more than one worker runs, two opposite transfers (A to B, B to A) lock the accounts in different orders and deadlock; PostgreSQL aborts one, and because BRPOP already removed it, that transfer is lost.\n\nLikelihood 2 x impact 4 = 8. Source: STRIDE GPT (Gemini); not possible in v1.0.0, which runs one worker.\nSTRIDE GPT (Gemini) finding, reviewed by OO.",
-                  "mitigation": "Lock accounts in a fixed order (sorted IDs); Redis Streams with acknowledgement so an aborted transfer is retried. Requirement: SR-12, SR-13. Phase 1."
+                  "score": "10",
+                  "description": "Once more than one worker runs, two opposite transfers (A to B, B to A) lock the accounts in different orders and deadlock; PostgreSQL aborts one, and because BRPOP already removed it, that transfer is lost. Release blocker: fix before a second worker runs.\n\nLikelihood 2 x impact 5 = 10. Source: STRIDE GPT (Gemini); impact raised in Phase 0 review.\nSTRIDE GPT (Gemini) finding, reviewed by OO.",
+                  "mitigation": "Lock accounts in a fixed order (sorted IDs); acknowledged queue so an aborted transfer is retried. Requirement: SR-12, SR-13. Phase 1."
                 },
                 {
-                  "id": "f47f91d3-3377-4557-933e-60f09719c762",
-                  "threatId": "c375866f-fe0a-4ca9-bc30-4efacb914c29",
+                  "id": "d824571a-f925-413b-aa82-687cbe42516d",
+                  "threatId": "78c07cd6-ad37-48ab-a0a4-e50b1992abd9",
                   "number": 31,
-                  "title": "T24 Once more than one worker runs, two opposite transfers (A to B, B to A) lock the accounts in different orders and deadlock; PostgreSQL aborts one, and because BRPOP already removed it, that transfer is lost",
+                  "title": "T24 Once more than one worker runs, two opposite transfers (A to B, B to A) lock the accounts in different orders and deadlock; PostgreSQL aborts one, and because BRPOP already removed it, that transfer is lost. Release blocker: fix before a second worker runs",
                   "type": "Repudiation",
                   "modelType": "STRIDE",
                   "status": "Open",
                   "severity": "Medium",
-                  "score": "8",
-                  "description": "Once more than one worker runs, two opposite transfers (A to B, B to A) lock the accounts in different orders and deadlock; PostgreSQL aborts one, and because BRPOP already removed it, that transfer is lost.\n\nLikelihood 2 x impact 4 = 8. Source: STRIDE GPT (Gemini); not possible in v1.0.0, which runs one worker.\nSTRIDE GPT (Gemini) finding, reviewed by OO.",
-                  "mitigation": "Lock accounts in a fixed order (sorted IDs); Redis Streams with acknowledgement so an aborted transfer is retried. Requirement: SR-12, SR-13. Phase 1."
+                  "score": "10",
+                  "description": "Once more than one worker runs, two opposite transfers (A to B, B to A) lock the accounts in different orders and deadlock; PostgreSQL aborts one, and because BRPOP already removed it, that transfer is lost. Release blocker: fix before a second worker runs.\n\nLikelihood 2 x impact 5 = 10. Source: STRIDE GPT (Gemini); impact raised in Phase 0 review.\nSTRIDE GPT (Gemini) finding, reviewed by OO.",
+                  "mitigation": "Lock accounts in a fixed order (sorted IDs); acknowledged queue so an aborted transfer is retried. Requirement: SR-12, SR-13. Phase 1."
+                },
+                {
+                  "id": "8b393847-7ba0-4bef-b6ff-ef008da83ea1",
+                  "threatId": "51c8bd15-4c0d-403b-bb5a-9fac4a36f4ad",
+                  "number": 35,
+                  "title": "T27 A fraudster splits a large payment into many transfers just under the single-transfer limit, and the fraud check never sees the total",
+                  "type": "Tampering",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "16",
+                  "description": "A fraudster splits a large payment into many transfers just under the single-transfer limit, and the fraud check never sees the total.\n\nLikelihood 4 x impact 4 = 16. Source: AC-12; added in Phase 0 review.\nReviewed by OO.",
+                  "mitigation": "Velocity rules on count and amount per merchant over rolling windows. Requirement: SR-27. Phase 1."
                 }
               ],
               "hasOpenThreats": true,
@@ -2139,7 +2269,7 @@
                 "text": "Docker host\n(compose)"
               },
               "body": {
-                "stroke": "red",
+                "stroke": "#333333",
                 "strokeWidth": 1.5,
                 "strokeDasharray": ""
               }
@@ -2213,23 +2343,23 @@
               "items": [
                 {
                   "group": "top",
-                  "id": "394886eb-f5f3-4403-b1bb-0426ab2dc7ec"
+                  "id": "733ac0b8-841d-45d7-adc2-ffccc18b652a"
                 },
                 {
                   "group": "right",
-                  "id": "eab68235-9963-4378-8312-ca19977fa90a"
+                  "id": "16c6ea5e-ba00-41c6-8b50-755e6bdcea9f"
                 },
                 {
                   "group": "bottom",
-                  "id": "68a3f2c2-f323-4e46-b609-23dd42b57817"
+                  "id": "55c25402-7e53-41ab-bdc2-84dfce8d44f4"
                 },
                 {
                   "group": "left",
-                  "id": "54f1ca45-15df-4d24-a1fa-7c4ffb0e8400"
+                  "id": "ade5bb60-b4ef-4d24-bed3-0e41a7fdb984"
                 }
               ]
             },
-            "id": "bf16b3bc-6620-4b77-be40-2881f1816db6",
+            "id": "4dc82a43-6ef8-441a-b307-c850c9d746e9",
             "data": {
               "name": "Docker host\n(compose)",
               "description": "Server running all containers; changed by hand over SSH",
@@ -2237,22 +2367,8 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "threats": [
-                {
-                  "id": "ef1f1043-0d3d-490a-9b39-488ca1b77294",
-                  "threatId": "fb68d659-84ed-4497-ab2f-5a210d3eb4a2",
-                  "number": 9,
-                  "title": "T07 A hijacked dependency or base image enters the build, because nothing is locked, hashed or pinned by digest",
-                  "type": "Tampering",
-                  "modelType": "STRIDE",
-                  "status": "Open",
-                  "severity": "High",
-                  "score": "25",
-                  "description": "A hijacked dependency or base image enters the build, because nothing is locked, hashed or pinned by digest.\n\nLikelihood 5 x impact 5 = 25. Source: plan; incident 3; F03, F04.\nAI-drafted (Claude), reviewed by OO.",
-                  "mitigation": "Hashed lockfiles, digest pins, SCA in CI, SBOM, signing, Kyverno verify at deploy. Requirement: SR-15, SR-17. Phase 1, 2."
-                }
-              ],
-              "hasOpenThreats": true,
+              "threats": [],
+              "hasOpenThreats": false,
               "handlesCardPayment": false,
               "handlesGoodsOrServices": false,
               "isWebApplication": false,
@@ -2350,23 +2466,23 @@
               "items": [
                 {
                   "group": "top",
-                  "id": "a2134865-4418-4a8d-863e-2c768c0288a4"
+                  "id": "9d3eb992-ae6e-458d-b26d-1026792ca4e3"
                 },
                 {
                   "group": "right",
-                  "id": "ceaf1e53-3277-455c-94f9-01adbf89f07f"
+                  "id": "8007f755-2bc6-4f95-a938-f0b0c6525985"
                 },
                 {
                   "group": "bottom",
-                  "id": "ca61ca99-d9bc-4cd5-be1f-2267a0d32810"
+                  "id": "221ddc42-77a7-486e-91e6-8ccd14ef4e1f"
                 },
                 {
                   "group": "left",
-                  "id": "6b154c0b-00c7-4c7b-af7e-51056c0ff9c6"
+                  "id": "297c346e-5f59-45d1-81db-c3020452e79f"
                 }
               ]
             },
-            "id": "fc7e7f0f-5b1f-4ce0-ab42-3a157afd4d0a",
+            "id": "28c43580-7e5c-4472-af0c-ed2a43d12600",
             "data": {
               "name": "Config\n(compose, .env,\ncode defaults)",
               "description": "Database password in plain text (F06)",
@@ -2376,17 +2492,17 @@
               "reasonOutOfScope": "",
               "threats": [
                 {
-                  "id": "821464fd-2700-413b-b244-49f10f13c147",
-                  "threatId": "f5b53788-7c09-4697-8c79-ba02faec5868",
+                  "id": "051e2a4f-f2c0-4182-81cb-ffdd6fe8c64e",
+                  "threatId": "0422d819-5fcf-45f3-8f90-2c5cff9d22b3",
                   "number": 23,
-                  "title": "T19 The database password is in the repository and repeated as code defaults, so anyone with the code can reach the database",
+                  "title": "T19 The database password is in the repository and repeated as code defaults; anyone who reaches the Docker network (through code execution in api, a host compromise, or a later exposed port) can use it",
                   "type": "Information disclosure",
                   "modelType": "STRIDE",
                   "status": "Open",
                   "severity": "High",
                   "score": "20",
-                  "description": "The database password is in the repository and repeated as code defaults, so anyone with the code can reach the database.\n\nLikelihood 4 x impact 5 = 20. Source: AC-14; F06.\nAI-drafted (Claude), reviewed by OO.",
-                  "mitigation": "Secrets from OpenBao and Key Vault, no defaults in code, rotate the exposed password. Requirement: SR-07. Phase 3."
+                  "description": "The database password is in the repository and repeated as code defaults; anyone who reaches the Docker network (through code execution in api, a host compromise, or a later exposed port) can use it.\n\nLikelihood 4 x impact 5 = 20. Source: AC-14; F06; precondition stated in Phase 0 review.\nReviewed by OO.",
+                  "mitigation": "Remove secrets and defaults from code, rotate the exposed password, secrets manager. Requirement: SR-07. Phase 1, 3."
                 }
               ],
               "hasOpenThreats": true,
@@ -2487,23 +2603,23 @@
               "items": [
                 {
                   "group": "top",
-                  "id": "2834566d-96f5-4113-95d1-9872e77b7681"
+                  "id": "8560f9d1-797a-4a82-baec-b6a000a0336b"
                 },
                 {
                   "group": "right",
-                  "id": "42412896-ec44-45f4-bd4d-babad8fce983"
+                  "id": "9c39b6af-1572-4bfc-9a30-5498f0efd968"
                 },
                 {
                   "group": "bottom",
-                  "id": "4da70445-9db4-486c-9be6-271766a1b436"
+                  "id": "08612603-5f42-4fc0-96b7-d4cfbc9ba506"
                 },
                 {
                   "group": "left",
-                  "id": "43b53d5a-3694-4ab1-825b-b354c52ccbcf"
+                  "id": "2ecf4a5e-84ca-4d53-b685-800bda8ad265"
                 }
               ]
             },
-            "id": "01843764-0bb9-4303-9fa8-b81cfebbfcd1",
+            "id": "59dfad8a-8b7f-4500-b6bb-dd9248c8022a",
             "data": {
               "name": "PostgreSQL\n(accounts,\ntransfers)",
               "description": "Merchant names, balances, transfer history. Not encrypted in transit",
@@ -2513,8 +2629,8 @@
               "reasonOutOfScope": "",
               "threats": [
                 {
-                  "id": "74bd6c43-b5fd-410b-8fe4-eb585a4845ad",
-                  "threatId": "9eb092fb-2795-4daf-b894-f25d1d768ca5",
+                  "id": "20bd0193-fe42-4acf-b2e2-20df3f649a4d",
+                  "threatId": "e2497734-4b67-48ef-b1df-56a343d16995",
                   "number": 24,
                   "title": "T20 Anyone with the database password can change balances directly as the database superuser (the app logs in as the bootstrap user), and no audit trail records it",
                   "type": "Tampering",
@@ -2522,12 +2638,12 @@
                   "status": "Open",
                   "severity": "High",
                   "score": "15",
-                  "description": "Anyone with the database password can change balances directly as the database superuser (the app logs in as the bootstrap user), and no audit trail records it.\n\nLikelihood 3 x impact 5 = 15. Source: analyst review; superuser detail from STRIDE GPT.\nAI-drafted (Claude), reviewed by OO.",
-                  "mitigation": "Separate least-privilege DB roles for api and worker, database audit logging, balance reconciliation. Requirement: SR-06, SR-07. Phase 3, 4."
+                  "description": "Anyone with the database password can change balances directly as the database superuser (the app logs in as the bootstrap user), and no audit trail records it.\n\nLikelihood 3 x impact 5 = 15. Source: analyst review; superuser detail from STRIDE GPT.\nReviewed by OO.",
+                  "mitigation": "Separate least-privilege DB roles for api and worker, database audit logging, daily balance reconciliation. Requirement: SR-31, SR-06, SR-13. Phase 1, 4."
                 },
                 {
-                  "id": "d2594499-bb0c-44c6-b6dd-d0c02fe2ccea",
-                  "threatId": "183fa07f-486a-42c7-814e-6fd92d8eabee",
+                  "id": "7b38dea2-cabe-4480-a5e7-a4efbcadb5e9",
+                  "threatId": "d2067f77-3fc1-44ab-aef1-b396660f5cf0",
                   "number": 25,
                   "title": "T20 Anyone with the database password can change balances directly as the database superuser (the app logs in as the bootstrap user), and no audit trail records it",
                   "type": "Repudiation",
@@ -2535,8 +2651,34 @@
                   "status": "Open",
                   "severity": "High",
                   "score": "15",
-                  "description": "Anyone with the database password can change balances directly as the database superuser (the app logs in as the bootstrap user), and no audit trail records it.\n\nLikelihood 3 x impact 5 = 15. Source: analyst review; superuser detail from STRIDE GPT.\nAI-drafted (Claude), reviewed by OO.",
-                  "mitigation": "Separate least-privilege DB roles for api and worker, database audit logging, balance reconciliation. Requirement: SR-06, SR-07. Phase 3, 4."
+                  "description": "Anyone with the database password can change balances directly as the database superuser (the app logs in as the bootstrap user), and no audit trail records it.\n\nLikelihood 3 x impact 5 = 15. Source: analyst review; superuser detail from STRIDE GPT.\nReviewed by OO.",
+                  "mitigation": "Separate least-privilege DB roles for api and worker, database audit logging, daily balance reconciliation. Requirement: SR-31, SR-06, SR-13. Phase 1, 4."
+                },
+                {
+                  "id": "a3f20de3-2459-4a54-90db-eabbfda162cd",
+                  "threatId": "7a3f2f0c-613d-494a-a3ae-917e08b3a36b",
+                  "number": 37,
+                  "title": "T29 The ledger is lost or corrupted (failure, mistake or ransomware) with no backups at all, only a Docker volume, so balances and transfers cannot be restored",
+                  "type": "Denial of service",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "15",
+                  "description": "The ledger is lost or corrupted (failure, mistake or ransomware) with no backups at all, only a Docker volume, so balances and transfers cannot be restored.\n\nLikelihood 3 x impact 5 = 15. Source: added in Phase 0 review.\nReviewed by OO.",
+                  "mitigation": "Synchronous replica (RPO 0), immutable backups kept separately, tested restores, reconciliation before reopening. Requirement: SR-19. Phase 4."
+                },
+                {
+                  "id": "0966c042-4963-4386-bd23-944614521875",
+                  "threatId": "d2c5bd88-1465-4510-ae5a-0e2fcdc6da0a",
+                  "number": 38,
+                  "title": "T29 The ledger is lost or corrupted (failure, mistake or ransomware) with no backups at all, only a Docker volume, so balances and transfers cannot be restored",
+                  "type": "Tampering",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "15",
+                  "description": "The ledger is lost or corrupted (failure, mistake or ransomware) with no backups at all, only a Docker volume, so balances and transfers cannot be restored.\n\nLikelihood 3 x impact 5 = 15. Source: added in Phase 0 review.\nReviewed by OO.",
+                  "mitigation": "Synchronous replica (RPO 0), immutable backups kept separately, tested restores, reconciliation before reopening. Requirement: SR-19. Phase 4."
                 }
               ],
               "hasOpenThreats": true,
@@ -2637,23 +2779,23 @@
               "items": [
                 {
                   "group": "top",
-                  "id": "bcbcd642-861b-4260-9e78-a8eeb67f940a"
+                  "id": "f2eb83a3-97e4-4b1d-ad75-ad1b4cc75d94"
                 },
                 {
                   "group": "right",
-                  "id": "7c16f128-e172-40e4-aae7-8147829658b0"
+                  "id": "aba80373-c5d0-4737-9283-41d4d413e13f"
                 },
                 {
                   "group": "bottom",
-                  "id": "e86bd23a-c234-48a9-96e2-17ce31a28f27"
+                  "id": "f193bf92-aa29-4d36-b548-9c331016a95d"
                 },
                 {
                   "group": "left",
-                  "id": "dd7e1d1b-dcf0-4c75-adca-506843764808"
+                  "id": "c11602b8-cc04-4868-a95d-7d2caf3b1fe6"
                 }
               ]
             },
-            "id": "661b6cf2-b0a2-4d9c-8ddd-2d5ce11e4524",
+            "id": "ca928442-9f74-4604-afb0-cf8f8e466294",
             "data": {
               "name": "Redis\n(transfer queue)",
               "description": "List of pending transfer IDs; BRPOP removes items before they are processed (F10)",
@@ -2663,34 +2805,157 @@
               "reasonOutOfScope": "",
               "threats": [
                 {
-                  "id": "f870fc75-dd8b-4745-ba41-21b7483aff69",
-                  "threatId": "60831481-f777-4353-824a-1a8f73f5ed7d",
+                  "id": "289d1872-88f7-4c8e-a388-1301acb08d87",
+                  "threatId": "e6c4e531-8d73-48ea-801e-ba34fb8de064",
                   "number": 21,
-                  "title": "T18 Redis has no authentication, so anything on the network can add, remove or reorder queued transfers",
+                  "title": "T18 Redis has no authentication, so anything on the Docker network (for example code running in a compromised api container) can add, remove or reorder queued transfers",
                   "type": "Tampering",
                   "modelType": "STRIDE",
                   "status": "Open",
                   "severity": "Medium",
                   "score": "12",
-                  "description": "Redis has no authentication, so anything on the network can add, remove or reorder queued transfers.\n\nLikelihood 3 x impact 4 = 12. Source: analyst review of docker-compose.yml.\nAI-drafted (Claude), reviewed by OO.",
-                  "mitigation": "Redis AUTH with per-service ACLs, network policy so only api and worker can reach it, TLS. Requirement: SR-07, SR-08. Phase 3."
+                  "description": "Redis has no authentication, so anything on the Docker network (for example code running in a compromised api container) can add, remove or reorder queued transfers.\n\nLikelihood 3 x impact 4 = 12. Source: analyst review of docker-compose.yml.\nReviewed by OO.",
+                  "mitigation": "Redis AUTH with per-service ACLs, network rules so only api and worker can reach it, TLS. Requirement: SR-31, SR-08. Phase 1, 3."
                 },
                 {
-                  "id": "3b748497-4a2a-4962-a029-b73b4d44cb64",
-                  "threatId": "b3e4c29d-9588-4526-a6c2-026f0726e90e",
+                  "id": "d20a634c-fec8-4a42-bab5-2b6d760d24f0",
+                  "threatId": "d39ac9f3-3658-455a-95a1-e2e42124e79d",
                   "number": 22,
-                  "title": "T18 Redis has no authentication, so anything on the network can add, remove or reorder queued transfers",
+                  "title": "T18 Redis has no authentication, so anything on the Docker network (for example code running in a compromised api container) can add, remove or reorder queued transfers",
                   "type": "Spoofing",
                   "modelType": "STRIDE",
                   "status": "Open",
                   "severity": "Medium",
                   "score": "12",
-                  "description": "Redis has no authentication, so anything on the network can add, remove or reorder queued transfers.\n\nLikelihood 3 x impact 4 = 12. Source: analyst review of docker-compose.yml.\nAI-drafted (Claude), reviewed by OO.",
-                  "mitigation": "Redis AUTH with per-service ACLs, network policy so only api and worker can reach it, TLS. Requirement: SR-07, SR-08. Phase 3."
+                  "description": "Redis has no authentication, so anything on the Docker network (for example code running in a compromised api container) can add, remove or reorder queued transfers.\n\nLikelihood 3 x impact 4 = 12. Source: analyst review of docker-compose.yml.\nReviewed by OO.",
+                  "mitigation": "Redis AUTH with per-service ACLs, network rules so only api and worker can reach it, TLS. Requirement: SR-31, SR-08. Phase 1, 3."
                 }
               ],
               "hasOpenThreats": true,
               "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 620,
+              "y": 0
+            },
+            "size": {
+              "width": 160,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Container logs\n(stdout)"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "12c14ff7-be42-423b-884e-3ce014b76cda"
+                },
+                {
+                  "group": "right",
+                  "id": "fd515d06-df79-4a43-9f6e-e391a74fd156"
+                },
+                {
+                  "group": "bottom",
+                  "id": "d45cdd9e-9535-4456-b311-e4a34142cd14"
+                },
+                {
+                  "group": "left",
+                  "id": "dd4c0a75-a37d-4ad5-9c0b-ea667a453b5f"
+                }
+              ]
+            },
+            "id": "5b08dcdd-e00e-4e29-a564-153aa6d47aa3",
+            "data": {
+              "name": "Container logs\n(stdout)",
+              "description": "What web, api and worker print; read by anyone with host access. PII must never reach here (SR-06)",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "isALog": true,
               "storesCredentials": false,
               "isEncrypted": false,
               "isSigned": false
@@ -2755,40 +3020,40 @@
               "protocol": "HTTP",
               "threats": [
                 {
-                  "id": "3a920b9a-a8d6-4fb2-b6fb-2e552afbef18",
-                  "threatId": "3f5976e8-651c-40f4-ae12-ddc9b16dae44",
+                  "id": "39d1f834-a902-4bef-b26a-7a6e7feb7e46",
+                  "threatId": "89d078ca-31d9-4ecd-959e-8de74ae1b720",
                   "number": 27,
-                  "title": "T22 The dashboard is served over plain HTTP on the public internet, so traffic can be read and the page changed in transit",
+                  "title": "T22 The dashboard is served over plain HTTP on the public internet, so an attacker on the network path can read traffic and inject script that bypasses every browser-side control",
                   "type": "Information disclosure",
                   "modelType": "STRIDE",
                   "status": "Open",
-                  "severity": "Medium",
-                  "score": "12",
-                  "description": "The dashboard is served over plain HTTP on the public internet, so traffic can be read and the page changed in transit.\n\nLikelihood 3 x impact 4 = 12. Source: F07.\nAI-drafted (Claude), reviewed by OO.",
-                  "mitigation": "TLS 1.2+ at the gateway with cert-manager; HSTS. Requirement: SR-08, SR-14. Phase 3."
+                  "severity": "High",
+                  "score": "15",
+                  "description": "The dashboard is served over plain HTTP on the public internet, so an attacker on the network path can read traffic and inject script that bypasses every browser-side control.\n\nLikelihood 3 x impact 5 = 15. Source: F07; impact raised in Phase 0 review.\nReviewed by OO.",
+                  "mitigation": "TLS 1.2+ at the edge before any credentials or personal data are handled; HSTS. Requirement: SR-08, SR-14. Phase 1."
                 },
                 {
-                  "id": "e4078797-dd40-4727-9812-afafd5435487",
-                  "threatId": "ed13db87-3940-42ef-9bcd-59f45423ee49",
+                  "id": "dc13d164-65b3-4e19-800e-51fa37e85e6e",
+                  "threatId": "af1ca739-c723-4a8d-b351-cdd80c1ace8c",
                   "number": 28,
-                  "title": "T22 The dashboard is served over plain HTTP on the public internet, so traffic can be read and the page changed in transit",
+                  "title": "T22 The dashboard is served over plain HTTP on the public internet, so an attacker on the network path can read traffic and inject script that bypasses every browser-side control",
                   "type": "Tampering",
                   "modelType": "STRIDE",
                   "status": "Open",
-                  "severity": "Medium",
-                  "score": "12",
-                  "description": "The dashboard is served over plain HTTP on the public internet, so traffic can be read and the page changed in transit.\n\nLikelihood 3 x impact 4 = 12. Source: F07.\nAI-drafted (Claude), reviewed by OO.",
-                  "mitigation": "TLS 1.2+ at the gateway with cert-manager; HSTS. Requirement: SR-08, SR-14. Phase 3."
+                  "severity": "High",
+                  "score": "15",
+                  "description": "The dashboard is served over plain HTTP on the public internet, so an attacker on the network path can read traffic and inject script that bypasses every browser-side control.\n\nLikelihood 3 x impact 5 = 15. Source: F07; impact raised in Phase 0 review.\nReviewed by OO.",
+                  "mitigation": "TLS 1.2+ at the edge before any credentials or personal data are handled; HSTS. Requirement: SR-08, SR-14. Phase 1."
                 }
               ],
               "isTrustBoundary": false
             },
-            "id": "0c811e01-1ea8-4435-86ac-d79deeffbc8a",
+            "id": "d46938c1-bdc4-45ab-88ad-50fe4efe8785",
             "source": {
-              "cell": "9f3b2caf-24cd-4164-a4ce-02ccaef5821e"
+              "cell": "d025ce90-1ec6-48d8-91c0-fc6ca8a211ff"
             },
             "target": {
-              "cell": "ee57ad3d-19b3-4302-b0df-8ba444a05c60"
+              "cell": "336aabfb-8f28-4803-9fb3-8dbe8e186958"
             }
           },
           {
@@ -2850,40 +3115,40 @@
               "protocol": "HTTP",
               "threats": [
                 {
-                  "id": "8e35fb68-c0a1-4260-9f9c-d02365b2e6a5",
-                  "threatId": "e711a13c-9f41-4055-a665-c78a1149d536",
+                  "id": "5f94915c-314c-4299-92a7-78ca28854fb7",
+                  "threatId": "bc88aa86-2dfb-499d-a3f9-bc36daf02527",
                   "number": 7,
-                  "title": "T05 Script stored in a transfer field runs in other merchants' browsers and can steal their sessions",
+                  "title": "T05 Script stored in a transfer field runs in other merchants' browsers, so an attacker can act as them in the dashboard (and steal their sessions once sign-in exists)",
                   "type": "Tampering",
                   "modelType": "STRIDE",
                   "status": "Open",
                   "severity": "High",
                   "score": "16",
-                  "description": "Script stored in a transfer field runs in other merchants' browsers and can steal their sessions.\n\nLikelihood 4 x impact 4 = 16. Source: plan; proved in Step 3.1 (Screenshot 10).\nAI-drafted (Claude), reviewed by OO.",
+                  "description": "Script stored in a transfer field runs in other merchants' browsers, so an attacker can act as them in the dashboard (and steal their sessions once sign-in exists).\n\nLikelihood 4 x impact 4 = 16. Source: plan; proved in Step 3.1 (Screenshot 10).\nReviewed by OO.",
                   "mitigation": "Output encoding with textContent, account ID allow list, strict CSP. Requirement: SR-02, SR-03. Phase 1."
                 },
                 {
-                  "id": "fb5bd61a-a2f4-477d-97f2-18e42edefeb5",
-                  "threatId": "9f6eb551-6eb8-4693-b03d-bdf4f63829fd",
+                  "id": "281f487d-224f-4675-8f4a-f4e144267ed8",
+                  "threatId": "07553b87-9009-480e-8514-1e3d0c4ae970",
                   "number": 8,
-                  "title": "T05 Script stored in a transfer field runs in other merchants' browsers and can steal their sessions",
+                  "title": "T05 Script stored in a transfer field runs in other merchants' browsers, so an attacker can act as them in the dashboard (and steal their sessions once sign-in exists)",
                   "type": "Information disclosure",
                   "modelType": "STRIDE",
                   "status": "Open",
                   "severity": "High",
                   "score": "16",
-                  "description": "Script stored in a transfer field runs in other merchants' browsers and can steal their sessions.\n\nLikelihood 4 x impact 4 = 16. Source: plan; proved in Step 3.1 (Screenshot 10).\nAI-drafted (Claude), reviewed by OO.",
+                  "description": "Script stored in a transfer field runs in other merchants' browsers, so an attacker can act as them in the dashboard (and steal their sessions once sign-in exists).\n\nLikelihood 4 x impact 4 = 16. Source: plan; proved in Step 3.1 (Screenshot 10).\nReviewed by OO.",
                   "mitigation": "Output encoding with textContent, account ID allow list, strict CSP. Requirement: SR-02, SR-03. Phase 1."
                 }
               ],
               "isTrustBoundary": false
             },
-            "id": "f424dddc-8f26-46bd-b259-26a10806f5b4",
+            "id": "8f962fb9-ab58-41ad-9bec-6407eb8387d3",
             "source": {
-              "cell": "ee57ad3d-19b3-4302-b0df-8ba444a05c60"
+              "cell": "336aabfb-8f28-4803-9fb3-8dbe8e186958"
             },
             "target": {
-              "cell": "9f3b2caf-24cd-4164-a4ce-02ccaef5821e"
+              "cell": "d025ce90-1ec6-48d8-91c0-fc6ca8a211ff"
             },
             "vertices": [
               {
@@ -2951,8 +3216,8 @@
               "protocol": "HTTP",
               "threats": [
                 {
-                  "id": "329347a0-9812-4411-8226-408151f4abda",
-                  "threatId": "b16eb841-9ce6-4819-8e9b-b7149a9272a0",
+                  "id": "07e32751-5996-416f-8421-ac5d8a59b069",
+                  "threatId": "d3203a47-6e77-46c6-b9e9-cdc2d39a2cd6",
                   "number": 13,
                   "title": "T10 A transfer flood or salary-day spike exhausts the API, and the unbounded Redis queue grows until it runs out of memory",
                   "type": "Denial of service",
@@ -2960,38 +3225,38 @@
                   "status": "Open",
                   "severity": "Medium",
                   "score": "12",
-                  "description": "A transfer flood or salary-day spike exhausts the API, and the unbounded Redis queue grows until it runs out of memory.\n\nLikelihood 4 x impact 3 = 12. Source: plan; loadtest/salary-day.js; Redis memory point from STRIDE GPT.\nAI-drafted (Claude), reviewed by OO.",
+                  "description": "A transfer flood or salary-day spike exhausts the API, and the unbounded Redis queue grows until it runs out of memory.\n\nLikelihood 4 x impact 3 = 12. Source: plan; loadtest/salary-day.js; Redis memory point from STRIDE GPT.\nReviewed by OO.",
                   "mitigation": "Rate limits at the gateway, autoscaling, queue length limit and back-pressure. Requirement: SR-11. Phase 3, 4."
                 },
                 {
-                  "id": "d5f29910-1208-479f-ac96-d9150dd1cb9f",
-                  "threatId": "10d30608-c1c4-4a0d-a522-9fd728a9b05d",
+                  "id": "36e8d6de-6967-4251-990e-420f99a3f224",
+                  "threatId": "d0e6bdbd-d37e-4044-8355-24735046bc18",
                   "number": 19,
                   "title": "T16 A captured transfer request is replayed and pays out twice, because there is no idempotency key",
                   "type": "Tampering",
                   "modelType": "STRIDE",
                   "status": "Open",
                   "severity": "High",
-                  "score": "16",
-                  "description": "A captured transfer request is replayed and pays out twice, because there is no idempotency key.\n\nLikelihood 4 x impact 4 = 16. Source: AC-03.\nAI-drafted (Claude), reviewed by OO.",
+                  "score": "20",
+                  "description": "A captured transfer request is replayed and pays out twice, because there is no idempotency key.\n\nLikelihood 4 x impact 5 = 20. Source: AC-03; impact raised in Phase 0 review.\nReviewed by OO.",
                   "mitigation": "Idempotency key per transfer, stored and checked server-side. Requirement: SR-04. Phase 1."
                 }
               ],
               "isTrustBoundary": false
             },
-            "id": "13124d78-6b45-4140-9122-fc8b892f71d8",
+            "id": "a044e631-c4af-47ee-ae53-bd51a49363b6",
             "source": {
-              "cell": "a1ba5492-aef5-4814-b131-98d0f3af78b5"
+              "cell": "708cf7d4-4ef6-4b96-b1a7-d7c138006402"
             },
             "target": {
-              "cell": "4a5006cd-1ee0-482d-a8f5-6187a5572899"
+              "cell": "6a319ae3-8fef-48d1-806d-24413eb0310f"
             }
           },
           {
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
                 "targetMarker": {
                   "name": "block"
                 },
@@ -3039,20 +3304,34 @@
               "description": "nginx forwards the browser's API calls",
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": false,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "HTTP",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "f329dfc8-9c19-45b7-b762-ca21964a36e1",
+                  "threatId": "38c107eb-674e-4c35-a47d-6d5ffd5cd394",
+                  "number": 36,
+                  "title": "T28 Once rate limits and sign-in exist, a client spoofs forwarded headers (X-Forwarded-For, Host) through nginx to dodge limits, and cookie-based dashboard sessions are open to cross-site request forgery",
+                  "type": "Spoofing",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "Low",
+                  "score": "6",
+                  "description": "Once rate limits and sign-in exist, a client spoofs forwarded headers (X-Forwarded-For, Host) through nginx to dodge limits, and cookie-based dashboard sessions are open to cross-site request forgery.\n\nLikelihood 2 x impact 3 = 6. Source: added in Phase 0 review.\nReviewed by OO.",
+                  "mitigation": "Limits keyed on the token subject, nginx overwrites forwarded headers, SameSite cookies and CSRF tokens for the dashboard. Requirement: SR-11, SR-09. Phase 1, 3."
+                }
+              ],
               "isTrustBoundary": false
             },
-            "id": "98a06892-a30f-4b9d-b2de-889ce0949590",
+            "id": "1439cf3c-d7b2-416f-8e59-d37f908e0ca2",
             "source": {
-              "cell": "ee57ad3d-19b3-4302-b0df-8ba444a05c60"
+              "cell": "336aabfb-8f28-4803-9fb3-8dbe8e186958"
             },
             "target": {
-              "cell": "4a5006cd-1ee0-482d-a8f5-6187a5572899"
+              "cell": "6a319ae3-8fef-48d1-806d-24413eb0310f"
             }
           },
           {
@@ -3114,8 +3393,8 @@
               "protocol": "PostgreSQL",
               "threats": [
                 {
-                  "id": "241b896f-57be-4617-95ea-140d00286c87",
-                  "threatId": "007409b4-0256-4045-bccd-b1f20cbac195",
+                  "id": "8f4c303a-b78f-46a8-a750-0390b4c9743f",
+                  "threatId": "4519e643-c3b3-4dad-bcc6-448db3c80499",
                   "number": 11,
                   "title": "T09 Plain-text traffic between services can be read or changed inside the network",
                   "type": "Information disclosure",
@@ -3123,12 +3402,12 @@
                   "status": "Open",
                   "severity": "High",
                   "score": "15",
-                  "description": "Plain-text traffic between services can be read or changed inside the network.\n\nLikelihood 3 x impact 5 = 15. Source: plan; F07.\nAI-drafted (Claude), reviewed by OO.",
+                  "description": "Plain-text traffic between services can be read or changed inside the network.\n\nLikelihood 3 x impact 5 = 15. Source: plan; F07.\nReviewed by OO.",
                   "mitigation": "mTLS between services (Istio ambient), TLS to PostgreSQL and Redis. Requirement: SR-08. Phase 3."
                 },
                 {
-                  "id": "aa710795-4e60-447f-8b3d-c15f72173df7",
-                  "threatId": "44267f41-ba85-4de9-bfe0-da6e7a10e9f8",
+                  "id": "6c69c823-654f-4414-9a4e-805482538164",
+                  "threatId": "c60ec23d-7797-4caa-b9b4-413c26ac1de7",
                   "number": 12,
                   "title": "T09 Plain-text traffic between services can be read or changed inside the network",
                   "type": "Tampering",
@@ -3136,18 +3415,18 @@
                   "status": "Open",
                   "severity": "High",
                   "score": "15",
-                  "description": "Plain-text traffic between services can be read or changed inside the network.\n\nLikelihood 3 x impact 5 = 15. Source: plan; F07.\nAI-drafted (Claude), reviewed by OO.",
+                  "description": "Plain-text traffic between services can be read or changed inside the network.\n\nLikelihood 3 x impact 5 = 15. Source: plan; F07.\nReviewed by OO.",
                   "mitigation": "mTLS between services (Istio ambient), TLS to PostgreSQL and Redis. Requirement: SR-08. Phase 3."
                 }
               ],
               "isTrustBoundary": false
             },
-            "id": "79f2f9d2-d7b3-4f4e-9fe5-015093d58307",
+            "id": "f580fad3-6f30-4327-9232-2491d77766f9",
             "source": {
-              "cell": "4a5006cd-1ee0-482d-a8f5-6187a5572899"
+              "cell": "6a319ae3-8fef-48d1-806d-24413eb0310f"
             },
             "target": {
-              "cell": "01843764-0bb9-4303-9fa8-b81cfebbfcd1"
+              "cell": "59dfad8a-8b7f-4500-b6bb-dd9248c8022a"
             }
           },
           {
@@ -3210,12 +3489,12 @@
               "threats": [],
               "isTrustBoundary": false
             },
-            "id": "ea10f8ac-e5a9-4172-9298-a5c37f380383",
+            "id": "5f49d4b4-a1e5-48ef-8645-e9f4df6e4067",
             "source": {
-              "cell": "4a5006cd-1ee0-482d-a8f5-6187a5572899"
+              "cell": "6a319ae3-8fef-48d1-806d-24413eb0310f"
             },
             "target": {
-              "cell": "661b6cf2-b0a2-4d9c-8ddd-2d5ce11e4524"
+              "cell": "ca928442-9f74-4604-afb0-cf8f8e466294"
             }
           },
           {
@@ -3277,8 +3556,8 @@
               "protocol": "Redis",
               "threats": [
                 {
-                  "id": "f29765f2-698c-40a3-94f2-5ddb9df5cfb1",
-                  "threatId": "be924014-c92c-4166-94c1-8c3a381a0380",
+                  "id": "2347b071-fa04-494c-a1c0-f9b675136a14",
+                  "threatId": "8a657ad9-287a-4ce8-828c-9142208c7f0e",
                   "number": 14,
                   "title": "T11 A transfer is lost if the worker stops after BRPOP removes it and before it commits, with no record it existed in the queue",
                   "type": "Repudiation",
@@ -3286,12 +3565,12 @@
                   "status": "Open",
                   "severity": "Medium",
                   "score": "12",
-                  "description": "A transfer is lost if the worker stops after BRPOP removes it and before it commits, with no record it existed in the queue.\n\nLikelihood 3 x impact 4 = 12. Source: plan; F10.\nAI-drafted (Claude), reviewed by OO.",
+                  "description": "A transfer is lost if the worker stops after BRPOP removes it and before it commits, with no record it existed in the queue.\n\nLikelihood 3 x impact 4 = 12. Source: plan; F10.\nReviewed by OO.",
                   "mitigation": "Redis Streams with acknowledgement, reconciliation of stuck PENDING transfers, audit log. Requirement: SR-13, SR-06. Phase 1."
                 },
                 {
-                  "id": "24f1e950-7883-48dd-9e96-0e6d7223e612",
-                  "threatId": "6cc5dc80-02ea-42af-ac2c-8cb91e7d72f4",
+                  "id": "16f916bc-e52b-45a6-8682-bd23f4fb587b",
+                  "threatId": "035ae6b4-36e8-49d3-8bc7-65bfb196ca3d",
                   "number": 15,
                   "title": "T11 A transfer is lost if the worker stops after BRPOP removes it and before it commits, with no record it existed in the queue",
                   "type": "Denial of service",
@@ -3299,18 +3578,18 @@
                   "status": "Open",
                   "severity": "Medium",
                   "score": "12",
-                  "description": "A transfer is lost if the worker stops after BRPOP removes it and before it commits, with no record it existed in the queue.\n\nLikelihood 3 x impact 4 = 12. Source: plan; F10.\nAI-drafted (Claude), reviewed by OO.",
+                  "description": "A transfer is lost if the worker stops after BRPOP removes it and before it commits, with no record it existed in the queue.\n\nLikelihood 3 x impact 4 = 12. Source: plan; F10.\nReviewed by OO.",
                   "mitigation": "Redis Streams with acknowledgement, reconciliation of stuck PENDING transfers, audit log. Requirement: SR-13, SR-06. Phase 1."
                 }
               ],
               "isTrustBoundary": false
             },
-            "id": "8c166b9b-98f6-477f-a5be-50d9bdebc8fe",
+            "id": "fc1e7e90-7018-48de-9a43-988c2b4f0dde",
             "source": {
-              "cell": "661b6cf2-b0a2-4d9c-8ddd-2d5ce11e4524"
+              "cell": "ca928442-9f74-4604-afb0-cf8f8e466294"
             },
             "target": {
-              "cell": "10fad0cf-64df-46b6-84de-4a0b6e0d1129"
+              "cell": "9eedd49f-f2f8-403d-842f-f881b8886492"
             }
           },
           {
@@ -3373,12 +3652,12 @@
               "threats": [],
               "isTrustBoundary": false
             },
-            "id": "28fc67ef-41f2-436b-9433-92fc49f792b9",
+            "id": "2bbdbbdb-0937-4012-bb23-026ab02919ff",
             "source": {
-              "cell": "10fad0cf-64df-46b6-84de-4a0b6e0d1129"
+              "cell": "9eedd49f-f2f8-403d-842f-f881b8886492"
             },
             "target": {
-              "cell": "01843764-0bb9-4303-9fa8-b81cfebbfcd1"
+              "cell": "59dfad8a-8b7f-4500-b6bb-dd9248c8022a"
             }
           },
           {
@@ -3440,8 +3719,8 @@
               "protocol": "SSH",
               "threats": [
                 {
-                  "id": "39167c09-acac-4d09-ae8a-a33821ea1d74",
-                  "threatId": "10a5cec5-0be7-4cd0-8918-c3fbbfa0efbe",
+                  "id": "4bb9d744-e649-442d-9937-6f4dfaeb82b3",
+                  "threatId": "c13d6d80-c77b-4297-88c6-9a8d58eeed8b",
                   "number": 4,
                   "title": "T03 An unreviewed manual SSH release changes production, and nothing records who changed what",
                   "type": "Tampering",
@@ -3449,12 +3728,12 @@
                   "status": "Open",
                   "severity": "High",
                   "score": "20",
-                  "description": "An unreviewed manual SSH release changes production, and nothing records who changed what.\n\nLikelihood 4 x impact 5 = 20. Source: plan; incident 1; F08.\nAI-drafted (Claude), reviewed by OO.",
+                  "description": "An unreviewed manual SSH release changes production, and nothing records who changed what.\n\nLikelihood 4 x impact 5 = 20. Source: plan; incident 1; F08.\nReviewed by OO.",
                   "mitigation": "Azure Pipelines, GitOps with Argo CD, signed commits, main ruleset. Requirement: SR-16. Phase 0, 3."
                 },
                 {
-                  "id": "921700eb-cbfd-47a2-bccb-484d41b0cb5d",
-                  "threatId": "5907e1e2-620a-4da6-8bdf-dd1a7528b2c8",
+                  "id": "b9c1495a-07b0-4aad-b557-b99a7964a962",
+                  "threatId": "81825f8f-098f-464e-ab55-df1778555231",
                   "number": 5,
                   "title": "T03 An unreviewed manual SSH release changes production, and nothing records who changed what",
                   "type": "Repudiation",
@@ -3462,18 +3741,378 @@
                   "status": "Open",
                   "severity": "High",
                   "score": "20",
-                  "description": "An unreviewed manual SSH release changes production, and nothing records who changed what.\n\nLikelihood 4 x impact 5 = 20. Source: plan; incident 1; F08.\nAI-drafted (Claude), reviewed by OO.",
+                  "description": "An unreviewed manual SSH release changes production, and nothing records who changed what.\n\nLikelihood 4 x impact 5 = 20. Source: plan; incident 1; F08.\nReviewed by OO.",
                   "mitigation": "Azure Pipelines, GitOps with Argo CD, signed commits, main ruleset. Requirement: SR-16. Phase 0, 3."
                 }
               ],
               "isTrustBoundary": false
             },
-            "id": "2e6d3498-7ca2-41a8-9c1b-0eb080e4e0a4",
+            "id": "2ca81384-c1c5-4313-9f0f-6db7ce1953c1",
             "source": {
-              "cell": "99951c09-4bfb-4992-b323-80b4a86d1466"
+              "cell": "d4f78c6b-b9cc-48bb-8c8c-4cc944cf8375"
             },
             "target": {
-              "cell": "bf16b3bc-6620-4b77-be40-2881f1816db6"
+              "cell": "4dc82a43-6ef8-441a-b307-c850c9d746e9"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Responses: accounts, transfers, errors",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Responses: accounts, transfers, errors",
+              "description": "Account lists, transfer history, failure reasons and /readyz errors (T12, T15, P05)",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTP",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "89088df0-14ed-4bf1-bc26-20605b3e6946",
+            "source": {
+              "cell": "6a319ae3-8fef-48d1-806d-24413eb0310f"
+            },
+            "target": {
+              "cell": "708cf7d4-4ef6-4b96-b1a7-d7c138006402"
+            },
+            "vertices": [
+              {
+                "x": 400,
+                "y": 380
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Packages and base images",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Packages and base images",
+              "description": "pip install and docker build pull from the internet",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "02b2bee6-123e-46d4-9180-7e2fc2fa932d",
+                  "threatId": "c80f311f-87df-48f4-9a69-8e1b009dd5da",
+                  "number": 9,
+                  "title": "T07 A hijacked dependency or base image enters the build, because nothing is locked, hashed or pinned by digest",
+                  "type": "Tampering",
+                  "modelType": "STRIDE",
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "25",
+                  "description": "A hijacked dependency or base image enters the build, because nothing is locked, hashed or pinned by digest.\n\nLikelihood 5 x impact 5 = 25. Source: plan; incident 3; F03, F04.\nReviewed by OO.",
+                  "mitigation": "Hashed lockfiles, digest pins, SCA in CI, SBOM, signing, Kyverno verify at deploy. Requirement: SR-15, SR-17. Phase 1, 2."
+                }
+              ],
+              "isTrustBoundary": false
+            },
+            "id": "5fe530b8-388f-4387-8b27-a40c5d3cb477",
+            "source": {
+              "cell": "c81daaa5-0d54-45f4-85cc-b9b26a89e2a1"
+            },
+            "target": {
+              "cell": "4dc82a43-6ef8-441a-b307-c850c9d746e9"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Admin access (psql, compose)",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Admin access (psql, compose)",
+              "description": "Engineers on the host can reach the database and Redis directly",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "015db927-bfc7-433d-8d98-611d64be8bd8",
+            "source": {
+              "cell": "4dc82a43-6ef8-441a-b307-c850c9d746e9"
+            },
+            "target": {
+              "cell": "59dfad8a-8b7f-4500-b6bb-dd9248c8022a"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Logs",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Logs",
+              "description": "stdout",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "1090aa33-9024-4100-9b6b-2dd6995fce25",
+            "source": {
+              "cell": "6a319ae3-8fef-48d1-806d-24413eb0310f"
+            },
+            "target": {
+              "cell": "5b08dcdd-e00e-4e29-a564-153aa6d47aa3"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Logs",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Logs",
+              "description": "stdout",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "163f7104-a8f6-4fdc-8c45-f1209eeef10c",
+            "source": {
+              "cell": "9eedd49f-f2f8-403d-842f-f881b8886492"
+            },
+            "target": {
+              "cell": "5b08dcdd-e00e-4e29-a564-153aa6d47aa3"
             }
           },
           {
@@ -3536,12 +4175,12 @@
               "threats": [],
               "isTrustBoundary": false
             },
-            "id": "d969d801-c9ef-428b-b0a4-4ed2167e86c4",
+            "id": "d72835b2-d523-48b8-9ed5-e0ffae994767",
             "source": {
-              "cell": "fc7e7f0f-5b1f-4ce0-ab42-3a157afd4d0a"
+              "cell": "28c43580-7e5c-4472-af0c-ed2a43d12600"
             },
             "target": {
-              "cell": "4a5006cd-1ee0-482d-a8f5-6187a5572899"
+              "cell": "6a319ae3-8fef-48d1-806d-24413eb0310f"
             }
           },
           {
@@ -3604,12 +4243,12 @@
               "threats": [],
               "isTrustBoundary": false
             },
-            "id": "7d50d711-7f10-45f8-a014-440117622a8d",
+            "id": "fef71823-252a-4e03-95c5-c9c9fd7ef550",
             "source": {
-              "cell": "fc7e7f0f-5b1f-4ce0-ab42-3a157afd4d0a"
+              "cell": "28c43580-7e5c-4472-af0c-ed2a43d12600"
             },
             "target": {
-              "cell": "10fad0cf-64df-46b6-84de-4a0b6e0d1129"
+              "cell": "9eedd49f-f2f8-403d-842f-f881b8886492"
             }
           },
           {
@@ -3629,7 +4268,7 @@
             "visible": true,
             "shape": "td-text-block",
             "zIndex": 11,
-            "id": "8222ada7-01c0-4956-8d3d-104ca9072eb5",
+            "id": "7e819dbd-96e1-4316-a7b9-b6c4482a9c7b",
             "data": {
               "type": "tm.Text",
               "name": "Level 1: SterlingLine v1.0.0 as it is today.",
@@ -3641,6 +4280,6 @@
     ],
     "diagramTop": 2,
     "reviewer": "",
-    "threatTop": 34
+    "threatTop": 38
   }
 }

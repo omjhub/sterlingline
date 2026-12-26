@@ -5,7 +5,7 @@
 | Organisation | SterlingLine Payments Ltd (fictional client engagement) |
 | Processing | Collecting, checking and storing identity documents for merchant onboarding (KYC) |
 | Author | Omajuwa Okotie (OO), DevSecOps lead |
-| DPO review | OO, acting as Data Protection Officer for this exercise (no separate DPO in this engagement) |
+| DPO review | **Pending.** Needs an independent DPO or legal reviewer. The author designs and builds the system, so cannot also act as DPO (UK GDPR Article 38(6) conflict of interest) |
 | Status | Draft for Phase 0 review (AB#3) |
 | Template | Follows the ICO's DPIA process: need, description, consultation, necessity and proportionality, risks, measures, sign-off |
 
@@ -40,8 +40,8 @@ KYC document upload is not in v1.0.0; it is built in Phase 1. The ICO expects a 
 |---|---|
 | Volume | About 12,000 merchant businesses, so roughly 15,000 to 25,000 individuals (several people per business) |
 | Data categories | Identity data; contact data; document images. A document photo becomes **special category biometric data** if it is used for face matching to identify someone (UK GDPR Article 9); the provider's method decides this and is checked in consultation (section 4) |
-| Possible criminal offence data | Sanctions and politically exposed person screening can return criminal offence data (Article 10); results are stored only as pass, refer or fail, with detail kept by the provider |
-| Retention | The Money Laundering Regulations 2017, regulation 40, require identification records to be kept for five years after the business relationship ends, and personal data to be deleted after that period unless another law requires it to be kept |
+| Possible criminal offence data | Sanctions and adverse media screening can return criminal offence data (Article 10). Politically exposed person (PEP) status itself is not criminal offence data. Results are stored only as pass, refer or fail, with detail kept by the provider |
+| Retention | The Money Laundering Regulations 2017, regulation 40, require due diligence records to be kept for five years after the business relationship ends (or after an occasional transaction completes), and personal data obtained for the regulations to be deleted after that period unless another enactment or court proceedings require it to be kept, or the person consents. Transaction records within a relationship need not be kept beyond ten years. Legal to confirm the exact triggers |
 | Geography | UK; any provider processing outside the UK needs an adequacy regulation or a transfer risk assessment |
 
 ## 4. Context and consultation
@@ -59,8 +59,9 @@ KYC document upload is not in v1.0.0; it is built in Phase 1. The ICO expects a 
 
 - **Purpose**: verify merchant identity and screen for money laundering and terrorist financing, as the Money Laundering Regulations 2017 require.
 - **Lawful basis**: legal obligation, UK GDPR Article 6(1)(c).
-- **Purpose limitation**: regulation 41 of the same regulations allows personal data obtained for these checks to be processed only for preventing money laundering or terrorist financing. It must not be reused for marketing, analytics or training models.
-- **Special category basis**, if face matching is used: substantial public interest (Article 9(2)(g)) with the Data Protection Act 2018 Schedule 1 condition for preventing fraud and regulatory requirements, plus an appropriate policy document. To confirm with legal.
+- **Purpose limitation**: regulation 41 of the same regulations allows personal data obtained for these checks to be processed only for preventing money laundering or terrorist financing, unless another enactment allows it or the person consents. SterlingLine's policy is stricter: no reuse for marketing, analytics or training models.
+- **Special category basis**, if face matching is used: substantial public interest (Article 9(2)(g)) with a Data Protection Act 2018 Schedule 1 condition, plus an appropriate policy document. Candidate conditions are paragraph 10 (preventing or detecting unlawful acts) and paragraph 12 (regulatory requirements); paragraph 14 (preventing fraud) is narrower. Legal to confirm.
+- **Criminal offence data basis** (Article 10), for sanctions and adverse media screening results: a Data Protection Act 2018 Schedule 1 condition, under section 10(5). The same candidate paragraphs apply. Legal to confirm.
 
 ## 6. Necessity and proportionality
 
@@ -92,27 +93,30 @@ Each measure links to a requirement in `requirements.md`, so it is built and tes
 
 | Risk | Measure | Requirement | Residual risk |
 |---|---|---|---|
-| DR-01 | Private storage created only by Terraform; public access disabled; Checkov and Conftest block a public bucket in the pull request; daily drift detection; customer-managed encryption key in Key Vault | SR-18 | Low |
-| DR-02 | Compliance role only; access through an audited admin route; every document view logged and alerted on unusual volume; quarterly access review | SR-26 | Low |
+| DR-01 | Private storage created only by Terraform; public access blocked; Checkov and Conftest block a public bucket in the pull request; daily drift detection; customer-managed encryption key in Key Vault | SR-28, SR-18 | Low |
+| DR-02 | Compliance role only, enforced by identity and network rules; every view logged, unusual volumes alert; quarterly access review | SR-26 | Low |
 | DR-03 | No personal data in logs; PII scrubbing in the OpenTelemetry collector; pseudonymous IDs in telemetry | SR-06 | Low |
 | DR-04 | All LLM calls go through the gateway, which redacts personal data and blocks KYC fields; Langfuse traces reviewed | SR-21 | Low |
-| DR-05 | Lifecycle rule deletes documents five years after the relationship ends; deletion logged; policy check that the rule exists | SR-25 | Low |
+| DR-05 | Deletion five years after the relationship ends, triggered by the offboarding event, across storage, PostgreSQL and the provider; deletions logged and confirmed | SR-25 | Low |
 | DR-06 | KYC storage reachable only from the onboarding service and compliance role; data catalogue marks it "AML only"; no export to analytics | SR-26 | Low |
 | DR-07 | TLS 1.2 or higher to the provider, certificate validated; documents sent directly, never by email | SR-08 | Low |
-| DR-08 | Processing agreement (Article 28) covering location, retention, sub-processors and deletion; due-diligence review yearly | SR-26 | Low |
+| DR-08 | Processing agreement (Article 28) covering location, retention, sub-processors and deletion; provider deletion confirmations; due-diligence review yearly | SR-26, SR-25 | **Medium** until deletion confirmations, sub-processor controls and the face-matching method are verified |
 
 ## 9. Sign-off
 
 | Item | Outcome |
 |---|---|
-| Measures approved by | OO (DevSecOps lead) |
-| Residual risk | Low for all risks once the measures are in place. No high residual risk remains, so prior consultation with the ICO is not needed. If any measure is not delivered, the related risk stays high and this changes |
-| DPO comment (OO acting as DPO) | Proceed with the Phase 1 build on condition that SR-18, SR-25 and SR-26 are proven before any real document is stored. Confirm the provider's face-matching method and the special category condition with legal before go-live |
-| Integrated into | Phase 1 backlog (KYC upload, storage module, lifecycle rule), threat model (P01 to P09), requirements (SR-06, SR-08, SR-18, SR-21, SR-25, SR-26) |
-| Review | When the Phase 1 KYC build is complete, then yearly or on any change to the provider, data or storage |
+| Measures proposed by | OO (DevSecOps lead) |
+| Residual risk | Low for DR-01 to DR-07 **once the measures are built and proven**; Medium for DR-08 until the provider is verified. None of the measures exist yet, so this is a forecast, not a result |
+| ICO prior consultation | Not expected, but **conditional**: decided at go-live once the measures are proven, the face-matching method is known and the Article 9 and 10 conditions are confirmed. If any high residual risk remains then, the ICO is consulted before processing starts (Article 36) |
+| DPO advice | Pending an independent DPO or legal reviewer |
+| Conditions for go-live | SR-08 (external TLS), SR-07, SR-18, SR-25, SR-26 and SR-28 proven before any real document is stored; provider processing agreement signed; Article 9 and 10 conditions confirmed by legal |
+| Integrated into | Phase 1 backlog, threat model (P01 to P09, T04, T31), requirements (SR-06, SR-07, SR-08, SR-18, SR-21, SR-25, SR-26, SR-28) |
+| Review | At Phase 1 go-live, then yearly or on any change to the provider, data or storage |
 
 ## Change log
 
 | Date | Change | By |
 |---|---|---|
 | 2026-12-24 | First draft, written before the KYC processing is built | OO |
+| 2026-12-26 | Phase 0 hostile review: removed the author as acting DPO, made ICO consultation conditional, added the Article 10 basis, corrected PEP data and Schedule 1 paragraphs, completed the regulation 40 and 41 statements, DR-08 residual raised to Medium | OO |
