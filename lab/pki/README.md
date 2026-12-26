@@ -1,3 +1,3 @@
 # Lab PKI
 
-How the internal root and intermediate CA are created and stored. No private keys in Git, ever.
+Offline only: encrypted disk image (AES-256) in cloud storage; image and key passwords in the password manager. Never on the laptop or in Git
