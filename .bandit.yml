@@ -1,0 +1,7 @@
+# Bandit configuration for SterlingLine (tuned in the Phase 1 code review).
+# Each skip has a reason; anything not listed here is reported.
+
+# B101 (assert used): pytest uses assert by design. Skipped only in test files.
+assert_used:
+  skips:
+    - "*/tests/*"

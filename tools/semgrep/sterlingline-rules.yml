@@ -1,0 +1,55 @@
+rules:
+  - id: sterlingline-api-route-without-auth
+    message: >-
+      This /api/v1 route has no authentication dependency. Every route that reads
+      or moves money must depend on the token check (SR-01, SR-09). Add a parameter
+      such as `caller: Caller = Depends(require_caller)`.
+    severity: ERROR
+    languages: [python]
+    metadata:
+      cwe: "CWE-306: Missing Authentication for Critical Function"
+      requirement: SR-01
+    patterns:
+      - pattern-either:
+          - pattern: |
+              @api.$METHOD(...)
+              def $FUNC(...):
+                ...
+      - pattern-not: |
+          @api.$METHOD(...)
+          def $FUNC(..., $ARG: $T = Depends(require_caller), ...):
+            ...
+      - metavariable-regex:
+          metavariable: $METHOD
+          regex: ^(get|post|put|patch|delete)$
+
+  - id: sterlingline-innerhtml-from-data
+    message: >-
+      innerHTML is assigned from a value built at runtime. Data from the API must be
+      shown with textContent or DOM methods, never parsed as HTML (SR-02, F02).
+    severity: ERROR
+    languages: [javascript]
+    metadata:
+      cwe: "CWE-79: Cross-site Scripting"
+      requirement: SR-02
+    patterns:
+      - pattern: $EL.innerHTML = $VALUE
+      - pattern-not: $EL.innerHTML = "..."
+
+  - id: sterlingline-payee-check-result-ignored
+    message: >-
+      The Confirmation of Payee result is thrown away, so a NO MATCH or CLOSE MATCH
+      still lets the transfer through. Use the return value and reject or warn on
+      anything other than MATCH (CR-10).
+    severity: ERROR
+    languages: [python]
+    metadata:
+      cwe: "CWE-252: Unchecked Return Value"
+      finding: CR-10
+    patterns:
+      - pattern: confirm_payee(...)
+      - pattern-not-inside: $X = confirm_payee(...)
+      - pattern-not-inside: return confirm_payee(...)
+      - pattern-not-inside: |
+          if <... confirm_payee(...) ...>:
+            ...
