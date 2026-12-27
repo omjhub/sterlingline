@@ -1,0 +1,8 @@
+{
+  "name": "sterlingline-web",
+  "private": true,
+  "description": "Pins the Keycloak browser adapter. Served from our own origin, never a CDN.",
+  "dependencies": {
+    "keycloak-js": "26.2.5"
+  }
+}
