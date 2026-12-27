@@ -16,6 +16,11 @@ class Settings:
     transfer_queue: str = os.getenv("TRANSFER_QUEUE", "transfers")
     payee_check_enabled: bool = _flag("PAYEE_CHECK_ENABLED")
     log_level: str = os.getenv("LOG_LEVEL", "INFO")
+    # Keycloak (F01). The issuer is the public URL in the token's "iss" claim; the
+    # key URL is how this container reaches Keycloak, which can differ inside Docker.
+    oidc_issuer: str = os.getenv("OIDC_ISSUER", "")
+    oidc_audience: str = os.getenv("OIDC_AUDIENCE", "sterlingline-api")
+    oidc_jwks_url: str = os.getenv("OIDC_JWKS_URL", "")
 
 
 settings = Settings()

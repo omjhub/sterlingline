@@ -5,9 +5,10 @@ import uuid
 
 import psycopg
 import redis
-from fastapi import APIRouter, FastAPI, HTTPException
+from fastapi import APIRouter, Depends, FastAPI, HTTPException
 
 from . import __version__
+from .auth import Caller, require_caller
 from .config import settings
 from .payee_check import confirm_payee
 from .schemas import Account, Transfer, TransferAccepted, TransferIn, TransferStatus
@@ -44,16 +45,23 @@ def readyz() -> dict:
 
 
 @api.get("/accounts", response_model=list[Account], tags=["accounts"])
-def list_accounts() -> list[dict]:
+def list_accounts(caller: Caller = Depends(require_caller)) -> list[dict]:
+    # Only the caller's own accounts (CR-02, T15).
     with db() as conn:
         rows = conn.execute(
-            "SELECT id, owner, balance_pence FROM accounts ORDER BY id"
+            "SELECT id, owner, balance_pence FROM accounts WHERE id = ANY(%s) ORDER BY id",
+            (sorted(caller.accounts),),
         ).fetchall()
     return [{"id": r[0], "owner": r[1], "balance_pence": r[2]} for r in rows]
 
 
 @api.post("/transfers", status_code=202, response_model=TransferAccepted, tags=["transfers"])
-def create_transfer(t: TransferIn) -> dict:
+def create_transfer(t: TransferIn, caller: Caller = Depends(require_caller)) -> dict:
+    # Object-level authorisation: a caller may only move money out of its own
+    # accounts (CR-02, AC-02). A valid token for another merchant is not enough.
+    if not caller.owns(t.from_account):
+        log.warning("caller %s denied transfer from %s", caller.client_id, t.from_account)
+        raise HTTPException(status_code=403, detail="not permitted for this account")
     if t.from_account == t.to_account:
         raise HTTPException(status_code=400, detail="cannot transfer to the same account")
     if settings.payee_check_enabled:
@@ -66,30 +74,46 @@ def create_transfer(t: TransferIn) -> dict:
             (tid, t.from_account, t.to_account, t.amount_pence, t.reference),
         )
     queue.lpush(settings.transfer_queue, json.dumps({"id": tid}))
-    log.info("transfer %s queued", tid)
+    log.info("transfer %s queued by %s (%s)", tid, caller.client_id, caller.subject)
     return {"id": tid, "status": "PENDING"}
 
 
 @api.get("/transfers", response_model=list[Transfer], tags=["transfers"])
-def recent_transfers() -> list[dict]:
+def recent_transfers(caller: Caller = Depends(require_caller)) -> list[dict]:
+    # Only transfers into or out of the caller's accounts (CR-02, AC-10).
+    mine = sorted(caller.accounts)
     with db() as conn:
         rows = conn.execute(
             "SELECT id, from_account, to_account, amount_pence, status, reason, created_at "
-            "FROM transfers ORDER BY created_at DESC LIMIT 20"
+            "FROM transfers WHERE from_account = ANY(%s) OR to_account = ANY(%s) "
+            "ORDER BY created_at DESC LIMIT 20",
+            (mine, mine),
         ).fetchall()
     keys = ["id", "from_account", "to_account", "amount_pence", "status", "reason", "created_at"]
-    return [dict(zip(keys, (str(r[0]), *r[1:]))) for r in rows]
+    out = []
+    for r in rows:
+        item = dict(zip(keys, (str(r[0]), *r[1:])))
+        if not caller.owns(item["from_account"]):
+            item["reason"] = None  # failure reasons go to the sender only (P05)
+        out.append(item)
+    return out
 
 
 @api.get("/transfers/{tid}", response_model=TransferStatus, tags=["transfers"])
-def get_transfer(tid: str) -> dict:
+def get_transfer(tid: uuid.UUID, caller: Caller = Depends(require_caller)) -> dict:
+    # Someone else's transfer looks exactly like a missing one: 404, not 403,
+    # so the response does not confirm that the ID exists (CR-03).
+    mine = sorted(caller.accounts)
     with db() as conn:
         row = conn.execute(
-            "SELECT id, status, reason FROM transfers WHERE id = %s", (tid,)
+            "SELECT id, status, reason, from_account FROM transfers "
+            "WHERE id = %s AND (from_account = ANY(%s) OR to_account = ANY(%s))",
+            (str(tid), mine, mine),
         ).fetchone()
     if not row:
         raise HTTPException(status_code=404, detail="transfer not found")
-    return {"id": str(row[0]), "status": row[1], "reason": row[2]}
+    reason = row[2] if caller.owns(row[3]) else None
+    return {"id": str(row[0]), "status": row[1], "reason": reason}
 
 
 app.include_router(api)

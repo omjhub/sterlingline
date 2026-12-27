@@ -1,0 +1,124 @@
+"""Test fixtures: a throwaway signing key, a token factory, and fakes for Postgres and Redis.
+
+The real verification code runs in every test. Only the key lookup is swapped:
+instead of fetching Keycloak's public key over HTTP, the tests hand it the public
+half of a key generated here, so tokens can be minted with any claim we want to test.
+"""
+import os
+import time
+import uuid
+
+import jwt
+import pytest
+from cryptography.hazmat.primitives.asymmetric import rsa
+
+# Settings are read at import time, so set them before the app is imported.
+ISSUER = "http://localhost:8081/realms/sterlingline"
+AUDIENCE = "sterlingline-api"
+os.environ.setdefault("OIDC_ISSUER", ISSUER)
+os.environ.setdefault("OIDC_AUDIENCE", AUDIENCE)
+os.environ.setdefault("OIDC_JWKS_URL", "http://keycloak.invalid/certs")
+
+from fastapi.testclient import TestClient  # noqa: E402
+
+from app import auth, main  # noqa: E402
+
+REALM_KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+ATTACKER_KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+
+
+class _FakeJWK:
+    def __init__(self, key):
+        self.key = key
+
+
+class _FakeJWKSClient:
+    """Stands in for PyJWKClient: always returns the realm's public key."""
+
+    def get_signing_key_from_jwt(self, token):
+        return _FakeJWK(REALM_KEY.public_key())
+
+
+def make_token(accounts=("ACC001",), key=None, algorithm="RS256", **overrides) -> str:
+    now = int(time.time())
+    claims = {
+        "iss": ISSUER,
+        "aud": AUDIENCE,
+        "sub": str(uuid.uuid4()),
+        "azp": "merchant-ashworth",
+        "typ": "Bearer",
+        "iat": now,
+        "exp": now + 300,
+        "accounts": list(accounts),
+    }
+    claims.update(overrides)
+    claims = {k: v for k, v in claims.items() if v is not None}
+    return jwt.encode(claims, key or REALM_KEY, algorithm=algorithm, headers={"kid": "test"})
+
+
+def bearer(token: str) -> dict:
+    return {"Authorization": f"Bearer {token}"}
+
+
+class FakeCursor:
+    def __init__(self, rows):
+        self._rows = rows
+
+    def fetchall(self):
+        return self._rows
+
+    def fetchone(self):
+        return self._rows[0] if self._rows else None
+
+
+class FakeDB:
+    """Records every query so tests can check what the API asked the database."""
+
+    def __init__(self):
+        self.calls = []
+        self.rows = []
+
+    def __call__(self):
+        return self
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def execute(self, sql, params=None):
+        self.calls.append((sql, params))
+        return FakeCursor(self.rows)
+
+
+class FakeQueue:
+    def __init__(self):
+        self.pushed = []
+
+    def lpush(self, name, value):
+        self.pushed.append((name, value))
+
+
+@pytest.fixture
+def fake_db(monkeypatch):
+    db = FakeDB()
+    monkeypatch.setattr(main, "db", db)
+    return db
+
+
+@pytest.fixture
+def fake_queue(monkeypatch):
+    q = FakeQueue()
+    monkeypatch.setattr(main, "queue", q)
+    return q
+
+
+@pytest.fixture(autouse=True)
+def fake_jwks(monkeypatch):
+    monkeypatch.setattr(auth, "jwks_client", _FakeJWKSClient())
+
+
+@pytest.fixture
+def client():
+    return TestClient(main.app)

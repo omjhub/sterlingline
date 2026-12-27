@@ -21,6 +21,28 @@ services:
       interval: 5s
       retries: 10
 
+  keycloak:
+    # Identity provider (F01). Development mode: in-memory H2 database, plain HTTP on
+    # localhost. Production mode with TLS and Postgres comes with the Azure build.
+    image: quay.io/keycloak/keycloak:26.8.4
+    command: ["start-dev", "--import-realm"]
+    # Admin password and client secrets live only in the git-ignored .env.keycloak.
+    # The API and worker never see them.
+    env_file: .env.keycloak
+    environment:
+      KC_HOSTNAME: http://localhost:8081          # the issuer every token carries
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"     # lets the API fetch keys at keycloak:8080
+      KC_HEALTH_ENABLED: "true"
+    volumes:
+      - ./lab/keycloak:/opt/keycloak/data/import:ro
+    ports: ["127.0.0.1:8081:8080"]                # reachable from this Mac only
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q 'HTTP/1.1 200' <&3"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
   api:
     build: ./services/api
     env_file: .env
@@ -28,6 +50,7 @@ services:
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
+      keycloak: { condition: service_healthy }
 
   worker:
     build: ./services/worker
