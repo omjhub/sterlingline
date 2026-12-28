@@ -5,18 +5,19 @@ SterlingLine lets UK merchants send pound sterling transfers. Merchants submit a
 ## Architecture
 
 ```
-browser ──> web (nginx :8080) ──/api/v1──> api (FastAPI :8000) ──> PostgreSQL
-                                                │
-                                                └── Redis queue ──> worker ──> PostgreSQL
+browser ──HTTPS :443──> web (nginx edge) ──/api/v1──> api (FastAPI) ──> PostgreSQL
+                            │                          │
+                            └──/realms──> keycloak     └── Redis stream ──> worker ──> PostgreSQL
 ```
 
 | Service | Purpose | Port |
 | --- | --- | --- |
-| `web` | Merchant dashboard (static site served by nginx, proxies `/api/`) | 8080 |
-| `api` | REST API for accounts and transfers | 8000 |
+| `web` | The only entry point: TLS, dashboard, proxies `/api/` and Keycloak (F07) | 443 (80 redirects) |
+| `keycloak` | Sign-in and tokens (F01) | internal |
+| `api` | REST API for accounts and transfers | internal |
 | `worker` | Consumes queued transfers, applies fraud rules, settles balances | 8081 (health only) |
 | `postgres` | Accounts and transfers | 5432 (internal) |
-| `redis` | Transfer queue | 6379 (internal) |
+| `redis` | Transfer stream | 6379 (internal) |
 
 All amounts are stored and exchanged in pence (100 pence = 1 GBP).
 
@@ -25,22 +26,13 @@ All amounts are stored and exchanged in pence (100 pence = 1 GBP).
 Requirements: Docker Engine with Compose v2 (or Docker Desktop).
 
 ```bash
-cp .env.example .env
-make up            # or: docker compose up --build -d
+cp .env.example .env               # then create .env.keycloak: see lab/keycloak/README.md
+./scripts/issue-server-cert.sh     # 90-day edge certificate from the lab CA (lab/pki)
+make up                            # creates any missing secrets, then builds and starts
 ```
 
-- Dashboard: http://localhost:8080
-- API docs (OpenAPI): http://localhost:8000/docs
-
-Send a test transfer:
-
-```bash
-curl -X POST localhost:8000/api/v1/transfers \
-  -H 'Content-Type: application/json' \
-  -d '{"from_account":"ACC001","to_account":"ACC002","amount_pence":150000,"reference":"INV-1042"}'
-
-curl localhost:8000/api/v1/transfers
-```
+- Dashboard: https://localhost (sign in as `ashworth.ops` or `pennine.ops`)
+- Every API call needs a Keycloak access token; `./scripts/auth-smoke.sh` shows the flow.
 
 Stop the stack with `make down`, or `make reset` to also delete local data.
 

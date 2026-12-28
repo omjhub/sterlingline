@@ -20,6 +20,8 @@ class Settings:
     redis_username: str = os.getenv("REDIS_USERNAME", "api")
     redis_password_file: str = os.getenv("REDIS_PASSWORD_FILE", "/run/secrets/redis_api_password")
     transfer_stream: str = os.getenv("TRANSFER_STREAM", "transfers.stream")  # F10
+    # CR-20: the API answers only for these Host names; anything else gets 400.
+    allowed_hosts: str = os.getenv("ALLOWED_HOSTS", "localhost,sterlingline.local")
     payee_check_enabled: bool = _flag("PAYEE_CHECK_ENABLED")
     log_level: str = os.getenv("LOG_LEVEL", "INFO")
     # Keycloak (F01). The issuer is the public URL in the token's "iss" claim; the

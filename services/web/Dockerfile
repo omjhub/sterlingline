@@ -9,5 +9,6 @@ RUN npm ci --ignore-scripts --no-audit --no-fund
 # F05: nginx 1.30 (current stable branch) built to run as uid 101, listening on 8080.
 FROM nginxinc/nginx-unprivileged:1.30-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY security-headers.conf /etc/nginx/snippets/security-headers.conf
 COPY index.html app.js app.css /usr/share/nginx/html/
 COPY --from=deps /build/node_modules/keycloak-js/lib/keycloak.js /build/node_modules/keycloak-js/lib/deprecations.js /usr/share/nginx/html/vendor/keycloak-js/

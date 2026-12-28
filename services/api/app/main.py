@@ -8,6 +8,7 @@ import psycopg
 import redis
 from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import JSONResponse
 
 from . import __version__
@@ -34,6 +35,12 @@ logging.basicConfig(
 log = logging.getLogger("sterlingline.api")
 
 app = FastAPI(title="SterlingLine API", version=__version__)
+# CR-20: reject requests whose Host header is not one of ours, so a forged host can
+# never end up in a link or redirect the API builds. nginx enforces the same list.
+app.add_middleware(
+    TrustedHostMiddleware,
+    allowed_hosts=[h.strip() for h in settings.allowed_hosts.split(",") if h.strip()],
+)
 api = APIRouter(prefix="/api/v1")
 queue = redis.Redis.from_url(
     settings.redis_url, credential_provider=RedisFileCredentials()

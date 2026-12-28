@@ -13,11 +13,12 @@ import pytest
 from cryptography.hazmat.primitives.asymmetric import rsa
 
 # Settings are read at import time, so set them before the app is imported.
-ISSUER = "http://localhost:8081/realms/sterlingline"
+ISSUER = "https://localhost/realms/sterlingline"
 AUDIENCE = "sterlingline-api"
 os.environ.setdefault("OIDC_ISSUER", ISSUER)
 os.environ.setdefault("OIDC_AUDIENCE", AUDIENCE)
 os.environ.setdefault("OIDC_JWKS_URL", "http://keycloak.invalid/certs")
+os.environ.setdefault("ALLOWED_HOSTS", "localhost,sterlingline.local,testserver")  # TestClient host
 
 from fastapi.testclient import TestClient  # noqa: E402
 

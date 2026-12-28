@@ -9,7 +9,7 @@ const API = "/api/v1";
 const HOME = window.location.origin + "/";
 
 const keycloak = new Keycloak({
-  url: "http://localhost:8081",
+  url: window.location.origin, // Keycloak is behind the same HTTPS entry point (F07)
   realm: "sterlingline",
   clientId: "sterlingline-dashboard",
 });

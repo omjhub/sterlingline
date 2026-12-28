@@ -8,8 +8,10 @@ cd "$(dirname "$0")/.."
 [ -f .env.keycloak ] || { echo "missing .env.keycloak (see lab/keycloak/README.md)"; exit 1; }
 set -a; source .env.keycloak; set +a
 
-KC=http://localhost:8081/realms/sterlingline/protocol/openid-connect/token
-API=http://localhost:8000/api/v1
+# F07: everything goes through the HTTPS edge; curl trusts the lab root CA.
+export CURL_CA_BUNDLE="$PWD/lab/pki/root_ca.crt"
+KC=https://localhost/realms/sterlingline/protocol/openid-connect/token
+API=https://localhost/api/v1
 
 token() {  # client_id secret
   curl -sf -u "$1:$2" -d grant_type=client_credentials "$KC" \

@@ -24,7 +24,7 @@ already exists, the import is skipped, so after editing the file run
 - Implicit flow and password grant are off on every client. The dashboard's redirect
   URI is an exact match, not a wildcard.
 - Brute-force protection is on; passwords need 12+ characters.
-- Issuer is pinned with `KC_HOSTNAME=http://localhost:8081`, so a token has the same
+- Issuer is pinned with `KC_HOSTNAME=https://localhost`, so a token has the same
   `iss` whether it was requested from the Mac or from inside Docker.
 
 ## Secrets
