@@ -6,7 +6,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p .secrets && chmod 700 .secrets     # only you can open the folder on this Mac
 
-for name in postgres_password; do
+for name in postgres_password api_db_password worker_db_password \
+            redis_api_password redis_worker_password; do
   file=".secrets/$name"
   if [ -s "$file" ]; then
     echo "kept     $file"

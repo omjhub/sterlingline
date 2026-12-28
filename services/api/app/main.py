@@ -17,6 +17,17 @@ from .config import settings
 from .payee_check import confirm_payee
 from .schemas import Account, Transfer, TransferAccepted, TransferIn, TransferStatus
 
+
+class RedisFileCredentials(redis.CredentialProvider):
+    """Username and password for this service's Redis ACL user (AB#27).
+
+    Called on every new connection, so the password is read from its secret file
+    only when needed and a rotated password is picked up without a rebuild.
+    """
+
+    def get_credentials(self) -> tuple[str, str]:
+        return settings.redis_username, settings.redis_password()
+
 logging.basicConfig(
     level=settings.log_level,
     format="%(asctime)s %(levelname)s %(name)s %(message)s",
@@ -25,7 +36,9 @@ log = logging.getLogger("sterlingline.api")
 
 app = FastAPI(title="SterlingLine API", version=__version__)
 api = APIRouter(prefix="/api/v1")
-queue = redis.Redis.from_url(settings.redis_url)
+queue = redis.Redis.from_url(
+    settings.redis_url, credential_provider=RedisFileCredentials()
+)
 
 # 16 to 64 URL-safe characters; a UUID fits. Scoped per caller, so two merchants
 # can never collide or probe each other's keys.
@@ -33,7 +46,9 @@ IDEMPOTENCY_KEY = r"^[A-Za-z0-9_-]{16,64}$"
 
 
 def db() -> psycopg.Connection:
-    return psycopg.connect(settings.database_url, password=settings.database_password(), autocommit=True)
+    return psycopg.connect(
+        settings.database_url, password=settings.database_password(), autocommit=True
+    )
 
 
 @app.get("/healthz", tags=["health"])

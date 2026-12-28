@@ -18,3 +18,14 @@ def test_reads_the_password_from_the_secret_file(tmp_path):
 def test_missing_secret_file_fails_without_revealing_a_value(tmp_path):
     with pytest.raises(RuntimeError, match="cannot read the database password file"):
         Settings(database_password_file=str(tmp_path / "missing")).database_password()
+
+
+def test_refuses_a_password_inside_the_redis_url():
+    with pytest.raises(RuntimeError, match="REDIS_URL must not contain a password"):
+        Settings(redis_url="redis://api:hunter2@redis:6379/0")
+
+
+def test_reads_the_redis_password_from_the_secret_file(tmp_path):
+    secret = tmp_path / "redis_password"
+    secret.write_text("acl-user-secret\n")
+    assert Settings(redis_password_file=str(secret)).redis_password() == "acl-user-secret"

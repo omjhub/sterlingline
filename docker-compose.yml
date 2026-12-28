@@ -7,7 +7,8 @@ services:
       # F06: the password comes from a git-ignored file, never from this file.
       POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
       POSTGRES_DB: sterlingline
-    secrets: [postgres_password]
+    # The app role passwords are read once by db/migrations/004_app_roles.sh.
+    secrets: [postgres_password, api_db_password, worker_db_password]
     volumes:
       - ./db/migrations:/docker-entrypoint-initdb.d:ro
       - pgdata:/var/lib/postgresql/data
@@ -18,8 +19,26 @@ services:
 
   redis:
     image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    # AB#27 / SR-31 / T20: no anonymous access. Each service has its own ACL user that
+    # may run only its own commands on the transfers queue. The ACL file is written to
+    # a private tmpfs at start-up from the secret files, so passwords never sit in this
+    # file or in the process list.
+    user: redis
+    command:
+      - sh
+      - -c
+      - |
+        umask 077
+        printf 'user default off\nuser api on >%s ~transfers +lpush +ping\nuser worker on >%s ~transfers +brpop +ping\n' \
+          "$$(cat /run/secrets/redis_api_password)" "$$(cat /run/secrets/redis_worker_password)" > /tmp/users.acl
+        exec redis-server --aclfile /tmp/users.acl
+    secrets: [redis_api_password, redis_worker_password]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD-SHELL", "redis-cli --no-auth-warning --user worker --pass \"$$(cat /run/secrets/redis_worker_password)\" ping | grep -q PONG"]
       interval: 5s
       retries: 10
 
@@ -48,7 +67,7 @@ services:
   api:
     build: ./services/api
     env_file: .env
-    secrets: [postgres_password]
+    secrets: [api_db_password, redis_api_password]   # AB#27: its own logins only
     # F05: no root, no Linux capabilities, no privilege escalation, read-only filesystem.
     read_only: true
     tmpfs: [/tmp]
@@ -63,7 +82,7 @@ services:
   worker:
     build: ./services/worker
     env_file: .env
-    secrets: [postgres_password]
+    secrets: [worker_db_password, redis_worker_password]
     # F05: no root, no Linux capabilities, no privilege escalation, read-only filesystem.
     read_only: true
     tmpfs: [/tmp]
@@ -89,5 +108,13 @@ volumes:
 # F06: secret values live in .secrets/ (git-ignored, created by scripts/make-secrets.sh)
 # and are mounted read-only at /run/secrets/<name> only in the services that list them.
 secrets:
-  postgres_password:
+  postgres_password:          # superuser: Postgres itself and migrations only
     file: ./.secrets/postgres_password
+  api_db_password:
+    file: ./.secrets/api_db_password
+  worker_db_password:
+    file: ./.secrets/worker_db_password
+  redis_api_password:
+    file: ./.secrets/redis_api_password
+  redis_worker_password:
+    file: ./.secrets/redis_worker_password

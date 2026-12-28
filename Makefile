@@ -1,6 +1,9 @@
-.PHONY: up down logs test test-api test-worker reset lock audit
+.PHONY: up down logs test test-api test-worker reset lock audit secrets
 
-up:          ## Build and start the local stack
+secrets:     ## Create any missing local secret files in .secrets/ (F06)
+	./scripts/make-secrets.sh
+
+up: secrets  ## Build and start the local stack
 	docker compose up --build -d
 
 down:        ## Stop the local stack
