@@ -12,7 +12,7 @@ import psycopg
 import redis
 
 from .config import settings
-from .fraud import fraud_check
+from .fraud import fraud_check, velocity_check
 from .health import start_health_server
 
 
@@ -37,6 +37,19 @@ log = logging.getLogger("sterlingline.worker")
 def _set_status(conn: psycopg.Connection, tid: str, status: str, reason: str | None = None) -> str:
     conn.execute("UPDATE transfers SET status = %s, reason = %s WHERE id = %s", (status, reason, tid))
     return status if reason is None else f"{status} ({reason})"
+
+
+def sent_recently(conn: psycopg.Connection, account: str) -> dict[str, tuple[int, int]]:
+    """Completed transfers this account sent in the last hour and 24 hours: (count, pence)."""
+    row = conn.execute(
+        "SELECT count(*) FILTER (WHERE created_at > now() - interval '1 hour'), "
+        "COALESCE(sum(amount_pence) FILTER (WHERE created_at > now() - interval '1 hour'), 0), "
+        "count(*), COALESCE(sum(amount_pence), 0) "
+        "FROM transfers WHERE from_account = %s AND status = 'COMPLETED' "
+        "AND created_at > now() - interval '24 hours'",
+        (account,),
+    ).fetchone()
+    return {"1 hour": (row[0], row[1]), "24 hours": (row[2], row[3])}
 
 
 def process(conn: psycopg.Connection, tid: str) -> str:
@@ -67,7 +80,9 @@ def process(conn: psycopg.Connection, tid: str) -> str:
         if src not in balances or dst not in balances:
             return _set_status(conn, tid, "FAILED", "unknown account")
 
-        reason = fraud_check(amount, settings.fraud_rule_v2_enabled)
+        reason = fraud_check(amount, settings.fraud_rule_v2_enabled) or velocity_check(
+            amount, sent_recently(conn, src)
+        )
         if reason:
             return _set_status(conn, tid, "BLOCKED", reason)
         if balances[src] < amount:

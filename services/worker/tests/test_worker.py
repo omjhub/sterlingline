@@ -14,6 +14,7 @@ class FakeConn:
         self.balances = dict(balances)
         self.sql = []
         self.committed = False
+        self.history = (0, 0, 0, 0)  # sent in last hour (count, pence), last 24 hours (count, pence)
 
     @contextmanager
     def transaction(self):
@@ -28,6 +29,8 @@ class FakeConn:
         elif sql.startswith("SELECT balance_pence"):
             acc = params[0]
             rows = [(self.balances[acc],)] if acc in self.balances else []
+        elif sql.startswith("SELECT count(*)"):
+            rows = [self.history]
         return type("Cursor", (), {"fetchone": lambda _s: rows[0] if rows else None})()
 
     def locked_accounts(self):
@@ -108,3 +111,10 @@ def test_a_message_that_keeps_failing_is_parked_in_the_dead_letter_stream():
     assert w.reclaim(q, "worker-b") == []
     assert q.added == [("transfers.dead", {"id": "t1", "deliveries": w.settings.max_deliveries + 1})]
     assert q.acked == [b"1-0"]
+
+
+def test_velocity_blocks_a_split_payment_and_moves_no_money():
+    conn = FakeConn(("ACC001", "ACC002", 2_400_000, "PENDING"), {"ACC001": 50_000_000, "ACC002": 0})
+    conn.history = (10, 24_000_000, 10, 24_000_000)  # ten GBP 24,000 transfers already this hour
+    assert w.process(conn, "t11") == "BLOCKED (velocity: more than GBP 250,000 in 1 hour)"
+    assert not any(s.startswith("UPDATE accounts") for s, _ in conn.sql)
