@@ -2,8 +2,7 @@
 // F01: every API call carries a Keycloak access token from the authorization code
 // flow with PKCE. The adapter is served from this site, not a CDN (the CSP in
 // Step 3 will allow scripts from 'self' only).
-// F02 is NOT fixed here on purpose: the innerHTML rendering stays until Step 3,
-// so each finding has its own branch, PR and before-and-after evidence.
+// F02: API data is only ever shown with textContent, never parsed as HTML.
 import Keycloak from "./vendor/keycloak-js/keycloak.js";
 
 const API = "/api/v1";
@@ -46,13 +45,34 @@ async function api(path, options = {}) {
 
 const gbp = (p) => (p / 100).toLocaleString("en-GB", { style: "currency", currency: "GBP" });
 
+// Builds a table from plain values. textContent treats every value as text, so a
+// stored "<img onerror=...>" is displayed, not run (F02, SR-02).
+function render(tableId, headers, rows) {
+  const table = document.getElementById(tableId);
+  const head = document.createElement("tr");
+  for (const h of headers) {
+    const th = document.createElement("th");
+    th.textContent = h;
+    head.append(th);
+  }
+  const body = rows.map((cells) => {
+    const tr = document.createElement("tr");
+    for (const value of cells) {
+      const td = document.createElement("td");
+      td.textContent = value;
+      tr.append(td);
+    }
+    return tr;
+  });
+  table.replaceChildren(head, ...body);
+}
+
 async function load() {
   const a = await (await api("/accounts")).json();
-  document.getElementById("acc").innerHTML = "<tr><th>ID</th><th>Owner</th><th>Balance</th></tr>" +
-    a.map((x) => `<tr><td>${x.id}</td><td>${x.owner}</td><td>${gbp(x.balance_pence)}</td></tr>`).join("");
+  render("acc", ["ID", "Owner", "Balance"], a.map((x) => [x.id, x.owner, gbp(x.balance_pence)]));
   const t = await (await api("/transfers")).json();
-  document.getElementById("tx").innerHTML = "<tr><th>From</th><th>To</th><th>Amount</th><th>Status</th><th>Reason</th></tr>" +
-    t.map((x) => `<tr><td>${x.from_account}</td><td>${x.to_account}</td><td>${gbp(x.amount_pence)}</td><td>${x.status}</td><td>${x.reason || ""}</td></tr>`).join("");
+  render("tx", ["From", "To", "Amount", "Status", "Reason"],
+    t.map((x) => [x.from_account, x.to_account, gbp(x.amount_pence), x.status, x.reason || ""]));
 }
 
 document.getElementById("f").onsubmit = async (e) => {
