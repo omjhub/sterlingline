@@ -28,8 +28,10 @@ def start_health_server(port: int, ready_check: Callable[[], None]) -> Threading
             elif self.path == "/readyz":
                 try:
                     ready_check()
-                except Exception as exc:  # noqa: BLE001
-                    self._send(503, {"status": "not ready", "detail": str(exc)})
+                except Exception:  # noqa: BLE001
+                    # Details go to the log, never the response (CR-14, SR-05).
+                    log.exception("readiness check failed")
+                    self._send(503, {"status": "not ready"})
                     return
                 self._send(200, {"status": "ready"})
             else:
@@ -38,7 +40,9 @@ def start_health_server(port: int, ready_check: Callable[[], None]) -> Threading
         def log_message(self, fmt: str, *args) -> None:
             log.debug(fmt, *args)
 
-    server = ThreadingHTTPServer(("0.0.0.0", port), Handler)
+    # All interfaces inside the container so the orchestrator can probe it; the port is
+    # never published to the host (CR-14).
+    server = ThreadingHTTPServer(("0.0.0.0", port), Handler)  # nosec B104
     threading.Thread(target=server.serve_forever, daemon=True).start()
     log.info("health server listening on :%d", port)
     return server

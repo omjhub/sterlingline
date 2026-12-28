@@ -7,7 +7,9 @@ from typing import Annotated
 
 import psycopg
 import redis
-from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Response
+from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
 from . import __version__
 from .auth import Caller, require_caller
@@ -45,9 +47,19 @@ def readyz() -> dict:
         with db() as conn:
             conn.execute("SELECT 1")
         queue.ping()
-    except Exception as exc:  # noqa: BLE001
-        raise HTTPException(status_code=503, detail=f"not ready: {exc}")
+    except Exception:  # noqa: BLE001
+        # Details (hostnames, ports, driver errors) go to the log, never the client (F11).
+        log.exception("readiness check failed")
+        raise HTTPException(status_code=503, detail="not ready")
     return {"status": "ready"}
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
+    # FastAPI's default 422 echoes the submitted value back ("input"). Return only
+    # which field failed and why, so a payload is never reflected (F11, SR-05).
+    errors = [{"field": ".".join(str(p) for p in e["loc"]), "error": e["msg"]} for e in exc.errors()]
+    return JSONResponse(status_code=422, content={"detail": errors})
 
 
 @api.get("/accounts", response_model=list[Account], tags=["accounts"])
