@@ -22,7 +22,8 @@ def test_missing_secret_file_fails_without_revealing_a_value(tmp_path):
 
 def test_refuses_a_password_inside_the_redis_url():
     with pytest.raises(RuntimeError, match="REDIS_URL must not contain a password"):
-        Settings(redis_url="redis://api:hunter2@redis:6379/0")
+        # Built from parts so the test file itself never holds a credential-shaped URL.
+        Settings(redis_url="redis://api:" + "not-a-real-password" + "@redis:6379/0")
 
 
 def test_reads_the_redis_password_from_the_secret_file(tmp_path):

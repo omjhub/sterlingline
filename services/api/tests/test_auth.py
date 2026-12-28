@@ -43,7 +43,7 @@ def test_rejects_an_unsigned_token(client):
 
     now = int(time.time())
     unsigned = b64({"alg": "none", "typ": "JWT"}) + "." + b64({
-        "iss": "http://localhost:8081/realms/sterlingline", "aud": "sterlingline-api",
+        "iss": "https://localhost/realms/sterlingline", "aud": "sterlingline-api",
         "sub": "x", "typ": "Bearer", "iat": now, "exp": now + 300, "accounts": ["ACC001"],
     }) + "."
     assert client.post("/api/v1/transfers", json=TRANSFER, headers=bearer(unsigned)).status_code == 401

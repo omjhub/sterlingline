@@ -45,20 +45,22 @@ services:
       retries: 10
 
   keycloak:
-    # Identity provider (F01). Development mode: in-memory H2 database, plain HTTP on
-    # localhost. Production mode with TLS and Postgres comes with the Azure build.
+    # Identity provider (F01). Development mode: in-memory H2 database, plain HTTP
+    # inside the Docker network only; browsers reach it through the HTTPS edge (F07).
+    # Production mode with Postgres comes with the Azure build.
     image: quay.io/keycloak/keycloak:26.8.4@sha256:d6fa62cdbf02f731d58ecc23d26dc90d3696a7bd839d6452189ad19b454bb165
     command: ["start-dev", "--import-realm"]
     # Admin password and client secrets live only in the git-ignored .env.keycloak.
     # The API and worker never see them.
     env_file: .env.keycloak
     environment:
-      KC_HOSTNAME: http://localhost:8081          # the issuer every token carries
+      KC_HOSTNAME: https://localhost              # the issuer every token carries (F07)
+      KC_PROXY_HEADERS: xforwarded                # trust X-Forwarded-* from the nginx edge
       KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"     # lets the API fetch keys at keycloak:8080
       KC_HEALTH_ENABLED: "true"
     volumes:
       - ./lab/keycloak:/opt/keycloak/data/import:ro
-    ports: ["127.0.0.1:8081:8080"]                # reachable from this Mac only
+    # F07: no published port. Only the edge (web) talks to Keycloak.
     healthcheck:
       test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q 'HTTP/1.1 200' <&3"]
       interval: 10s
@@ -75,7 +77,7 @@ services:
     tmpfs: [/tmp]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
-    ports: ["8000:8000"]
+    # F07: port 8000 is no longer published. The only way in is the HTTPS edge.
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
@@ -99,13 +101,16 @@ services:
 
   web:
     build: ./services/web
-    ports: ["8080:8080"]
+    # F07: the single entry point. 443 is HTTPS; 80 only redirects to it. Bound to
+    # 127.0.0.1, so nothing outside this Mac can connect.
+    ports: ["127.0.0.1:443:8443", "127.0.0.1:80:8080"]
+    secrets: [tls_cert, tls_key]
     # F05: no root, no Linux capabilities, no privilege escalation, read-only filesystem.
     read_only: true
     tmpfs: [/tmp]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
-    depends_on: [api]
+    depends_on: [api, keycloak]
 
 volumes:
   pgdata:
@@ -123,3 +128,9 @@ secrets:
     file: ./.secrets/redis_api_password
   redis_worker_password:
     file: ./.secrets/redis_worker_password
+  # F07: the edge certificate (leaf + intermediate) and its key, issued by the
+  # SterlingLine Issuing CA. Kept in ~/sterlingline-pki, never in the repository.
+  tls_cert:
+    file: ${HOME}/sterlingline-pki/server.crt
+  tls_key:
+    file: ${HOME}/sterlingline-pki/server.key

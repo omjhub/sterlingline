@@ -42,3 +42,11 @@ description = "Test fixture in services/api/tests/test_idempotency.py history"
 targetRules = ["generic-api-key"]
 regexTarget = "secret"
 regexes = ['''^key-0001-abcdefgh$''']
+
+# Not a secret: a made-up password in a unit test, in Git history from the AB#27 change
+# before the test was rewritten to build its URL from parts. Accepted by exact value.
+[[allowlists]]
+description = "Fake value in old services/*/tests/test_config.py"
+targetRules = ["sterlingline-uri-credentials"]
+regexTarget = "secret"
+regexes = ['''^hunter2$''']
