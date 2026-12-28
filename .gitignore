@@ -11,3 +11,5 @@ __pycache__/
 !.env.example
 !.env.keycloak.example
 node_modules/
+# F06: local secret files, created by scripts/make-secrets.sh
+.secrets/

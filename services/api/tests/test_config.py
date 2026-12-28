@@ -1,0 +1,20 @@
+"""F06: the database password never comes from code or a URL."""
+import pytest
+
+from app.config import Settings
+
+
+def test_refuses_a_password_inside_the_database_url():
+    with pytest.raises(RuntimeError, match="must not contain a password"):
+        Settings(database_url="postgresql://sterlingline:sterlingline@postgres:5432/sterlingline")
+
+
+def test_reads_the_password_from_the_secret_file(tmp_path):
+    secret = tmp_path / "postgres_password"
+    secret.write_text("rotated-value\n")
+    assert Settings(database_password_file=str(secret)).database_password() == "rotated-value"
+
+
+def test_missing_secret_file_fails_without_revealing_a_value(tmp_path):
+    with pytest.raises(RuntimeError, match="cannot read the database password file"):
+        Settings(database_password_file=str(tmp_path / "missing")).database_password()

@@ -33,7 +33,7 @@ IDEMPOTENCY_KEY = r"^[A-Za-z0-9_-]{16,64}$"
 
 
 def db() -> psycopg.Connection:
-    return psycopg.connect(settings.database_url, autocommit=True)
+    return psycopg.connect(settings.database_url, password=settings.database_password(), autocommit=True)
 
 
 @app.get("/healthz", tags=["health"])

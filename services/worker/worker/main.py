@@ -62,7 +62,7 @@ def main() -> None:
     queue = redis.Redis.from_url(settings.redis_url)
 
     def ready_check() -> None:
-        with psycopg.connect(settings.database_url, connect_timeout=2) as conn:
+        with psycopg.connect(settings.database_url, password=settings.database_password(), connect_timeout=2) as conn:
             conn.execute("SELECT 1")
         queue.ping()
 
@@ -70,7 +70,7 @@ def main() -> None:
     log.info("worker started (fraud_rule_v2=%s)", settings.fraud_rule_v2_enabled)
     while True:
         try:
-            with psycopg.connect(settings.database_url) as conn:
+            with psycopg.connect(settings.database_url, password=settings.database_password()) as conn:
                 while True:
                     item = queue.brpop(settings.transfer_queue, timeout=5)
                     if item:
