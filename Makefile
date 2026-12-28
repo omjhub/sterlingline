@@ -1,4 +1,4 @@
-.PHONY: up down logs test test-api test-worker reset lock audit secrets
+.PHONY: up down logs test test-api test-worker reset lock audit secrets reconcile
 
 secrets:     ## Create any missing local secret files in .secrets/ (F06)
 	./scripts/make-secrets.sh
@@ -35,3 +35,6 @@ audit:       ## Known-vulnerability scan of the locked dependencies (F03)
 	for s in api worker; do \
 	  uvx pip-audit==2.10.1 -r services/$$s/requirements.txt --require-hashes --disable-pip; \
 	done
+
+reconcile:   ## SR-13: prove every balance from its transfers; exit 1 if anything is off
+	docker compose run --rm --no-deps worker python -m worker.reconcile

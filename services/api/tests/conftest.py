@@ -102,8 +102,8 @@ class FakeQueue:
     def __init__(self):
         self.pushed = []
 
-    def lpush(self, name, value):
-        self.pushed.append((name, value))
+    def xadd(self, name, fields):
+        self.pushed.append((name, fields))
 
 
 @pytest.fixture

@@ -19,7 +19,7 @@ class Settings:
     # AB#27: a Redis ACL user of its own, allowed only the commands this service runs.
     redis_username: str = os.getenv("REDIS_USERNAME", "api")
     redis_password_file: str = os.getenv("REDIS_PASSWORD_FILE", "/run/secrets/redis_api_password")
-    transfer_queue: str = os.getenv("TRANSFER_QUEUE", "transfers")
+    transfer_stream: str = os.getenv("TRANSFER_STREAM", "transfers.stream")  # F10
     payee_check_enabled: bool = _flag("PAYEE_CHECK_ENABLED")
     log_level: str = os.getenv("LOG_LEVEL", "INFO")
     # Keycloak (F01). The issuer is the public URL in the token's "iss" claim; the

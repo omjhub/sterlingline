@@ -1,5 +1,6 @@
 """Runtime configuration, read from environment variables."""
 import os
+import socket
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -19,11 +20,27 @@ class Settings:
     # AB#27: a Redis ACL user of its own, allowed only the commands this service runs.
     redis_username: str = os.getenv("REDIS_USERNAME", "worker")
     redis_password_file: str = os.getenv("REDIS_PASSWORD_FILE", "/run/secrets/redis_worker_password")
-    transfer_queue: str = os.getenv("TRANSFER_QUEUE", "transfers")
+    # F10: transfers arrive on a Redis stream and are read through a consumer group.
+    transfer_stream: str = os.getenv("TRANSFER_STREAM", "transfers.stream")
+    consumer_group: str = os.getenv("TRANSFER_CONSUMER_GROUP", "transfer-workers")
+    # Consumer name inside the group: the container hostname, unique per worker.
+    worker_name: str = os.getenv("WORKER_NAME", socket.gethostname())
+    dead_letter_stream: str = os.getenv("DEAD_LETTER_STREAM", "transfers.dead")
+    # A message unacknowledged this long is reclaimed by another worker (crash recovery).
+    reclaim_idle_ms: int = int(os.getenv("RECLAIM_IDLE_MS", "60000"))
+    # After this many deliveries a message is moved to the dead-letter stream.
+    max_deliveries: int = int(os.getenv("MAX_DELIVERIES", "5"))
+    # CR-07: PENDING transfers older than this are re-queued, in case the API saved the
+    # transfer but could not reach Redis. Checked every sweep_interval_s seconds.
+    sweep_after_s: int = int(os.getenv("SWEEP_AFTER_S", "120"))
+    sweep_interval_s: int = int(os.getenv("SWEEP_INTERVAL_S", "60"))
+    # Lab-only fault injection for the F10 crash test: pause this many seconds inside the
+    # settlement transaction, before it commits, so the worker can be killed mid-transfer.
+    # Always 0 outside a test.
+    chaos_pause_before_commit_s: float = float(os.getenv("CHAOS_PAUSE_BEFORE_COMMIT_S", "0"))
     fraud_rule_v2_enabled: bool = _flag("FRAUD_RULE_V2_ENABLED")
     health_port: int = int(os.getenv("HEALTH_PORT", "8081"))
     log_level: str = os.getenv("LOG_LEVEL", "INFO")
-
 
     def __post_init__(self) -> None:
         if urlsplit(self.database_url).password:

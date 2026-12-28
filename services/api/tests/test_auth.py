@@ -94,7 +94,7 @@ def test_owner_can_make_a_transfer(client, fake_db, fake_queue):
     assert r.status_code == 202
     assert r.json()["status"] == "PENDING"
     assert len(fake_queue.pushed) == 1
-    assert json.loads(fake_queue.pushed[0][1])["id"] == r.json()["id"]
+    assert fake_queue.pushed[0] == ("transfers.stream", {"id": r.json()["id"]})
 
 
 def test_accounts_lists_only_the_callers_accounts(client, fake_db):
