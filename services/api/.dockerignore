@@ -1,0 +1,9 @@
+# Only the code the image needs goes into the build context.
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/
+uv.lock
+pyproject.toml
+requirements-dev.txt

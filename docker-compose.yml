@@ -1,7 +1,7 @@
 # Local development stack.
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     environment:
       POSTGRES_USER: sterlingline
       POSTGRES_PASSWORD: sterlingline
@@ -15,7 +15,7 @@ services:
       retries: 10
 
   redis:
-    image: redis:7-alpine
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -24,7 +24,7 @@ services:
   keycloak:
     # Identity provider (F01). Development mode: in-memory H2 database, plain HTTP on
     # localhost. Production mode with TLS and Postgres comes with the Azure build.
-    image: quay.io/keycloak/keycloak:26.8.4
+    image: quay.io/keycloak/keycloak:26.8.4@sha256:d6fa62cdbf02f731d58ecc23d26dc90d3696a7bd839d6452189ad19b454bb165
     command: ["start-dev", "--import-realm"]
     # Admin password and client secrets live only in the git-ignored .env.keycloak.
     # The API and worker never see them.
@@ -46,6 +46,11 @@ services:
   api:
     build: ./services/api
     env_file: .env
+    # F05: no root, no Linux capabilities, no privilege escalation, read-only filesystem.
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     ports: ["8000:8000"]
     depends_on:
       postgres: { condition: service_healthy }
@@ -55,13 +60,23 @@ services:
   worker:
     build: ./services/worker
     env_file: .env
+    # F05: no root, no Linux capabilities, no privilege escalation, read-only filesystem.
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
 
   web:
     build: ./services/web
-    ports: ["8080:80"]
+    ports: ["8080:8080"]
+    # F05: no root, no Linux capabilities, no privilege escalation, read-only filesystem.
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     depends_on: [api]
 
 volumes:
