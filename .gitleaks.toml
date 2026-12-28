@@ -1,0 +1,44 @@
+# Gitleaks configuration for SterlingLine.
+# The built-in rules find well-known token formats (cloud keys, GitHub tokens) but
+# missed F06: a plain password inside a connection URL and in docker-compose.yml.
+# These two rules were written from that finding, on top of the defaults.
+
+title = "SterlingLine secret scanning"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "sterlingline-uri-credentials"
+description = "Password inside a connection URL, e.g. postgresql://user:PASSWORD@host"
+regex = '''(?i)\b(?:postgres(?:ql)?|redis|rediss|mysql|mariadb|amqps?|mongodb(?:\+srv)?)://[^:\s/@]+:([^@\s/]{3,})@'''
+secretGroup = 1
+keywords = ["postgres", "redis", "mysql", "mariadb", "amqp", "mongodb"]
+
+[[rules]]
+id = "sterlingline-plain-password-setting"
+description = "Password written into a config, Compose or env file, e.g. POSTGRES_PASSWORD: value"
+# A *_PASSWORD_FILE setting points to a secret file and is the fix, so it does not match.
+regex = '''(?i)\b[a-z0-9_]*password[ \t]*[:=][ \t]*["']?([^\s"'$#{}]{4,})'''
+secretGroup = 1
+keywords = ["password"]
+# Config files only. In code, "password=" is usually a variable, not a value.
+path = '''(?i)(\.ya?ml|\.env[^/]*|\.toml|\.ini|\.cfg|\.conf|\.properties|\.json)$'''
+
+# F06: the original lab password "sterlingline" stays in Git history (it was committed
+# before the fix). It was rotated on 28/12/2026 and no longer opens anything, so it is
+# accepted here by its exact value. Any other password in a URL or setting still fails.
+# Keep this block last: the evidence command in docs strips it to show the raw finding.
+[[allowlists]]
+description = "F06 rotated password, dead since 28/12/2026"
+targetRules = ["sterlingline-uri-credentials", "sterlingline-plain-password-setting"]
+regexTarget = "secret"
+regexes = ['''^sterlingline$''']
+
+# Not a secret: an idempotency key from an old version of a unit test (now replaced
+# by a low-entropy value). Accepted by exact value so the history scan stays clean.
+[[allowlists]]
+description = "Test fixture in services/api/tests/test_idempotency.py history"
+targetRules = ["generic-api-key"]
+regexTarget = "secret"
+regexes = ['''^key-0001-abcdefgh$''']

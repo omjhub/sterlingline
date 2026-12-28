@@ -4,8 +4,10 @@ services:
     image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     environment:
       POSTGRES_USER: sterlingline
-      POSTGRES_PASSWORD: sterlingline
+      # F06: the password comes from a git-ignored file, never from this file.
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
       POSTGRES_DB: sterlingline
+    secrets: [postgres_password]
     volumes:
       - ./db/migrations:/docker-entrypoint-initdb.d:ro
       - pgdata:/var/lib/postgresql/data
@@ -46,6 +48,7 @@ services:
   api:
     build: ./services/api
     env_file: .env
+    secrets: [postgres_password]
     # F05: no root, no Linux capabilities, no privilege escalation, read-only filesystem.
     read_only: true
     tmpfs: [/tmp]
@@ -60,6 +63,7 @@ services:
   worker:
     build: ./services/worker
     env_file: .env
+    secrets: [postgres_password]
     # F05: no root, no Linux capabilities, no privilege escalation, read-only filesystem.
     read_only: true
     tmpfs: [/tmp]
@@ -81,3 +85,9 @@ services:
 
 volumes:
   pgdata:
+
+# F06: secret values live in .secrets/ (git-ignored, created by scripts/make-secrets.sh)
+# and are mounted read-only at /run/secrets/<name> only in the services that list them.
+secrets:
+  postgres_password:
+    file: ./.secrets/postgres_password
