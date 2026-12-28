@@ -1,11 +1,13 @@
 """SterlingLine payments API: accepts transfers and queues them for the worker."""
+import hashlib
 import json
 import logging
 import uuid
+from typing import Annotated
 
 import psycopg
 import redis
-from fastapi import APIRouter, Depends, FastAPI, HTTPException
+from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Response
 
 from . import __version__
 from .auth import Caller, require_caller
@@ -22,6 +24,10 @@ log = logging.getLogger("sterlingline.api")
 app = FastAPI(title="SterlingLine API", version=__version__)
 api = APIRouter(prefix="/api/v1")
 queue = redis.Redis.from_url(settings.redis_url)
+
+# 16 to 64 URL-safe characters; a UUID fits. Scoped per caller, so two merchants
+# can never collide or probe each other's keys.
+IDEMPOTENCY_KEY = r"^[A-Za-z0-9_-]{16,64}$"
 
 
 def db() -> psycopg.Connection:
@@ -56,7 +62,12 @@ def list_accounts(caller: Caller = Depends(require_caller)) -> list[dict]:
 
 
 @api.post("/transfers", status_code=202, response_model=TransferAccepted, tags=["transfers"])
-def create_transfer(t: TransferIn, caller: Caller = Depends(require_caller)) -> dict:
+def create_transfer(
+    t: TransferIn,
+    response: Response,
+    idempotency_key: Annotated[str, Header(pattern=IDEMPOTENCY_KEY)],
+    caller: Caller = Depends(require_caller),
+) -> dict:
     # Object-level authorisation: a caller may only move money out of its own
     # accounts (CR-02, AC-02). A valid token for another merchant is not enough.
     if not caller.owns(t.from_account):
@@ -67,12 +78,31 @@ def create_transfer(t: TransferIn, caller: Caller = Depends(require_caller)) -> 
     if settings.payee_check_enabled:
         confirm_payee(t.to_account)
     tid = str(uuid.uuid4())
+    # Fingerprint of the request, so a key reused for a different payment is caught.
+    request_hash = hashlib.sha256(t.model_dump_json().encode()).hexdigest()
     with db() as conn:
-        conn.execute(
-            "INSERT INTO transfers (id, from_account, to_account, amount_pence, reference, status) "
-            "VALUES (%s, %s, %s, %s, %s, 'PENDING')",
-            (tid, t.from_account, t.to_account, t.amount_pence, t.reference),
-        )
+        created = conn.execute(
+            "INSERT INTO transfers (id, from_account, to_account, amount_pence, reference, status, "
+            "owner_sub, idempotency_key, request_hash) "
+            "VALUES (%s, %s, %s, %s, %s, 'PENDING', %s, %s, %s) "
+            "ON CONFLICT (owner_sub, idempotency_key) DO NOTHING RETURNING id",
+            (tid, t.from_account, t.to_account, t.amount_pence, t.reference,
+             caller.subject, idempotency_key, request_hash),
+        ).fetchone()
+        if created is None:
+            # Seen this key before: return the original transfer, never a second one.
+            original = conn.execute(
+                "SELECT id, status, request_hash FROM transfers "
+                "WHERE owner_sub = %s AND idempotency_key = %s",
+                (caller.subject, idempotency_key),
+            ).fetchone()
+            if original[2] != request_hash:
+                raise HTTPException(
+                    status_code=422, detail="Idempotency-Key already used for a different request"
+                )
+            log.info("transfer %s replayed by %s; not queued again", original[0], caller.client_id)
+            response.headers["Idempotent-Replayed"] = "true"
+            return {"id": str(original[0]), "status": original[1]}
     queue.lpush(settings.transfer_queue, json.dumps({"id": tid}))
     log.info("transfer %s queued by %s (%s)", tid, caller.client_id, caller.subject)
     return {"id": tid, "status": "PENDING"}
