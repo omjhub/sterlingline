@@ -10,6 +10,17 @@ from .config import settings
 from .fraud import fraud_check
 from .health import start_health_server
 
+
+class RedisFileCredentials(redis.CredentialProvider):
+    """Username and password for this service's Redis ACL user (AB#27).
+
+    Called on every new connection, so the password is read from its secret file
+    only when needed and a rotated password is picked up without a rebuild.
+    """
+
+    def get_credentials(self) -> tuple[str, str]:
+        return settings.redis_username, settings.redis_password()
+
 logging.basicConfig(
     level=settings.log_level,
     format="%(asctime)s %(levelname)s %(name)s %(message)s",
@@ -59,10 +70,14 @@ def process(conn: psycopg.Connection, tid: str) -> None:
 
 
 def main() -> None:
-    queue = redis.Redis.from_url(settings.redis_url)
+    queue = redis.Redis.from_url(
+        settings.redis_url, credential_provider=RedisFileCredentials()
+    )
 
     def ready_check() -> None:
-        with psycopg.connect(settings.database_url, password=settings.database_password(), connect_timeout=2) as conn:
+        with psycopg.connect(
+            settings.database_url, password=settings.database_password(), connect_timeout=2
+        ) as conn:
             conn.execute("SELECT 1")
         queue.ping()
 
