@@ -1,5 +1,10 @@
-"""Transfer worker: pulls queued transfers, runs fraud checks and moves the money."""
-import json
+"""Transfer worker: reads transfers from a Redis stream, runs fraud checks and moves the money.
+
+F10 / T11: delivery is "at least once". A message is acknowledged only after the
+database transaction has committed, so a crash means a retry, never a lost transfer.
+Retries are safe because process() does nothing to a transfer that is no longer
+PENDING, so "at least once" can never mean "paid twice".
+"""
 import logging
 import time
 
@@ -21,6 +26,7 @@ class RedisFileCredentials(redis.CredentialProvider):
     def get_credentials(self) -> tuple[str, str]:
         return settings.redis_username, settings.redis_password()
 
+
 logging.basicConfig(
     level=settings.log_level,
     format="%(asctime)s %(levelname)s %(name)s %(message)s",
@@ -28,51 +34,129 @@ logging.basicConfig(
 log = logging.getLogger("sterlingline.worker")
 
 
-def process(conn: psycopg.Connection, tid: str) -> None:
+def _set_status(conn: psycopg.Connection, tid: str, status: str, reason: str | None = None) -> str:
+    conn.execute("UPDATE transfers SET status = %s, reason = %s WHERE id = %s", (status, reason, tid))
+    return status if reason is None else f"{status} ({reason})"
+
+
+def process(conn: psycopg.Connection, tid: str) -> str:
+    """Settle one transfer in one database transaction and return the outcome."""
     with conn.transaction():
         row = conn.execute(
             "SELECT from_account, to_account, amount_pence, status FROM transfers "
             "WHERE id = %s FOR UPDATE",
             (tid,),
         ).fetchone()
-        if not row or row[3] != "PENDING":
-            return
-        src, dst, amount, _ = row
+        if not row:
+            return "unknown transfer, skipped"
+        src, dst, amount, status = row
+        if status != "PENDING":
+            # A retry of a transfer that was already settled: never pay twice (F10).
+            return f"already {status}, skipped"
+
+        # T24 / SR-12: lock both accounts in one fixed order (sorted by ID). Two opposite
+        # transfers, ACC001 to ACC002 and ACC002 to ACC001, then both wait for ACC001
+        # first, so neither can hold the lock the other needs (no deadlock).
+        balances = {}
+        for account in sorted({src, dst}):
+            found = conn.execute(
+                "SELECT balance_pence FROM accounts WHERE id = %s FOR UPDATE", (account,)
+            ).fetchone()
+            if found:
+                balances[account] = found[0]
+        if src not in balances or dst not in balances:
+            return _set_status(conn, tid, "FAILED", "unknown account")
+
         reason = fraud_check(amount, settings.fraud_rule_v2_enabled)
         if reason:
-            conn.execute(
-                "UPDATE transfers SET status = 'BLOCKED', reason = %s WHERE id = %s", (reason, tid)
-            )
-            return
-        bal = conn.execute(
-            "SELECT balance_pence FROM accounts WHERE id = %s FOR UPDATE", (src,)
-        ).fetchone()
-        dest = conn.execute("SELECT id FROM accounts WHERE id = %s FOR UPDATE", (dst,)).fetchone()
-        if not bal or not dest:
-            conn.execute(
-                "UPDATE transfers SET status = 'FAILED', reason = 'unknown account' WHERE id = %s",
-                (tid,),
-            )
-            return
-        if bal[0] < amount:
-            conn.execute(
-                "UPDATE transfers SET status = 'FAILED', reason = 'insufficient funds' WHERE id = %s",
-                (tid,),
-            )
-            return
+            return _set_status(conn, tid, "BLOCKED", reason)
+        if balances[src] < amount:
+            return _set_status(conn, tid, "FAILED", "insufficient funds")
+
         conn.execute(
             "UPDATE accounts SET balance_pence = balance_pence - %s WHERE id = %s", (amount, src)
         )
         conn.execute(
             "UPDATE accounts SET balance_pence = balance_pence + %s WHERE id = %s", (amount, dst)
         )
-        conn.execute("UPDATE transfers SET status = 'COMPLETED' WHERE id = %s", (tid,))
+        outcome = _set_status(conn, tid, "COMPLETED")
+        if settings.chaos_pause_before_commit_s:
+            log.warning(
+                "CHAOS: pausing %.0fs before commit of %s", settings.chaos_pause_before_commit_s, tid
+            )
+            time.sleep(settings.chaos_pause_before_commit_s)
+    return outcome
+
+
+def ensure_group(queue: redis.Redis) -> None:
+    """Create the consumer group (and the stream) once; later calls are no-ops."""
+    try:
+        # id "0": a new group also picks up anything already waiting in the stream.
+        queue.xgroup_create(settings.transfer_stream, settings.consumer_group, id="0", mkstream=True)
+    except redis.ResponseError as exc:
+        if "BUSYGROUP" not in str(exc):
+            raise
+
+
+def handle(conn: psycopg.Connection, queue: redis.Redis, msg_id: bytes, fields: dict) -> None:
+    tid = fields.get(b"id", b"").decode()
+    outcome = process(conn, tid)  # raises on a database error: no ack, so it is retried
+    # Only now, after the commit, tell Redis the message is done.
+    queue.xack(settings.transfer_stream, settings.consumer_group, msg_id)
+    queue.xdel(settings.transfer_stream, msg_id)
+    log.info("transfer %s: %s", tid, outcome)
+
+
+def reclaim(queue: redis.Redis, consumer: str) -> list[tuple[bytes, dict]]:
+    """Take over messages another worker read but never acknowledged (it crashed)."""
+    _next_id, messages, _deleted = queue.xautoclaim(
+        settings.transfer_stream, settings.consumer_group, consumer,
+        min_idle_time=settings.reclaim_idle_ms, start_id="0-0", count=10,
+    )
+    usable = []
+    for msg_id, fields in messages:
+        tid = fields.get(b"id", b"").decode()
+        pending = queue.xpending_range(
+            settings.transfer_stream, settings.consumer_group, min=msg_id, max=msg_id, count=1
+        )
+        deliveries = pending[0]["times_delivered"] if pending else 1
+        if deliveries > settings.max_deliveries:
+            # A message that keeps failing is parked for a person to look at, so it
+            # cannot block the queue forever.
+            queue.xadd(settings.dead_letter_stream, {"id": tid, "deliveries": deliveries})
+            queue.xack(settings.transfer_stream, settings.consumer_group, msg_id)
+            queue.xdel(settings.transfer_stream, msg_id)
+            log.error("transfer %s moved to %s after %d deliveries",
+                      tid, settings.dead_letter_stream, deliveries)
+            continue
+        log.warning("reclaimed transfer %s (delivery %d)", tid, deliveries)
+        usable.append((msg_id, fields))
+    return usable
+
+
+def sweep(conn: psycopg.Connection, queue: redis.Redis) -> int:
+    """CR-07: re-queue PENDING transfers that may never have reached Redis."""
+    with conn.transaction():
+        stale = conn.execute(
+            "SELECT id FROM transfers WHERE status = 'PENDING' "
+            "AND created_at < now() - make_interval(secs => %s) "
+            "AND created_at > now() - interval '1 day' ORDER BY created_at LIMIT 100",
+            (settings.sweep_after_s,),
+        ).fetchall()
+    for (tid,) in stale:
+        queue.xadd(settings.transfer_stream, {"id": str(tid)})
+    if stale:
+        log.warning("sweep re-queued %d PENDING transfer(s)", len(stale))
+    return len(stale)
 
 
 def main() -> None:
+    # The socket timeout must be longer than the XREADGROUP block below, or an idle
+    # worker times out while Redis is still waiting for messages and keeps reconnecting.
     queue = redis.Redis.from_url(
-        settings.redis_url, credential_provider=RedisFileCredentials()
+        settings.redis_url, credential_provider=RedisFileCredentials(), socket_timeout=10
     )
+    consumer = settings.worker_name
 
     def ready_check() -> None:
         with psycopg.connect(
@@ -82,16 +166,25 @@ def main() -> None:
         queue.ping()
 
     start_health_server(settings.health_port, ready_check)
-    log.info("worker started (fraud_rule_v2=%s)", settings.fraud_rule_v2_enabled)
+    log.info("worker %s started (fraud_rule_v2=%s)", consumer, settings.fraud_rule_v2_enabled)
+    last_sweep = 0.0
     while True:
         try:
+            ensure_group(queue)
             with psycopg.connect(settings.database_url, password=settings.database_password()) as conn:
                 while True:
-                    item = queue.brpop(settings.transfer_queue, timeout=5)
-                    if item:
-                        tid = json.loads(item[1])["id"]
-                        process(conn, tid)
-                        log.info("processed transfer %s", tid)
+                    for msg_id, fields in reclaim(queue, consumer):
+                        handle(conn, queue, msg_id, fields)
+                    batch = queue.xreadgroup(
+                        settings.consumer_group, consumer, {settings.transfer_stream: ">"},
+                        count=10, block=2000,  # milliseconds, well under socket_timeout
+                    )
+                    for _stream, entries in batch or []:
+                        for msg_id, fields in entries:
+                            handle(conn, queue, msg_id, fields)
+                    if time.monotonic() - last_sweep > settings.sweep_interval_s:
+                        sweep(conn, queue)
+                        last_sweep = time.monotonic()
         except Exception as exc:  # noqa: BLE001
             log.error("worker error: %s; retrying in 3s", exc)
             time.sleep(3)

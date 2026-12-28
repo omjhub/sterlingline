@@ -1,6 +1,5 @@
 """SterlingLine payments API: accepts transfers and queues them for the worker."""
 import hashlib
-import json
 import logging
 import uuid
 from typing import Annotated
@@ -130,7 +129,14 @@ def create_transfer(
             log.info("transfer %s replayed by %s; not queued again", original[0], caller.client_id)
             response.headers["Idempotent-Replayed"] = "true"
             return {"id": str(original[0]), "status": original[1]}
-    queue.lpush(settings.transfer_queue, json.dumps({"id": tid}))
+    try:
+        # F10: a stream keeps the message until a worker acknowledges it.
+        queue.xadd(settings.transfer_stream, {"id": tid})
+    except redis.RedisError:
+        # CR-07: the transfer is already saved, so it is not lost. The worker's sweep
+        # re-queues PENDING transfers that never reached the stream.
+        log.error("transfer %s saved but not queued; the worker sweep will pick it up", tid)
+        return {"id": tid, "status": "PENDING"}
     log.info("transfer %s queued by %s (%s)", tid, caller.client_id, caller.subject)
     return {"id": tid, "status": "PENDING"}
 
