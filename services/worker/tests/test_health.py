@@ -37,7 +37,8 @@ def test_readyz_reports_dependency_failure():
     port = _free_port()
     server = start_health_server(port, failing)
     try:
-        code, _ = _get(port, "/readyz")
+        code, body = _get(port, "/readyz")
         assert code == 503
+        assert body == {"status": "not ready"}  # no "redis unreachable" detail (CR-14)
     finally:
         server.shutdown()
