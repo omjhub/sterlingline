@@ -1,0 +1,23 @@
+# F03/F04: the source of truth for the API's dependencies. Exact versions here, and
+# uv.lock records every package (including indirect ones such as Starlette) with its
+# SHA-256 hashes. requirements*.txt are generated from the lock; never edit them.
+[project]
+name = "sterlingline-api"
+version = "1.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.169.1",
+    "uvicorn[standard]==0.58.0",
+    "psycopg[binary]==3.3.11",
+    "redis==8.2.1",
+    "PyJWT[crypto]==2.15.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "httpx2==2.18.2",  # Starlette 1.x test client; plain httpx is deprecated for it
+]
+
+[tool.uv]
+package = false  # an application, not a library to publish
