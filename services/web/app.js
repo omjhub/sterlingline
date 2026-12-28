@@ -80,7 +80,8 @@ document.getElementById("f").onsubmit = async (e) => {
   const d = Object.fromEntries(new FormData(e.target));
   const res = await api("/transfers", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    // One key per submitted payment; a network retry of this request reuses it (CR-09).
+    headers: { "Content-Type": "application/json", "Idempotency-Key": crypto.randomUUID() },
     body: JSON.stringify({
       from_account: d.from_account,
       to_account: d.to_account,

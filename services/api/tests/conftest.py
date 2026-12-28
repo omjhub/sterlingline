@@ -56,8 +56,9 @@ def make_token(accounts=("ACC001",), key=None, algorithm="RS256", **overrides) -
     return jwt.encode(claims, key or REALM_KEY, algorithm=algorithm, headers={"kid": "test"})
 
 
-def bearer(token: str) -> dict:
-    return {"Authorization": f"Bearer {token}"}
+def bearer(token: str, idempotency_key: str | None = None) -> dict:
+    # A fresh Idempotency-Key by default, so every test request is a new payment.
+    return {"Authorization": f"Bearer {token}", "Idempotency-Key": idempotency_key or uuid.uuid4().hex}
 
 
 class FakeCursor:
@@ -77,6 +78,7 @@ class FakeDB:
     def __init__(self):
         self.calls = []
         self.rows = []
+        self.script = []  # optional: one list of rows per query, in order
 
     def __call__(self):
         return self
@@ -89,6 +91,10 @@ class FakeDB:
 
     def execute(self, sql, params=None):
         self.calls.append((sql, params))
+        if self.script:
+            return FakeCursor(self.script.pop(0))
+        if "RETURNING" in sql:
+            return FakeCursor([(params[0],)])  # insert succeeded: a new row
         return FakeCursor(self.rows)
 
 
