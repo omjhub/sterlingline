@@ -13,3 +13,5 @@ __pycache__/
 node_modules/
 # F06: local secret files, created by scripts/make-secrets.sh
 .secrets/
+# Local runs of tools/ci/ scripts write here
+.ci/

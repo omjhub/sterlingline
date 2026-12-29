@@ -1,0 +1,199 @@
+# sterlingline-infra: the gate for every infrastructure change (Step 8, SR-18, SR-28).
+#
+# Pull request: format, validate, TFLint, Checkov and policy tests, then a plan of every
+#   environment with its read-only identity, checked by Conftest against policy/terraform.
+#   Any failure fails the "sterlingline-infra" check on GitHub, and the ruleset blocks
+#   the merge.
+# Main: the same checks and plans, then dev is applied from its saved plan, only after
+#   an approval on the sterlingline-dev environment, with the dev apply identity.
+#
+# The pipeline definition, identities, service connections, environment and approval
+# are managed in platform/ (pipelines.tf, azure-identity.tf).
+
+trigger:
+  branches:
+    include: [main]
+
+pr:
+  branches:
+    include: [main]
+  drafts: false
+
+pool:
+  name: sterlingline-lab
+
+parameters:
+  - name: planEnvironments
+    displayName: Environments to plan
+    type: object
+    default: [dev, staging, prod, dr]
+
+variables:
+  # Client IDs and service connection IDs of the pipeline identities (not secrets),
+  # written by platform/ so they always match what exists.
+  - group: sterlingline-infra
+  - name: TF_IN_AUTOMATION
+    value: "true"
+
+stages:
+  - stage: checks
+    displayName: Lint, scan and policy tests
+    jobs:
+      - job: changes
+        displayName: What changed
+        steps:
+          - checkout: self
+            fetchDepth: 0
+          - bash: tools/ci/infra-changed.sh
+            name: detect
+            displayName: Detect infrastructure changes
+
+      - job: static
+        displayName: Format, validate, TFLint, Checkov, policy tests
+        dependsOn: changes
+        condition: eq(dependencies.changes.outputs['detect.infra'], 'true')
+        steps:
+          - checkout: self
+            fetchDepth: 1
+
+          - bash: tools/ci/install-tools.sh terraform tflint checkov opa
+            displayName: Install pinned tools
+
+          - bash: terraform fmt -check -recursive -diff infra
+            displayName: terraform fmt
+
+          - bash: |
+              set -euo pipefail
+              # infra/bootstrap is left out: its HCP Terraform cloud block needs a token even
+              # with -backend=false, and the agent holds none. TFLint and Checkov still cover it.
+              for d in infra/envs/*; do
+                echo "== $d"
+                terraform -chdir="$d" init -backend=false -input=false -lockfile=readonly -no-color > /dev/null
+                terraform -chdir="$d" validate -no-color
+              done
+            displayName: terraform validate (every environment)
+
+          - bash: tflint --recursive --config "$PWD/infra/.tflint.hcl" --chdir infra --format compact
+            displayName: TFLint
+
+          - bash: |
+              set -euo pipefail
+              out="$(Common.TestResultsDirectory)/checkov-junit.xml"
+              checkov -d infra --framework terraform --quiet --compact --skip-download \
+                -o cli -o junitxml --output-file-path "console,$out"
+              # Checkov can exit 0 after an internal error; no report means no result.
+              test -s "$out" || { echo "##vso[task.logissue type=error]Checkov wrote no report"; exit 1; }
+            displayName: Checkov
+
+          - bash: |
+              set -euo pipefail
+              opa fmt --list --fail policy
+              opa check --strict policy
+              opa test policy -v
+            displayName: Policy tests (opa test)
+
+          - task: PublishTestResults@2
+            displayName: Publish Checkov results
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFormat: JUnit
+              testResultsFiles: "$(Common.TestResultsDirectory)/*-junit.xml"
+              testRunTitle: Checkov
+              failTaskOnMissingResultsFile: false
+
+  - stage: plan
+    displayName: Plan and policy gate
+    dependsOn: checks
+    # Plans run even if a lint or scan failed, so one run shows the reviewer every problem.
+    # Nothing is applied unless every stage succeeded (see apply_dev).
+    condition: and(not(canceled()), eq(dependencies.checks.outputs['changes.detect.infra'], 'true'))
+    jobs:
+      - ${{ each env in parameters.planEnvironments }}:
+          - job: plan_${{ env }}
+            displayName: Plan ${{ env }} (read-only identity)
+            steps:
+              - checkout: self
+                fetchDepth: 1
+
+              - bash: tools/ci/install-tools.sh terraform conftest
+                displayName: Install pinned tools
+
+              - task: AzureCLI@2
+                name: plan
+                displayName: terraform plan + Conftest
+                inputs:
+                  azureSubscription: sc-sterlingline-${{ env }}-plan
+                  scriptType: bash
+                  scriptLocation: scriptPath
+                  scriptPath: tools/ci/terraform-plan.sh
+                  arguments: ${{ env }}
+                env:
+                  ARM_USE_OIDC: "true"
+                  ARM_CLIENT_ID: $(PLAN_${{ upper(env) }}_CLIENT_ID)
+                  ARM_ADO_PIPELINE_SERVICE_CONNECTION_ID: $(PLAN_${{ upper(env) }}_SC_ID)
+                  ARM_TENANT_ID: $(ARM_TENANT_ID)
+                  ARM_SUBSCRIPTION_ID: $(ARM_SUBSCRIPTION_ID)
+                  ARM_OIDC_REQUEST_TOKEN: $(System.AccessToken)
+                  ARM_OIDC_REQUEST_URL: $(System.OIDCRequestUri)
+
+              - task: PublishTestResults@2
+                displayName: Publish Conftest results
+                condition: succeededOrFailed()
+                inputs:
+                  testResultsFormat: JUnit
+                  testResultsFiles: "$(Build.ArtifactStagingDirectory)/${{ env }}/conftest-junit.xml"
+                  testRunTitle: Conftest ${{ env }}
+                  failTaskOnMissingResultsFile: false
+
+              - ${{ if eq(env, 'dev') }}:
+                  # Only main's dev plan is ever applied, so only it is kept.
+                  - publish: $(Build.ArtifactStagingDirectory)/dev
+                    artifact: tfplan-dev
+                    displayName: Keep the dev plan for the apply stage
+                    condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+
+  - stage: apply_dev
+    displayName: Apply dev
+    dependsOn: [checks, plan]
+    # Every check and plan passed, main only, never a pull request, and the plan has changes.
+    condition: >-
+      and(succeeded(),
+          eq(variables['Build.SourceBranch'], 'refs/heads/main'),
+          ne(variables['Build.Reason'], 'PullRequest'),
+          eq(dependencies.plan.outputs['plan_dev.plan.hasChanges'], 'true'))
+    # One apply at a time; a later run waits instead of racing this one.
+    lockBehavior: sequential
+    jobs:
+      - deployment: apply_dev
+        displayName: Apply the approved dev plan
+        # The environment carries the approval and the main-branch-only check.
+        environment: sterlingline-dev
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                  fetchDepth: 1
+
+                - download: current
+                  artifact: tfplan-dev
+
+                - bash: tools/ci/install-tools.sh terraform
+                  displayName: Install pinned tools
+
+                - task: AzureCLI@2
+                  displayName: terraform apply (saved plan)
+                  inputs:
+                    azureSubscription: sc-sterlingline-dev-apply
+                    scriptType: bash
+                    scriptLocation: scriptPath
+                    scriptPath: tools/ci/terraform-apply.sh
+                    arguments: dev $(Pipeline.Workspace)/tfplan-dev/dev.tfplan
+                  env:
+                    ARM_USE_OIDC: "true"
+                    ARM_CLIENT_ID: $(APPLY_DEV_CLIENT_ID)
+                    ARM_ADO_PIPELINE_SERVICE_CONNECTION_ID: $(APPLY_DEV_SC_ID)
+                    ARM_TENANT_ID: $(ARM_TENANT_ID)
+                    ARM_SUBSCRIPTION_ID: $(ARM_SUBSCRIPTION_ID)
+                    ARM_OIDC_REQUEST_TOKEN: $(System.AccessToken)
+                    ARM_OIDC_REQUEST_URL: $(System.OIDCRequestUri)

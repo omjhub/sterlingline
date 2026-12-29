@@ -73,3 +73,62 @@ jobs:
           (cd services/api && python -m pytest -q)
           (cd services/worker && python -m pytest -q)
         displayName: API and worker tests
+
+  # Step 8: secrets and SAST on every pull request. Tools are installed at pinned versions
+  # and checked against SHA-256 hashes in tools/ci/ (reviewed code).
+  - job: security
+    displayName: Secrets and SAST
+    steps:
+      - checkout: self
+        fetchDepth: 0
+
+      - bash: tools/ci/install-tools.sh gitleaks semgrep
+        displayName: Install pinned tools
+
+      - bash: |
+          set -euo pipefail
+          # Whole history, not just this change: a secret deleted in a later commit is
+          # still readable in Git. Findings are redacted in the log.
+          gitleaks git . --config .gitleaks.toml --redact --no-banner \
+            --report-format junit --report-path "$(Common.TestResultsDirectory)/gitleaks-junit.xml"
+        displayName: Gitleaks (whole history)
+
+      - bash: |
+          set -euo pipefail
+          # The custom rules are code too: their tests must pass before they are trusted.
+          t="$(mktemp -d)"
+          cp tools/semgrep/sterlingline-rules.yml tools/semgrep/tests/* "$t"/
+          semgrep --test --metrics=off "$t"
+        displayName: Semgrep rule tests
+        env:
+          SEMGREP_ENABLE_VERSION_CHECK: "0"
+
+      - bash: |
+          set -euo pipefail
+          # Blocking: an /api/v1 route without the token check (SR-01) and innerHTML
+          # built from data (SR-02). CR-10 is reported in the next step until it is fixed.
+          semgrep scan --metrics=off --error \
+            --config tools/semgrep/sterlingline-rules.yml \
+            --exclude-rule tools.semgrep.sterlingline-payee-check-result-ignored \
+            --junit-xml-output="$(Common.TestResultsDirectory)/semgrep-junit.xml" \
+            services/
+        displayName: Semgrep SterlingLine rules (blocking)
+        env:
+          SEMGREP_ENABLE_VERSION_CHECK: "0"
+
+      - bash: |
+          set -euo pipefail
+          # Every rule, without --error: shows the open CR-10 finding without failing the run.
+          semgrep scan --metrics=off --config tools/semgrep/sterlingline-rules.yml services/
+        displayName: Semgrep full report, CR-10 included (not blocking)
+        env:
+          SEMGREP_ENABLE_VERSION_CHECK: "0"
+
+      - task: PublishTestResults@2
+        displayName: Publish scan results
+        condition: succeededOrFailed()
+        inputs:
+          testResultsFormat: JUnit
+          testResultsFiles: "$(Common.TestResultsDirectory)/*-junit.xml"
+          testRunTitle: Secrets and SAST
+          failTaskOnMissingResultsFile: false

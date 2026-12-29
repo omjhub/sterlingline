@@ -14,10 +14,16 @@ Terraform for SterlingLine's Azure estate. Decisions: ADR-0003.
 - Plan, read the plan, then apply exactly that plan: `plan` writes `stack.tfplan`,
   `apply` applies it and deletes it.
 - Apply **dev only**. Plan staging, prod and dr (ADR-0003).
-- No secrets in `.tf` or `.tfvars`. `.terraform.lock.hcl` is committed.
-- Checks before every pull request, from the repository root:
-  `terraform fmt -check -recursive infra`, `tflint --recursive --config "$PWD/infra/.tflint.hcl" --chdir infra`,
-  `checkov -d infra --framework terraform --quiet`.
+- From Step 8, dev is applied by `sterlingline-infra` after merge and approval (ADR-0004).
+  Local applies are for break-glass only, and the next pipeline plan must show no changes.
+- No secrets in `.tf` or `.tfvars`. Each environment's `terraform.tfvars` holds only the
+  Key Vault administrators' object IDs. `.terraform.lock.hcl` is committed with hashes for
+  darwin_arm64, linux_arm64 and linux_amd64.
+- The pipeline runs these on every pull request; run them yourself first, from the
+  repository root: `terraform fmt -check -recursive infra`,
+  `tflint --recursive --config "$PWD/infra/.tflint.hcl" --chdir infra`,
+  `checkov -d infra --framework terraform --quiet`, `opa test policy`.
+- Every plan must pass the policies in `policy/terraform` (SL-001 to SL-010).
 
 ## Environments
 
