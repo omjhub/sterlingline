@@ -5,7 +5,7 @@ Terraform for SterlingLine's Azure estate. Decisions: ADR-0003.
 | Folder | What | State |
 |---|---|---|
 | `bootstrap/` | State storage, the GBP 20 budget (imported), the import-drill resource group | HCP Terraform, workspace `sterlingline-bootstrap` (Local execution) |
-| `modules/` | Reviewed, versioned modules: `landing-zone`, `log-analytics`, `key-vault`, `dns-zone`, `aks`, `k8s-namespace` (`storage-bucket` in step 7c). Each has a README and a git tag. | n/a |
+| `modules/` | Reviewed, versioned modules: `landing-zone`, `log-analytics`, `key-vault`, `dns-zone`, `aks`, `k8s-namespace`, `storage-bucket` (v2.0.0). Each has a README and a git tag. | n/a |
 | `envs/dev`, `staging`, `prod`, `dr` | One stack per environment, calling the modules | Azure Blob, one key per environment |
 
 ## Rules
@@ -39,6 +39,8 @@ Every exception is a `#checkov:skip` comment on the resource, with its reason. S
 | CKV_AZURE_33 | state accounts | Queue service not used |
 | CKV2_AZURE_21 | state containers | Blob reads, writes and deletes go to Log Analytics by diagnostic setting; Checkov only recognises legacy Storage Analytics |
 | CKV_AZURE_189, CKV2_AZURE_32 | Key Vault | Reached from the Mac; firewall denies all but allowed IPs. Private endpoint when workloads run in Azure |
+| CKV_AZURE_59 | KYC bucket | Public access *is* disabled with `public_network_access = "Disabled"`, the azurerm 5.x argument; Checkov 3.4.20 still checks only the deprecated one |
+| CKV_AZURE_33, CKV2_AZURE_21, CKV_AZURE_112 | KYC bucket | No queues; logging by diagnostic setting; software key in dev only to save cost (prod default RSA-HSM) |
 | CKV_AZURE_117 | AKS | Host encryption on; CMK disk encryption set with the Phase 3 cluster build |
 | CKV_AZURE_170 | AKS | Paid SLA tier for prod and dr; Free for dev and staging by decision |
 
