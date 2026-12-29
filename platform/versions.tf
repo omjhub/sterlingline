@@ -22,5 +22,9 @@ terraform {
       source  = "microsoft/azuredevops"
       version = "~> 1.16"
     }
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~> 5.16"
+    }
   }
 }
