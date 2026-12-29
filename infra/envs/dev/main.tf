@@ -71,4 +71,16 @@ module "kyc_bucket" {
   location            = module.landing_zone.location
   container_name      = "kyc-documents"
   tags                = merge(local.tags, { data-class = "kyc-dummy" })
+
+  key_vault_id               = module.key_vault.id
+  key_type                   = "RSA" # software key in dev; prod keeps the RSA-HSM default
+  log_analytics_workspace_id = module.log_analytics.id
+  private_endpoint_subnet_id = module.landing_zone.subnet_ids["private-endpoints"]
+  private_dns_zone_id        = module.private_dns.zone_ids["privatelink.blob.core.windows.net"]
+
+  # Billed by the hour, so off by default in dev; switch on for a session with
+  # TF_VAR_kyc_private_endpoint_enabled=true. Staging and prod keep it on.
+  private_endpoint_enabled = var.kyc_private_endpoint_enabled
+
+  delete_lock_enabled = false # dev is torn down; staging and prod keep the lock
 }
