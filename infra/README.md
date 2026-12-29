@@ -5,8 +5,8 @@ Terraform for SterlingLine's Azure estate. Decisions: ADR-0003.
 | Folder | What | State |
 |---|---|---|
 | `bootstrap/` | State storage, the GBP 20 budget (imported), the import-drill resource group | HCP Terraform, workspace `sterlingline-bootstrap` (Local execution) |
-| `modules/` | Reviewed, versioned modules (step 7b) | n/a |
-| `envs/dev`, `staging`, `prod`, `dr` | One stack per environment (step 7b) | Azure Blob, one key per environment |
+| `modules/` | Reviewed, versioned modules: `landing-zone`, `log-analytics`, `key-vault`, `dns-zone`, `aks`, `k8s-namespace` (`storage-bucket` in step 7c). Each has a README and a git tag. | n/a |
+| `envs/dev`, `staging`, `prod`, `dr` | One stack per environment, calling the modules | Azure Blob, one key per environment |
 
 ## Rules
 - Always run through `scripts/infra.sh <stack> <command>`: it pins the subscription by
@@ -18,3 +18,30 @@ Terraform for SterlingLine's Azure estate. Decisions: ADR-0003.
 - Checks before every pull request, from the repository root:
   `terraform fmt -check -recursive infra`, `tflint --recursive --config "$PWD/infra/.tflint.hcl" --chdir infra`,
   `checkov -d infra --framework terraform --quiet`.
+
+## Environments
+
+| Env | Region | Network | State | AKS | Log retention | Applied in the lab |
+|---|---|---|---|---|---|---|
+| dev | UK South | 10.10.0.0/16 | non-prod, `dev.tfstate` | off | 30 days | yes |
+| staging | UK South | 10.20.0.0/16 | non-prod, `staging.tfstate` | planned (Free tier) | 30 days | plan only |
+| prod | UK South | 10.30.0.0/16 | prod, `prod.tfstate` | planned (Standard tier) | 90 days | plan only |
+| dr | UK West | 10.40.0.0/16 | prod, `dr.tfstate` | planned (Standard tier) | 90 days | plan only |
+
+## Accepted Checkov findings
+
+Every exception is a `#checkov:skip` comment on the resource, with its reason. Summary:
+
+| Check | Where | Reason |
+|---|---|---|
+| CKV_AZURE_59, CKV2_AZURE_33 | state accounts | Reached from the Mac and the lab agent; firewall denies all but allowed IPs (ADR-0003) |
+| CKV2_AZURE_1 | state accounts | A CMK would sit in a vault whose state lives here; infrastructure encryption instead (ADR-0003) |
+| CKV_AZURE_33 | state accounts | Queue service not used |
+| CKV2_AZURE_21 | state containers | Blob reads, writes and deletes go to Log Analytics by diagnostic setting; Checkov only recognises legacy Storage Analytics |
+| CKV_AZURE_189, CKV2_AZURE_32 | Key Vault | Reached from the Mac; firewall denies all but allowed IPs. Private endpoint when workloads run in Azure |
+| CKV_AZURE_117 | AKS | Host encryption on; CMK disk encryption set with the Phase 3 cluster build |
+| CKV_AZURE_170 | AKS | Paid SLA tier for prod and dr; Free for dev and staging by decision |
+
+## Tearing down dev
+`prevent_destroy` protects the Key Vault (it will hold the KYC encryption key). To remove dev
+completely, first take the vault out of Terraform's protection on purpose, in a reviewed change.

@@ -75,7 +75,7 @@ resource "azurerm_storage_account" "tfstate" {
 resource "azurerm_storage_container" "tfstate" {
   for_each = azurerm_storage_account.tfstate
 
-  #checkov:skip=CKV2_AZURE_21:Blob read logging is added in step 7b, when the Log Analytics workspace exists
+  #checkov:skip=CKV2_AZURE_21:Blob reads, writes and deletes go to Log Analytics through the diagnostic setting below; Checkov only recognises the legacy Storage Analytics logging
 
   name                  = "tfstate"
   storage_account_id    = each.value.id
@@ -99,4 +99,33 @@ resource "azurerm_management_lock" "tfstate" {
   scope      = each.value.id
   lock_level = "CanNotDelete"
   notes      = "Holds Terraform state for SterlingLine. Remove this lock only through a reviewed change."
+}
+
+# Who read, wrote or deleted state, and when: every blob operation on both state
+# accounts goes to the platform Log Analytics workspace (step 7b).
+module "platform_logs" {
+  source              = "../modules/log-analytics"
+  name                = "sterlingline-platform"
+  resource_group_name = azurerm_resource_group.tfstate.name
+  location            = azurerm_resource_group.tfstate.location
+  retention_in_days   = 90 # access to state is security evidence
+  tags                = var.tags
+}
+
+resource "azurerm_monitor_diagnostic_setting" "state_blobs" {
+  for_each = azurerm_storage_account.tfstate
+
+  name                       = "state-access-to-log-analytics"
+  target_resource_id         = "${each.value.id}/blobServices/default"
+  log_analytics_workspace_id = module.platform_logs.id
+
+  enabled_log {
+    category = "StorageRead"
+  }
+  enabled_log {
+    category = "StorageWrite"
+  }
+  enabled_log {
+    category = "StorageDelete"
+  }
 }
