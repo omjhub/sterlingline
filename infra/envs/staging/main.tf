@@ -9,6 +9,7 @@ locals {
     environment = local.env
     managed-by  = "terraform"
     owner       = "omajuwa-okotie"
+    data-class  = "internal" # resources holding personal data override this (SL-008)
   }
 }
 
@@ -36,7 +37,7 @@ module "key_vault" {
   location                   = module.landing_zone.location
   tenant_id                  = data.azurerm_client_config.current.tenant_id
   allowed_ips                = var.allowed_ips
-  administrator_object_ids   = [data.azurerm_client_config.current.object_id]
+  administrator_object_ids   = var.key_vault_administrator_object_ids
   log_analytics_workspace_id = module.log_analytics.id
   soft_delete_retention_days = 7
   tags                       = local.tags

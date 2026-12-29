@@ -1,0 +1,49 @@
+# sterlingline-drift: SR-18, "no infrastructure exists outside reviewed code".
+# Every night it plans dev with the read-only identity. A difference means someone changed
+# Azure by hand (or something changed it); the run fails and opens an Azure Boards issue.
+# Pipeline definition and permissions: platform/pipelines.tf.
+
+trigger: none
+pr: none
+
+schedules:
+  - cron: "0 5 * * *" # 05:00 UTC every day
+    displayName: Nightly drift check
+    branches:
+      include: [main]
+    always: true # run even when main has not changed: drift happens outside Git
+
+pool:
+  name: sterlingline-lab
+
+variables:
+  - group: sterlingline-infra
+
+jobs:
+  - job: drift_dev
+    displayName: Drift check, dev
+    steps:
+      - checkout: self
+        fetchDepth: 1
+
+      - bash: tools/ci/install-tools.sh terraform
+        displayName: Install pinned tools
+
+      - task: AzureCLI@2
+        displayName: terraform plan -detailed-exitcode
+        inputs:
+          azureSubscription: sc-sterlingline-dev-plan
+          scriptType: bash
+          scriptLocation: scriptPath
+          scriptPath: tools/ci/drift-check.sh
+          arguments: dev
+        env:
+          ARM_USE_OIDC: "true"
+          ARM_CLIENT_ID: $(PLAN_DEV_CLIENT_ID)
+          ARM_ADO_PIPELINE_SERVICE_CONNECTION_ID: $(PLAN_DEV_SC_ID)
+          ARM_TENANT_ID: $(ARM_TENANT_ID)
+          ARM_SUBSCRIPTION_ID: $(ARM_SUBSCRIPTION_ID)
+          ARM_OIDC_REQUEST_TOKEN: $(System.AccessToken)
+          ARM_OIDC_REQUEST_URL: $(System.OIDCRequestUri)
+          # The run's own token, scoped to this project, opens the work item.
+          SYSTEM_ACCESSTOKEN: $(System.AccessToken)
