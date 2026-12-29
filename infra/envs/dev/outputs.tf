@@ -13,3 +13,7 @@ output "log_analytics_id" {
 output "aks_id" {
   value = module.aks.id
 }
+
+output "kyc_blob_endpoint" {
+  value = module.kyc_bucket.blob_endpoint
+}

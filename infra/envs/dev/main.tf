@@ -62,3 +62,13 @@ module "aks" {
   sku_tier                   = "Free"
   tags                       = local.tags
 }
+
+# KYC document storage (AB#21). Dummy files only, never real data.
+module "kyc_bucket" {
+  source              = "../../modules/storage-bucket"
+  name                = "stslkycdev${local.suffix}"
+  resource_group_name = module.landing_zone.resource_group_name
+  location            = module.landing_zone.location
+  container_name      = "kyc-documents"
+  tags                = merge(local.tags, { data-class = "kyc-dummy" })
+}
