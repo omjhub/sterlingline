@@ -13,3 +13,16 @@ output "ci_pipeline_id" {
 output "azdo_project_id" {
   value = azuredevops_project.sterlingline.id
 }
+
+output "infra_pipeline_id" {
+  value = azuredevops_build_definition.infra.id
+}
+
+output "drift_pipeline_id" {
+  value = azuredevops_build_definition.drift.id
+}
+
+output "pipeline_identities" {
+  description = "Client ID of each pipeline identity, by service connection."
+  value       = { for k, v in azurerm_user_assigned_identity.pipeline : "sc-sterlingline-${k}" => v.client_id }
+}

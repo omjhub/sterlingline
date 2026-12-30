@@ -29,7 +29,7 @@ Threats describe what could happen to the system; risks describe what that means
 | AB#30 | R13 | Accepted transfers silently lost | 3 | 4 | 12 | Reduce | 31/03/2027 | T11, T24 | Acknowledged queue, fixed lock order, daily reconciliation (SR-12, SR-13) |
 | AB#32 | R15 | Issuing CA key stored on the laptop until Phase 3 | 2 | 5 | 10 | Reduce | 31/03/2027 | T33 | Key encrypted and outside the repo; moves to OpenBao in Phase 3, before staging or production rely on it |
 | AB#31 | R14 | Build agent runs with sudo | 2 | 4 | 8 | Reduce | 31/03/2027 | T32 | Dedicated non-sudo agent user in Phase 1; agent rebuilt from cloud-init if in doubt |
-| AB#23 | R06 | Azure DevOps or HCP Terraform token used by Terraform leaked | 2 | 3 | 6 | Reduce | 31/03/2027 | none | 7-day and 30-day expiry, least scopes, Keychain only; reviewed in Phase 1 when pipelines move to workload identity |
+| AB#23 | R06 | Azure DevOps or HCP Terraform token used by Terraform leaked | 2 | 3 | 6 | Reduce | 31/03/2027 | none | 7-day and 30-day expiry, least scopes, Keychain only. Step 8: pipelines use workload identity federation, so no pipeline holds an Azure secret (ADR-0004); the PAT remains only for `platform/` on the Mac |
 | AB#25 | R08 | Lab cluster differs from a real data centre | 3 | 2 | 6 | Accept | 31/03/2027 | none | Accepted: differences documented in ADRs |
 
 ## Change log
@@ -39,3 +39,4 @@ Threats describe what could happen to the system; risks describe what that means
 | 2026-12-25 | Phase 0 register: R01 to R08 from the plan, R09 to R13 from the threat model and DPIA | OO |
 | 2026-12-26 | Added R14 and R15 from Step 8 | OO |
 | 2026-12-26 | Phase 0 hostile review: R02, R04, R05 and R07 raised to match linked threats; R07 time-boxed; R15 impact raised; treatments linked to SR-27 to SR-31 | OO |
+| 2026-12-29 | R06 treatment updated: pipelines sign in with workload identity federation (Phase 1 Step 8) | OO |

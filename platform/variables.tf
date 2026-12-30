@@ -48,3 +48,12 @@ variable "required_checks" {
   }))
   default = []
 }
+
+variable "subscription_id" {
+  description = "Azure subscription for the pipeline identities (Subscription 1). Set by scripts/platform.sh from the Azure CLI session."
+  type        = string
+  validation {
+    condition     = can(regex("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", var.subscription_id))
+    error_message = "Must be a subscription ID (GUID)."
+  }
+}
