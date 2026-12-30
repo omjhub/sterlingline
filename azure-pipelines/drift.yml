@@ -7,7 +7,7 @@ trigger: none
 pr: none
 
 schedules:
-  - cron: "0 5 * * *" # 05:00 UTC every day
+  - cron: "0 19 * * *" # 19:00 UTC every day, when the lab Mac is usually awake
     displayName: Nightly drift check
     branches:
       include: [main]

@@ -31,7 +31,7 @@ made in the portal went unseen (SR-18). Incident 2 (a public KYC bucket) shows t
    connection. Plan identities read only their own state blob (Azure ABAC condition on
    the blob path) and plan with `-lock=false`. The apply identity may change only its own
    resource group, and may grant only the two roles that environment's code uses.
-4. **Nightly drift check.** `sterlingline-drift` plans dev at 05:00 UTC with the read-only
+4. **Nightly drift check.** `sterlingline-drift` plans dev at 19:00 UTC with the read-only
    identity. Any difference fails the run and opens (or comments on) one Azure Boards issue
    titled "Drift detected in dev", using the run's own project-scoped token.
 5. **Pinned, verified tools.** The agent downloads Terraform, TFLint and its ruleset,
@@ -62,6 +62,9 @@ made in the portal went unseen (SR-18). Incident 2 (a public KYC bucket) shows t
 - Plan artifacts for dev are kept with the run; they contain resource attributes but no
   secret values in this estate. Revisit before any environment holds secrets in state.
 - While one engineer works alone, the requester may approve the dev apply (risk R07).
+- The agent runs in a VM on a laptop, so scheduled jobs run only while it is awake. A run
+  at 05:00 UTC failed with "We stopped hearing from agent" because the Mac was asleep; the
+  drift check now runs at 19:00 UTC. An always-on or Azure-hosted agent removes this.
 - `platform/` itself still runs from the Mac with a 7-day PAT. Moving it into a pipeline
   needs an Azure DevOps service principal with organisation rights; planned for Phase 2.
 - Lock files must hold provider hashes for every platform that runs Terraform: darwin_arm64
