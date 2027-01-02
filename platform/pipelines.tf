@@ -148,6 +148,44 @@ resource "azuredevops_build_definition" "drift" {
   }
 }
 
+# Step 9: tests for SterlingLine's own security tool. Path-filtered in slsec.yml, so it is
+# not a required check (a required check that only runs for some paths would block every
+# other pull request); the tool's rules gate merges through sterlingline-infra instead.
+resource "azuredevops_build_definition" "slsec" {
+  project_id              = azuredevops_project.sterlingline.id
+  name                    = "sterlingline-slsec"
+  path                    = "\\"
+  job_authorization_scope = "project"
+  queue_status            = "enabled"
+
+  repository {
+    repo_type             = "GitHub"
+    repo_id               = "${var.github_owner}/${var.repository_name}"
+    branch_name           = "main"
+    yml_path              = "azure-pipelines/slsec.yml"
+    service_connection_id = data.azuredevops_serviceendpoint_github.app.id
+    report_build_status   = true
+  }
+
+  ci_trigger {
+    use_yaml = true
+  }
+
+  pull_request_trigger {
+    use_yaml       = true
+    initial_branch = "main"
+
+    forks {
+      enabled       = false
+      share_secrets = false
+    }
+  }
+
+  lifecycle {
+    ignore_changes = [job_authorization_scope]
+  }
+}
+
 # ----- Who may use what ----------------------------------------------------------------
 # Each pipeline is authorised for exactly the resources it uses, never "all pipelines".
 
@@ -162,6 +200,8 @@ locals {
       drift_github = { pipeline = "drift", type = "endpoint", id = data.azuredevops_serviceendpoint_github.app.id }
       drift_vars   = { pipeline = "drift", type = "variablegroup", id = azuredevops_variable_group.infra.id }
       drift_sc     = { pipeline = "drift", type = "endpoint", id = azuredevops_serviceendpoint_azurerm.pipeline["dev-plan"].id }
+      slsec_queue  = { pipeline = "slsec", type = "queue", id = data.azuredevops_agent_queue.lab.id }
+      slsec_github = { pipeline = "slsec", type = "endpoint", id = data.azuredevops_serviceendpoint_github.app.id }
     },
     # The infrastructure pipeline uses every environment's plan connection and the dev apply connection.
     { for k, v in local.identities : "infra_sc_${k}" => { pipeline = "infra", type = "endpoint", id = azuredevops_serviceendpoint_azurerm.pipeline[k].id } },
@@ -170,6 +210,7 @@ locals {
   pipeline_ids = {
     infra = azuredevops_build_definition.infra.id
     drift = azuredevops_build_definition.drift.id
+    slsec = azuredevops_build_definition.slsec.id
   }
 }
 

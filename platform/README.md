@@ -35,3 +35,13 @@ manage); Graph (Read); Identity (Read); Work Items (Read).
 
 No identity has a secret: each trusts one service connection through a federated
 credential. Staging, prod and dr get apply identities when the lab applies them (ADR-0003).
+
+## Pipelines (Step 8 and 9)
+| Pipeline | File | Runs | Required check |
+|---|---|---|---|
+| `sterlingline-ci` | `azure-pipelines/ci.yml` | every pull request and main | yes |
+| `sterlingline-infra` | `azure-pipelines/infra.yml` | every pull request and main (heavy jobs only when infra, policy or slsec change) | yes |
+| `sterlingline-drift` | `azure-pipelines/drift.yml` | nightly, 19:00 UTC | no |
+| `sterlingline-slsec` | `azure-pipelines/slsec.yml` | only when `tools/slsec/` changes | no: path-filtered checks cannot be required |
+
+The Risk work item form shows its fields in a "Risk assessment" group (`boards.tf`, Step 9).

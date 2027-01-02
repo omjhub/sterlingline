@@ -64,6 +64,35 @@ resource "azuredevops_workitemtrackingprocess_field" "risk" {
   required          = contains(["likelihood", "impact", "treatment", "review_date"], each.key)
 }
 
+# Step 9 (AB#3): the fields were on the Risk type but not on its form, so a Risk could
+# only be filled in by CSV import. This group puts them on the Details page, in the middle
+# column. The controls are created with the group, in this order.
+locals {
+  risk_details_page    = [for p in azuredevops_workitemtrackingprocess_workitemtype.risk.pages : p if p.page_type == "custom"][0]
+  risk_details_section = one([for s in local.risk_details_page.sections : s if s.id == "Section2"])
+  risk_form_order      = ["likelihood", "impact", "risk_score", "treatment", "review_date", "threats"]
+}
+
+resource "azuredevops_workitemtrackingprocess_group" "risk_assessment" {
+  # Controls can only reference fields that are already on the Risk type.
+  depends_on = [azuredevops_workitemtrackingprocess_field.risk]
+
+  process_id                    = azuredevops_workitemtrackingprocess_process.sterlingline_agile.id
+  work_item_type_reference_name = azuredevops_workitemtrackingprocess_workitemtype.risk.reference_name
+  page_id                       = local.risk_details_page.id
+  section_id                    = local.risk_details_section.id
+  label                         = "Risk assessment"
+  order                         = 0
+
+  dynamic "control" {
+    for_each = local.risk_form_order
+    content {
+      id    = local.risk_fields[control.value].ref
+      label = local.risk_fields[control.value].name
+    }
+  }
+}
+
 resource "azuredevops_workitemquery" "open_risks" {
   # The query can only reference the fields once they are on the Risk type.
   depends_on = [azuredevops_workitemtrackingprocess_field.risk]
