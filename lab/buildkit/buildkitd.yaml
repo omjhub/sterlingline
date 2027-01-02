@@ -1,0 +1,106 @@
+# Rootless BuildKit daemon, from the upstream example
+# (moby/buildkit examples/kubernetes/deployment+service.rootless.yaml, v0.35.2).
+# Agents send it the build context over mutual TLS; it builds without root.
+# The image is pinned by digest with scripts/pin-images.sh.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: buildkitd
+  namespace: buildkit
+  labels:
+    app.kubernetes.io/name: buildkitd
+    app.kubernetes.io/part-of: sterlingline-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: buildkitd
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: buildkitd
+        app.kubernetes.io/part-of: sterlingline-lab
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        fsGroup: 1000
+      containers:
+        - name: buildkitd
+          image: moby/buildkit:v0.35.2-rootless@sha256:0d706fe3ed5604c894881c3c2b15a15f786f90520c3e40d3954b93c03db52585
+          args:
+            - --addr
+            - unix:///run/user/1000/buildkit/buildkitd.sock
+            - --addr
+            - tcp://0.0.0.0:1234
+            - --tlscacert
+            - /certs/ca.pem
+            - --tlscert
+            - /certs/cert.pem
+            - --tlskey
+            - /certs/key.pem
+            # Kubernetes already gives the pod its own process namespace; BuildKit skips
+            # creating another, which needs mount rights a rootless pod does not have.
+            - --oci-worker-no-process-sandbox
+          readinessProbe:
+            exec:
+              command: ["buildctl", "debug", "workers"]
+            initialDelaySeconds: 5
+            periodSeconds: 30
+          livenessProbe:
+            exec:
+              command: ["buildctl", "debug", "workers"]
+            initialDelaySeconds: 5
+            periodSeconds: 30
+          securityContext:
+            # Needed to create user namespaces without root (see namespace.yaml).
+            seccompProfile:
+              type: Unconfined
+            appArmorProfile:
+              type: Unconfined
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+          ports:
+            - name: buildkitd
+              containerPort: 1234
+          resources:
+            requests:
+              cpu: 500m
+              memory: 512Mi
+            limits:
+              memory: 2Gi
+          volumeMounts:
+            - name: certs
+              mountPath: /certs
+              readOnly: true
+            # Build cache. Deleted with the pod: every restart starts from a clean cache.
+            - name: buildkitd
+              mountPath: /home/user/.local/share/buildkit
+      volumes:
+        # ca.pem (SterlingLine root CA), cert.pem and key.pem, from
+        # scripts/issue-buildkit-certs.sh. Never in Git.
+        - name: certs
+          secret:
+            secretName: buildkit-daemon-certs
+            defaultMode: 0440
+        - name: buildkitd
+          emptyDir:
+            sizeLimit: 10Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: buildkitd
+  namespace: buildkit
+  labels:
+    app.kubernetes.io/name: buildkitd
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: buildkitd
+  ports:
+    - name: buildkitd
+      port: 1234
+      targetPort: buildkitd
+      protocol: TCP

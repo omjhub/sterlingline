@@ -1,0 +1,69 @@
+# Run once (not part of the kustomization): registers the offline template agent
+# "sterlingline-template". Azure DevOps fails a job at once if its pool has no agents at
+# all; with this offline agent in the pool, jobs wait in the queue for a pod instead.
+# The pod registers and exits without running the agent, so it stays offline for good.
+# The reaper never removes it (no k8s- prefix).
+#   kubectl apply -f lab/agent/k8s/template-job.yaml
+#   kubectl -n build-agents wait --for=condition=complete job/azp-template --timeout=180s
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: azp-template
+  namespace: build-agents
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 600
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: azp-template
+        app.kubernetes.io/part-of: sterlingline-lab
+    spec:
+      serviceAccountName: azp-reaper
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: register
+          image: sterlingline/azp-agent:5.282.0-1
+          imagePullPolicy: Never
+          command: ["/usr/local/bin/azp-register.sh"]
+          env:
+            - name: AZP_AGENT_NAME
+              value: sterlingline-template
+            - name: AZP_TOKEN_FILE
+              value: /var/run/azp/register/token
+          envFrom:
+            - configMapRef:
+                name: azp-config
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 512Mi
+          volumeMounts:
+            - name: agent
+              mountPath: /azp/agent
+            - name: register-token
+              mountPath: /var/run/azp/register
+              readOnly: true
+      volumes:
+        - name: agent
+          emptyDir:
+            sizeLimit: 2Gi
+        - name: register-token
+          secret:
+            secretName: azp-register
+            defaultMode: 0440

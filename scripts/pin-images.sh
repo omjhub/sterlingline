@@ -7,7 +7,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-FILES=(services/api/Dockerfile services/worker/Dockerfile services/web/Dockerfile docker-compose.yml)
+# With no arguments every file below is re-pinned; name files to pin only those, e.g.
+#   scripts/pin-images.sh lab/agent/Dockerfile lab/buildkit/buildkitd.yaml
+FILES=(services/api/Dockerfile services/worker/Dockerfile services/web/Dockerfile docker-compose.yml
+       lab/agent/Dockerfile lab/buildkit/buildkitd.yaml)
+if [[ $# -gt 0 ]]; then FILES=("$@"); fi
 
 python3 - "${FILES[@]}" <<'PY'
 import re, subprocess, sys

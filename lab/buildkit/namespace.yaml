@@ -1,0 +1,18 @@
+# Rootless BuildKit runs here, apart from the agents (ADR-0005).
+#
+# Why "privileged" is enforced here and not "restricted": rootless BuildKit creates user
+# namespaces to build without root, which the default seccomp and AppArmor profiles block.
+# Its pod therefore sets both to Unconfined, which the baseline and restricted standards
+# forbid. The pod is still not privileged: it runs as uid 1000, adds no capabilities and
+# mounts nothing from the node. warn and audit stay on "restricted", so every exception is
+# visible. Only agent pods can reach it (network-policy.yaml), with mutual TLS.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: buildkit
+  labels:
+    pod-security.kubernetes.io/enforce: privileged
+    pod-security.kubernetes.io/warn: restricted
+    pod-security.kubernetes.io/warn-version: v1.36
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/audit-version: v1.36

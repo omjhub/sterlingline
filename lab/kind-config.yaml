@@ -1,19 +1,24 @@
-# SterlingLine lab cluster: stands in for the bank's data centre.
-# 3 control plane nodes (highly available API server and etcd) and 2 workers.
-# Node image pinned by digest (kind v0.33.0 default, Kubernetes v1.37.0), so the
-# cluster is built from exactly the image that was reviewed. Update it together
-# with the kind version, from the kind release notes.
+# SterlingLine lab cluster (Phase 2): one node inside Docker Desktop (ADR-0005).
+# Phase 0 planned 3 control planes and 2 workers. On a 16 GB Mac that leaves no room for
+# Harbor, DefectDojo and the build pods, and one node teaches the same Kubernetes.
+#
+# Node image: kind v0.33.0's Kubernetes v1.36.4 image, pinned by the digest in the kind
+# release notes. Not the v1.37.0 default: KEDA 2.21 is tested with Kubernetes 1.34 to 1.36.
+# Update it together with the kind and KEDA versions.
+#
+# Create:  kind create cluster --config lab/kind-config.yaml
+# Delete:  kind delete cluster --name sterlingline
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 name: sterlingline
 nodes:
   - role: control-plane
-    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
-  - role: control-plane
-    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
-  - role: control-plane
-    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
-  - role: worker
-    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
-  - role: worker
-    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+    image: kindest/node:v1.36.4@sha256:099e049362a1526b2db71494e1947aae99bd16290d7c895f2b7ea312e3cbfaed
+    # Port mappings can only be set when the cluster is created, so Harbor's (Step 2) is
+    # here already: harbor.sterlingline.lab:30443 works the same from the Mac, the node
+    # and the pods. Bound to 127.0.0.1 only, never the network.
+    extraPortMappings:
+      - containerPort: 30443
+        hostPort: 30443
+        listenAddress: "127.0.0.1"
+        protocol: TCP

@@ -1,0 +1,13 @@
+# Build agents: kubectl apply -k lab/agent/k8s
+# Secrets azp-register, azp-keda-read (scripts/lab-agent-secrets.sh) and
+# buildkit-client-certs (scripts/issue-buildkit-certs.sh) are created outside Git.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - config.yaml
+  - serviceaccounts.yaml
+  - network-policy.yaml
+  - trigger-auth.yaml
+  - scaledjob.yaml
+  - reaper-cronjob.yaml

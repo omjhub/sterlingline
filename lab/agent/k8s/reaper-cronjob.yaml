@@ -1,0 +1,71 @@
+# Every 10 minutes, removes the pool registrations of agents whose pods have finished
+# (lab/agent/azp-reap.sh). Pods never remove their own registration, because that would
+# need the registration token in the container where pipeline code runs.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: azp-reaper
+  namespace: build-agents
+spec:
+  schedule: "*/10 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 300
+      ttlSecondsAfterFinished: 3600
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: azp-reaper
+            app.kubernetes.io/part-of: sterlingline-lab
+        spec:
+          serviceAccountName: azp-reaper
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          enableServiceLinks: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: reaper
+              image: sterlingline/azp-agent:5.282.0-1
+              imagePullPolicy: Never
+              command: ["/usr/local/bin/azp-reap.sh"]
+              env:
+                - name: AZP_TOKEN_FILE
+                  value: /var/run/azp/register/token
+              envFrom:
+                - configMapRef:
+                    name: azp-config
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 64Mi
+                limits:
+                  memory: 128Mi
+              volumeMounts:
+                - name: register-token
+                  mountPath: /var/run/azp/register
+                  readOnly: true
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: register-token
+              secret:
+                secretName: azp-register
+                defaultMode: 0440
+            - name: tmp
+              emptyDir:
+                sizeLimit: 16Mi
