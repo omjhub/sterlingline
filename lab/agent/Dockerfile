@@ -77,6 +77,9 @@ RUN /tmp/ci/install-tools.sh terraform tflint conftest opa gitleaks checkov semg
  && rm -rf /tmp/ci
 
 USER root
+# The folder is created first: COPY --chmod would give a folder it creates the file's mode
+# (0644, not searchable), and the non-root reaper could not open the filter.
+RUN install -d -m 0755 /usr/local/share/azp
 COPY --chmod=0755 lab/agent/azp-register.sh lab/agent/azp-run.sh lab/agent/azp-reap.sh /usr/local/bin/
 COPY --chmod=0644 lab/agent/stale-agents.jq /usr/local/share/azp/stale-agents.jq
 
@@ -85,5 +88,8 @@ LABEL org.opencontainers.image.title="sterlingline-azp-agent" \
       org.opencontainers.image.description="Ephemeral Azure Pipelines agent for the SterlingLine lab"
 
 USER 10001:10001
+# Build-time check: the agent user can run every script and read the reaper's filter.
+RUN test -x /usr/local/bin/azp-register.sh && test -x /usr/local/bin/azp-run.sh \
+ && test -x /usr/local/bin/azp-reap.sh && test -r /usr/local/share/azp/stale-agents.jq
 WORKDIR /azp
 ENTRYPOINT ["/usr/local/bin/azp-run.sh"]

@@ -27,8 +27,14 @@ if [[ -z "$pool_id" ]]; then
 fi
 
 agents="$(azp "$AZP_URL/_apis/distributedtask/pools/$pool_id/agents?includeAssignedRequest=true&$api")"
-mapfile -t stale < <(jq -r --arg prefix "$prefix" --argjson now "$(date +%s)" \
-  --argjson min "$min_age" -f "$filter" <<<"$agents")
+# Run the filter on its own line so a jq failure stops the script (set -e). Inside
+# `mapfile < <(...)` a failure would be ignored and the run would report "0 removed".
+selected="$(jq -r --arg prefix "$prefix" --argjson now "$(date +%s)" \
+  --argjson min "$min_age" -f "$filter" <<<"$agents")"
+stale=()
+if [[ -n "$selected" ]]; then
+  mapfile -t stale <<<"$selected"
+fi
 
 for entry in "${stale[@]}"; do
   id="${entry%% *}"

@@ -75,8 +75,11 @@ jobs:
         displayName: API and worker tests
 
       # Step 1 (Phase 2): the reaper must only ever remove finished k8s- agents.
-      - bash: lab/agent/tests/stale-agents-test.sh
-        displayName: Build agent reaper selection test
+      - bash: |
+          set -euo pipefail
+          lab/agent/tests/stale-agents-test.sh
+          lab/agent/tests/reap-fails-loudly-test.sh
+        displayName: Build agent reaper tests
 
   # Step 8: secrets and SAST on every pull request. Tools are installed at pinned versions
   # and checked against SHA-256 hashes in tools/ci/ (reviewed code).
