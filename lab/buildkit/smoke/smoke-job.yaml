@@ -1,0 +1,96 @@
+# Proves an agent pod can build through BuildKit over mutual TLS (Step 1 evidence).
+# Builds a two-line Dockerfile that needs no registry, exports it as an OCI archive and
+# prints its size. Run: kubectl apply -k lab/buildkit/smoke
+#   kubectl -n build-agents logs -f job/buildkit-smoke
+# Then remove it:  kubectl delete -k lab/buildkit/smoke
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: buildkit-smoke-context
+  namespace: build-agents
+data:
+  Dockerfile: |
+    FROM scratch
+    COPY hello.txt /hello.txt
+  hello.txt: |
+    Built by rootless BuildKit for SterlingLine.
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: buildkit-smoke
+  namespace: build-agents
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 300
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: buildkit-smoke
+        sterlingline.dev/buildkit-client: "true"
+    spec:
+      serviceAccountName: azp-agent
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: build
+          image: sterlingline/azp-agent:5.282.0-1
+          imagePullPolicy: Never
+          command: ["/bin/bash", "-c"]
+          args:
+            - |
+              set -euo pipefail
+              tls=(--tlscacert /etc/buildkit/certs/ca.pem
+                   --tlscert /etc/buildkit/certs/cert.pem
+                   --tlskey /etc/buildkit/certs/key.pem)
+              echo "== BuildKit workers (mutual TLS to $BUILDKIT_HOST)"
+              buildctl --addr "$BUILDKIT_HOST" "${tls[@]}" debug workers
+              echo "== Build"
+              buildctl --addr "$BUILDKIT_HOST" "${tls[@]}" build \
+                --frontend dockerfile.v0 \
+                --local context=/ctx --local dockerfile=/ctx \
+                --output type=oci,dest=/tmp/smoke.tar
+              echo "== Result"
+              ls -l /tmp/smoke.tar
+              echo "SMOKE PASSED: built by BuildKit, no root, no Docker socket"
+          env:
+            - name: BUILDKIT_HOST
+              value: tcp://buildkitd.buildkit.svc.cluster.local:1234
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 256Mi
+          volumeMounts:
+            - name: context
+              mountPath: /ctx
+              readOnly: true
+            - name: buildkit-client
+              mountPath: /etc/buildkit/certs
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: context
+          configMap:
+            name: buildkit-smoke-context
+        - name: buildkit-client
+          secret:
+            secretName: buildkit-client-certs
+            defaultMode: 0440
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi

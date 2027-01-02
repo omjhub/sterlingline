@@ -1,0 +1,11 @@
+# Nothing may connect to an agent pod: agents only make outbound connections (Azure DevOps,
+# GitHub, package registries, BuildKit). Outbound traffic stays open in Phase 2; an egress
+# allowlist needs a network plugin that filters by DNS name, planned with Cilium in Phase 3.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-all-ingress
+  namespace: build-agents
+spec:
+  podSelector: {}
+  policyTypes: [Ingress]

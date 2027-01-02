@@ -1,0 +1,9 @@
+# Where agents register. Not secret.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: azp-config
+  namespace: build-agents
+data:
+  AZP_URL: https://dev.azure.com/sterlingline-eng
+  AZP_POOL: sterlingline-lab

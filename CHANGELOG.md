@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (Phase 2)
+
+- Build agents run as one Kubernetes pod per pipeline job on a one-node kind cluster, scaled by KEDA, with rootless BuildKit for image builds (ADR-0005, R14).
+
 ## 1.1.0 (Phase 1, 2027-01-02)
 
 Security fixes from the Phase 1 code review and threat model. Evidence: `docs/phase-1-exit-check.md`.

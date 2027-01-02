@@ -1,0 +1,129 @@
+# One Kubernetes Job per queued pipeline job (ADR-0005). KEDA polls the pool every 10
+# seconds; each Job's pod registers a new agent, runs one pipeline job and finishes.
+# Nothing in the pod survives it: the work volume is an emptyDir deleted with the pod.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledJob
+metadata:
+  name: azp-agent
+  namespace: build-agents
+spec:
+  pollingInterval: 10
+  minReplicaCount: 0
+  # At most 2 builds at once: the memory plan for a 16 GB Mac (ADR-0005).
+  maxReplicaCount: 2
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 5
+  scalingStrategy:
+    strategy: default
+  triggers:
+    - type: azure-pipelines
+      metadata:
+        poolName: sterlingline-lab
+        organizationURL: https://dev.azure.com/sterlingline-eng
+        # Ask Azure DevOps only for jobs that are waiting or running.
+        fetchUnfinishedJobsOnly: "true"
+      authenticationRef:
+        name: azp-queue-reader
+  jobTargetRef:
+    parallelism: 1
+    completions: 1
+    # A pod that never receives a job, or a job that hangs, is stopped after 90 minutes.
+    activeDeadlineSeconds: 5400
+    # Never restart a pod: a failed agent is replaced by a new pod with a new identity.
+    backoffLimit: 0
+    template:
+      metadata:
+        labels:
+          app.kubernetes.io/name: azp-agent
+          app.kubernetes.io/part-of: sterlingline-lab
+          # Allowed through to BuildKit by lab/buildkit/network-policy.yaml.
+          sterlingline.dev/buildkit-client: "true"
+      spec:
+        serviceAccountName: azp-agent
+        automountServiceAccountToken: false
+        restartPolicy: Never
+        enableServiceLinks: false
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          runAsGroup: 10001
+          fsGroup: 10001
+          seccompProfile:
+            type: RuntimeDefault
+        initContainers:
+          # Registers the agent. The only container that can read the registration token.
+          - name: register
+            image: sterlingline/azp-agent:5.282.0-1
+            # Only the image loaded into the node by `kind load`: never pulled from a
+            # public registry, where anyone could publish an image with this name.
+            imagePullPolicy: Never
+            command: ["/usr/local/bin/azp-register.sh"]
+            env:
+              - name: POD_NAME
+                valueFrom:
+                  fieldRef:
+                    fieldPath: metadata.name
+              # k8s- prefix: the reaper removes only agents named like this.
+              - name: AZP_AGENT_NAME
+                value: k8s-$(POD_NAME)
+              - name: AZP_TOKEN_FILE
+                value: /var/run/azp/register/token
+            envFrom:
+              - configMapRef:
+                  name: azp-config
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop: ["ALL"]
+            resources:
+              requests:
+                cpu: 100m
+                memory: 256Mi
+              limits:
+                memory: 512Mi
+            volumeMounts:
+              - name: agent
+                mountPath: /azp/agent
+              - name: register-token
+                mountPath: /var/run/azp/register
+                readOnly: true
+        containers:
+          # Runs one pipeline job. No registration token here.
+          - name: agent
+            image: sterlingline/azp-agent:5.282.0-1
+            imagePullPolicy: Never
+            command: ["/usr/local/bin/azp-run.sh"]
+            env:
+              # Where later pipeline steps send image builds (Step 4), over mutual TLS.
+              - name: BUILDKIT_HOST
+                value: tcp://buildkitd.buildkit.svc.cluster.local:1234
+              - name: BUILDKIT_TLS_DIR
+                value: /etc/buildkit/certs
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop: ["ALL"]
+            resources:
+              requests:
+                cpu: 500m
+                memory: 1Gi
+              limits:
+                memory: 2Gi
+            volumeMounts:
+              - name: agent
+                mountPath: /azp/agent
+              - name: buildkit-client
+                mountPath: /etc/buildkit/certs
+                readOnly: true
+        volumes:
+          - name: agent
+            emptyDir:
+              sizeLimit: 20Gi
+          - name: register-token
+            secret:
+              secretName: azp-register
+              defaultMode: 0440
+          - name: buildkit-client
+            secret:
+              secretName: buildkit-client-certs
+              defaultMode: 0440

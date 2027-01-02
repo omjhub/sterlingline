@@ -1,0 +1,8 @@
+# Rootless BuildKit: kubectl apply -k lab/buildkit
+# The buildkit-daemon-certs secret is created by scripts/issue-buildkit-certs.sh.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - buildkitd.yaml
+  - network-policy.yaml

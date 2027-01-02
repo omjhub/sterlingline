@@ -1,0 +1,26 @@
+# KEDA Helm values for the lab (chart kedacore/keda 2.21.2).
+#   helm upgrade --install keda kedacore/keda --version 2.21.2 \
+#     --namespace keda --create-namespace --values lab/keda/values.yaml --wait
+# KEDA only acts on ScaledJobs in build-agents, and uses far less memory than the chart's
+# defaults (1000Mi limit per component), to fit the 16 GB Mac (ADR-0005).
+watchNamespace: build-agents
+
+resources:
+  operator:
+    requests:
+      cpu: 50m
+      memory: 100Mi
+    limits:
+      memory: 300Mi
+  metricServer:
+    requests:
+      cpu: 50m
+      memory: 100Mi
+    limits:
+      memory: 300Mi
+  webhooks:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      memory: 200Mi

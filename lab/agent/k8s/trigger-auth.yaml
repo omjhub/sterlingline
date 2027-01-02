@@ -1,0 +1,12 @@
+# KEDA reads the pool's job queue with its own read-only token (Agent Pools: Read). It is
+# not the registration token, so the component that watches the queue cannot add agents.
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: azp-queue-reader
+  namespace: build-agents
+spec:
+  secretTargetRef:
+    - parameter: personalAccessToken
+      name: azp-keda-read
+      key: token

@@ -1,0 +1,4 @@
+# The agent image is built from the repository root but needs only these two folders.
+*
+!lab/agent/
+!tools/ci/
