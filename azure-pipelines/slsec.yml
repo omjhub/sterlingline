@@ -36,13 +36,22 @@ jobs:
           set -euo pipefail
           cd tools/slsec
           PYTHONPATH=src "$(Agent.TempDirectory)/slsec-dev/bin/python" -m pytest \
-            --cov --cov-report=term-missing --cov-report=xml:coverage.xml \
+            --cov --cov-report=term-missing --cov-report=html:htmlcov \
             --junitxml="$(Common.TestResultsDirectory)/slsec-tests-junit.xml"
+          # Coverage table on the run's Extensions tab. (PublishCodeCoverageResults@2 needs
+          # .NET on the agent to draw the Code Coverage tab; a Markdown summary and the HTML
+          # report as an artifact give the same information without it.)
+          {
+            echo "## slsec test coverage (gate: 90%)"
+            echo
+            PYTHONPATH=src "$(Agent.TempDirectory)/slsec-dev/bin/python" -m coverage report --format=markdown
+          } > coverage.md
+          echo "##vso[task.uploadsummary]$(System.DefaultWorkingDirectory)/tools/slsec/coverage.md"
         displayName: pytest (coverage must stay at 90% or more)
 
       - bash: |
           set -euo pipefail
-          # The tool must pass on a plan shaped like dev's, and fail on incident 2.
+          # Runs the CLI the way the pipelines do, on a plan shaped like dev's (no findings).
           cd tools/slsec
           PYTHONPATH=src "$(Agent.TempDirectory)/slsec-dev/bin/python" -m slsec iac-check tests/fixtures/dev-plan.json
         displayName: Smoke test on the dev-shaped plan
@@ -55,8 +64,7 @@ jobs:
           testResultsFiles: "$(Common.TestResultsDirectory)/slsec-tests-junit.xml"
           testRunTitle: slsec
 
-      - task: PublishCodeCoverageResults@2
-        displayName: Publish coverage
+      - publish: tools/slsec/htmlcov
+        artifact: slsec-coverage-html
+        displayName: Keep the HTML coverage report
         condition: succeededOrFailed()
-        inputs:
-          summaryFileLocation: tools/slsec/coverage.xml
