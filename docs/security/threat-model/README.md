@@ -1,6 +1,8 @@
-# Threat model: SterlingLine v1.0.0
+# Threat model: SterlingLine
 
-The threat model of SterlingLine as received from the client (v1.0.0), before any fixes. It decides what gets fixed first and why.
+The threat model of SterlingLine as received from the client (v1.0.0), before any fixes, and its re-review at the end of each phase. It decides what gets fixed first and why.
+
+**Current status (end of Phase 1, 2027-01-02):** see `phase-1-rereview.md`. The v1.0.0 files below are kept unchanged as the baseline.
 
 ## What is here
 
@@ -8,6 +10,8 @@ The threat model of SterlingLine as received from the client (v1.0.0), before an
 |---|---|
 | `dfd-level-0.png` | Context diagram: SterlingLine as one box, and the people and systems it talks to |
 | `dfd-level-1.png` | Inside v1.0.0: containers, data stores, flows and trust boundaries |
+| `dfd-level-1-phase-1.png` | Inside SterlingLine after Phase 1: Keycloak, the TLS edge, the Azure estate and the delivery pipeline |
+| `phase-1-rereview.md` | Every v1.0.0 threat rescored after Phase 1 with its evidence, and 4 new threats (T34 to T37) from the new components |
 | `sterlingline.json` | The Threat Dragon model behind both diagrams, with every threat attached to its element |
 | `stride.md` | 27 STRIDE threats in v1.0.0 (plus 6 for things not built yet), scored, each linked to a control and a requirement |
 | `linddun.md` | 9 privacy threats (LINDDUN) for flows that carry personal data, linked to the KYC DPIA (`../dpia-kyc.md`) |
@@ -15,7 +19,7 @@ The threat model of SterlingLine as received from the client (v1.0.0), before an
 | `stride-gpt-report.md` | STRIDE GPT's output (Gemini 3.8 Flash), kept as evidence |
 | `stride-gpt-report.run.json` | Run record: tool version, model and time (no keys) |
 
-## Highest risks today
+## Highest threats in v1.0.0 (baseline)
 
 | ID | Threat | Score |
 |---|---|---|
@@ -24,6 +28,8 @@ The threat model of SterlingLine as received from the client (v1.0.0), before an
 | T15 | Anyone can read every merchant's balances and payment history | 20 |
 | T16 | A captured transfer is replayed and pays out twice | 20 |
 | T19 | The database password is in the repository | 20 |
+
+After Phase 1 the highest are T02 (20), then T07, T08, T09 and T29 (15 each); see `phase-1-rereview.md`.
 
 ## How it was built
 

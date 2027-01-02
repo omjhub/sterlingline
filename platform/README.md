@@ -25,7 +25,8 @@ Azure DevOps project, pipeline settings and pipelines. See ADR-0001.
 Azure DevOps PAT scopes: Project and Team (Read, write and manage); Build (Read and
 execute); Agent Pools (Read); Service Connections (Read, query and manage); Environment
 (Read and manage); Variable Groups (Read, create and manage); Pipeline Resources (Use and
-manage); Graph (Read); Identity (Read); Work Items (Read).
+manage); Graph (Read); Identity (Read); Work Items (Read, write and manage), which changing
+the Risk work item form needs (Step 9).
 
 ## What the pipelines may do (Step 8)
 | Identity / service connection | Azure roles | Can be used by |
