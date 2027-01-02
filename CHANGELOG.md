@@ -3,6 +3,7 @@
 ## Unreleased (Phase 2)
 
 - Build agents run as one Kubernetes pod per pipeline job on a one-node kind cluster, scaled by KEDA, with rootless BuildKit for image builds (ADR-0005, R14).
+- The Multipass VM agent `sterling-lab-01` and its cloud-init definition are removed.
 
 ## 1.1.0 (Phase 1, 2027-01-02)
 

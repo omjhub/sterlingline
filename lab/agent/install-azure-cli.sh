@@ -1,12 +1,7 @@
 #!/usr/bin/env bash
 # Installs the Azure CLI from Microsoft's signed apt repository. The pipelines need it:
 # AzureCLI@2 is the task that loads a workload identity service connection (sign-in
-# without a secret). Run as root. Used by the agent image (lab/agent/Dockerfile) and, until
-# it is removed, by the VM's cloud-init.yaml.
-#
-# Existing VM:
-#   multipass transfer lab/agent/install-azure-cli.sh sterling-lab:/tmp/
-#   multipass exec sterling-lab -- sudo bash /tmp/install-azure-cli.sh
+# without a secret). Run as root. Used by the agent image (lab/agent/Dockerfile).
 set -euo pipefail
 
 # Microsoft (Release signing) key. The download is refused unless it is this key.
