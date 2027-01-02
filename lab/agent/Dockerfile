@@ -3,7 +3,7 @@
 # Build from the repository root (the pinned tool installer is copied in), then load it
 # into the kind node. It is never pushed to a public registry:
 #   docker build -f lab/agent/Dockerfile -t sterlingline/azp-agent:5.282.0-1 .
-#   kind load docker-image sterlingline/azp-agent:5.282.0-1 --name sterlingline
+#   scripts/lab-cluster.sh image   (builds it and streams it into the node)
 #
 # Base images are pinned by digest with scripts/pin-images.sh. Change the tag above, in
 # lab/agent/k8s/kustomization.yaml and in lab/agent/k8s/template-job.yaml together.
@@ -24,7 +24,7 @@ ARG TARGETARCH
 ENV DEBIAN_FRONTEND=noninteractive
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-# What the pipelines use (same as the VM agent, lab/agent/cloud-init.yaml): git, curl, jq,
+# What the pipelines use (the same as the Phase 1 VM agent had): git, curl, jq,
 # Python with venv, zip tools; ssh-keygen (openssh-client) for the signed-commit check.
 # The rest is what the .NET 10 agent needs on Ubuntu 24.04.
 # Ubuntu packages are not pinned to versions (DL3008): the base image is pinned by digest,

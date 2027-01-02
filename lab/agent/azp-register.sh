@@ -25,7 +25,9 @@ if [[ ! -s "$AZP_TOKEN_FILE" ]]; then
 fi
 
 echo "Copying agent into $agent_dir"
-cp -a "$agent_home/." "$agent_dir/"
+# -R, not -a: the volume's top folder belongs to Kubernetes, and a non-root user may not
+# copy the image folder's times and owner onto it. File modes (the executable bits) are kept.
+cp -R "$agent_home/." "$agent_dir/"
 cd "$agent_dir"
 
 echo "Registering $AZP_AGENT_NAME in pool $AZP_POOL"

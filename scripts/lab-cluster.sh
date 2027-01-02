@@ -28,6 +28,14 @@ create() {
   else
     kind create cluster --config lab/kind-config.yaml
   fi
+  # KEDA watches only build-agents and creates its RoleBinding there, so the namespace
+  # must exist before KEDA is installed.
+  k apply -f lab/agent/k8s/namespace.yaml
+  k wait --for=condition=Ready node --all --timeout=120s
+  # A first install that failed leaves a broken release behind: remove it and start again.
+  if grep -q '^STATUS: failed' <<<"$(helm status keda --kube-context "$CONTEXT" -n keda 2>/dev/null)"; then
+    helm uninstall keda --kube-context "$CONTEXT" -n keda --wait
+  fi
   helm repo add kedacore https://kedacore.github.io/charts --force-update >/dev/null
   helm repo update kedacore >/dev/null
   helm upgrade --install keda kedacore/keda --version "$KEDA_CHART_VERSION" \
@@ -38,8 +46,11 @@ create() {
 
 image() {
   docker build -f lab/agent/Dockerfile -t "$AGENT_IMAGE" .
-  kind load docker-image "$AGENT_IMAGE" --name "$CLUSTER"
-  docker image ls "$AGENT_IMAGE"
+  # Streamed straight into the node's containerd. `kind load docker-image` first writes the
+  # whole image (about 2.5 GB) to a tar file on the Mac's own disk, which may not have room.
+  docker save --platform linux/arm64 "$AGENT_IMAGE" \
+    | docker exec -i "$CLUSTER-control-plane" ctr --namespace=k8s.io images import --digests -
+  docker exec "$CLUSTER-control-plane" crictl images | grep -F "${AGENT_IMAGE%%:*}"
 }
 
 apply() {
