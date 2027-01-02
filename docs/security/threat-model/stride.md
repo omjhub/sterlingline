@@ -5,7 +5,7 @@
 | Owner | Omajuwa Okotie (OO) |
 | Model | `sterlingline.json` (Threat Dragon), diagrams `dfd-level-0.png` and `dfd-level-1.png` |
 | Method | STRIDE per element and per flow crossing a trust boundary |
-| Status | Reviewed by OO and by a hostile AI review (Gemini) for Phase 0; human review outstanding (R07, `../phase-0-review.md`) |
+| Status | Baseline for v1.0.0, kept unchanged. Reviewed by OO and by a hostile AI review (Gemini) for Phase 0; human review outstanding (R07, `../phase-0-review.md`). Rescored after Phase 1 in `phase-1-rereview.md` |
 
 ## How to read this
 
