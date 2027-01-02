@@ -1,5 +1,9 @@
 import json
+import runpy
+import sys
 import xml.etree.ElementTree as ET
+
+import pytest
 
 from conftest import FIXTURES, KYC_CONTAINER, resource
 
@@ -70,3 +74,12 @@ def test_azure_rbac_bad_exceptions_exit_2(tmp_path, capsys):
     args = cli.build_parser().parse_args(["azure-rbac", "--subscription", SUB_ID, "--exceptions", str(bad)])
     assert cli.cmd_azure_rbac(args, FakeSource([])) == 2
     assert "missing" in capsys.readouterr().err
+
+
+def test_python_dash_m_runs_the_cli(monkeypatch, capsys):
+    """The pipeline runs `python -m slsec`; make sure that entry point works."""
+    monkeypatch.setattr(sys, "argv", ["slsec", "iac-check", str(FIXTURES / "dev-plan.json")])
+    with pytest.raises(SystemExit) as exit_info:
+        runpy.run_module("slsec", run_name="__main__")
+    assert exit_info.value.code == 0
+    assert "no findings" in capsys.readouterr().out

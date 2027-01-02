@@ -18,3 +18,5 @@ node_modules/
 # Test coverage output (tools/slsec)
 .coverage
 coverage.xml
+coverage.md
+htmlcov/
