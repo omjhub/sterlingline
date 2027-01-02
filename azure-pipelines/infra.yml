@@ -1,7 +1,8 @@
 # sterlingline-infra: the gate for every infrastructure change (Step 8, SR-18, SR-28).
 #
 # Pull request: format, validate, TFLint, Checkov and policy tests, then a plan of every
-#   environment with its read-only identity, checked by Conftest against policy/terraform.
+#   environment with its read-only identity, checked by Conftest against policy/terraform
+#   and by slsec (tools/slsec), SterlingLine's own rules.
 #   Any failure fails the "sterlingline-infra" check on GitHub, and the ruleset blocks
 #   the merge.
 # Main: the same checks and plans, then dev is applied from its saved plan, only after
@@ -115,12 +116,12 @@ stages:
               - checkout: self
                 fetchDepth: 1
 
-              - bash: tools/ci/install-tools.sh terraform conftest
+              - bash: tools/ci/install-tools.sh terraform conftest slsec
                 displayName: Install pinned tools
 
               - task: AzureCLI@2
                 name: plan
-                displayName: terraform plan + Conftest
+                displayName: terraform plan + Conftest + slsec
                 inputs:
                   azureSubscription: sc-sterlingline-${{ env }}-plan
                   scriptType: bash
@@ -137,12 +138,12 @@ stages:
                   ARM_OIDC_REQUEST_URL: $(System.OIDCRequestUri)
 
               - task: PublishTestResults@2
-                displayName: Publish Conftest results
+                displayName: Publish Conftest and slsec results
                 condition: succeededOrFailed()
                 inputs:
                   testResultsFormat: JUnit
-                  testResultsFiles: "$(Build.ArtifactStagingDirectory)/${{ env }}/conftest-junit.xml"
-                  testRunTitle: Conftest ${{ env }}
+                  testResultsFiles: "$(Build.ArtifactStagingDirectory)/${{ env }}/*-junit.xml"
+                  testRunTitle: Policy gate ${{ env }}
                   failTaskOnMissingResultsFile: false
 
               - ${{ if eq(env, 'dev') }}:

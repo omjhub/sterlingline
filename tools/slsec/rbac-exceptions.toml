@@ -1,0 +1,18 @@
+# Powerful roles a person or group may hold in the lab subscription, each with a reason
+# and a review date. `slsec azure-rbac` fails on any Owner, Contributor or User Access
+# Administrator held by a person or group that is not listed here (SLS-101), and on any
+# entry past its review date (SLS-102). Change only through a reviewed pull request.
+#
+# [[exception]]
+# principal_id = "Entra object ID of the user or group"
+# role         = "Owner"
+# scope        = "/subscriptions/<subscription ID>"
+# reason       = "why this is needed and what limits it"
+# review       = 2027-02-01
+
+[[exception]]
+principal_id = "4a848cd5-c13d-4a64-92ff-df8926df2f72"
+role         = "Owner"
+scope        = "/subscriptions/59d9f5a6-9c6a-4632-a44d-776ce061e51a"
+reason       = "Subscription owner and the only engineer (risk R07). Used for break-glass and for the platform and bootstrap applies from the Mac; day-to-day changes go through the pipeline identities."
+review       = 2027-02-01

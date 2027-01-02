@@ -7,7 +7,7 @@
 # the heavy jobs are skipped and the check passes in seconds.
 set -euo pipefail
 
-pattern='^(infra/|policy/|tools/ci/|azure-pipelines/infra\.yml$)'
+pattern='^(infra/|policy/|tools/ci/|tools/slsec/|azure-pipelines/infra\.yml$)'
 
 case "${BUILD_REASON:-Manual}" in
   PullRequest)

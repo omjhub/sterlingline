@@ -15,3 +15,6 @@ node_modules/
 .secrets/
 # Local runs of tools/ci/ scripts write here
 .ci/
+# Test coverage output (tools/slsec)
+.coverage
+coverage.xml
