@@ -1,0 +1,38 @@
+# slsec: SterlingLine's own security checks (Phase 1, Step 9).
+# Exact versions here; uv.lock records every package with its SHA-256 hashes.
+# requirements*.txt are generated from the lock (see README); never edit them.
+[project]
+name = "slsec"
+version = "0.1.0"
+description = "SterlingLine security checks: Terraform plan rules and Azure role assignment review"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "azure-identity==1.27.1",
+    "azure-mgmt-authorization==4.0.0",
+]
+
+[project.scripts]
+slsec = "slsec.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+]
+
+[build-system]
+requires = ["uv_build==0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+
+[tool.coverage.run]
+source = ["slsec"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true

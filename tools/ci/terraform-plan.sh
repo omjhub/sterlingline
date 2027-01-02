@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Plan one environment with its read-only identity, then check the plan against the
-# SterlingLine policies with Conftest. Runs inside AzureCLI@2.
+# SterlingLine policies with Conftest and slsec. Runs inside AzureCLI@2.
 #
 # Usage: tools/ci/terraform-plan.sh <dev|staging|prod|dr>
 # Output variable: hasChanges (true/false), read by the apply stage.
@@ -49,6 +49,20 @@ if [[ "$policy_rc" -ne 0 ]]; then
   grep '^FAIL' "$out/conftest.txt" | while IFS= read -r line; do
     echo "##vso[task.logissue type=error]$env_name: $(sed -E 's/^FAIL - [^ ]+ - [^ ]+ - //' <<<"$line")"
   done
+fi
+
+# SterlingLine's own rules (tools/slsec), a second engine written in Python, on the same plan.
+set +e
+SLSEC_SRC="$here/../slsec/src" slsec iac-check "$out/plan.json" --junit "$out/slsec-junit.xml" | tee "$out/slsec.txt"
+slsec_rc=${PIPESTATUS[0]}
+set -e
+if [[ "$slsec_rc" -ne 0 ]]; then
+  grep -E '^SLS-[0-9]+' "$out/slsec.txt" | while IFS= read -r line; do
+    echo "##vso[task.logissue type=error]$env_name: $line"
+  done
+fi
+
+if [[ "$policy_rc" -ne 0 || "$slsec_rc" -ne 0 ]]; then
   exit 1
 fi
-echo "Conftest: every SterlingLine policy passed for $env_name."
+echo "Conftest and slsec: every SterlingLine rule passed for $env_name."

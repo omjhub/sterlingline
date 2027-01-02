@@ -1,0 +1,60 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.17.3",
+  "resource_changes": [
+    {
+      "address": "module.kyc_bucket.azurerm_storage_account.this",
+      "module_address": "module.kyc_bucket",
+      "mode": "managed",
+      "type": "azurerm_storage_account",
+      "name": "this",
+      "change": {
+        "actions": ["no-op"],
+        "after": {
+          "name": "stslkycdevdf06a3",
+          "location": "uksouth",
+          "allow_nested_items_to_be_public": false,
+          "shared_access_key_enabled": false,
+          "public_network_access": "Disabled",
+          "min_tls_version": "TLS1_2",
+          "tags": {"owner": "omajuwa-okotie", "environment": "dev", "data-class": "kyc-dummy", "project": "sterlingline"}
+        }
+      }
+    },
+    {
+      "address": "module.kyc_bucket.azurerm_storage_container.this",
+      "module_address": "module.kyc_bucket",
+      "mode": "managed",
+      "type": "azurerm_storage_container",
+      "name": "this",
+      "change": {"actions": ["no-op"], "after": {"name": "kyc-documents", "container_access_type": "private"}}
+    },
+    {
+      "address": "module.key_vault.azurerm_key_vault.this",
+      "module_address": "module.key_vault",
+      "mode": "managed",
+      "type": "azurerm_key_vault",
+      "name": "this",
+      "change": {
+        "actions": ["update"],
+        "after": {"name": "kv-sl-dev-df06a3", "tags": {"owner": "omajuwa-okotie", "environment": "dev", "data-class": "internal"}}
+      }
+    },
+    {
+      "address": "module.private_dns.azurerm_private_dns_zone_virtual_network_link.this[\"privatelink.blob.core.windows.net|dev\"]",
+      "module_address": "module.private_dns",
+      "mode": "managed",
+      "type": "azurerm_private_dns_zone_virtual_network_link",
+      "name": "this",
+      "index": "privatelink.blob.core.windows.net|dev",
+      "change": {"actions": ["no-op"], "after": {"name": "link-dev", "tags": {"owner": "omajuwa-okotie", "environment": "dev", "data-class": "internal"}}}
+    },
+    {
+      "address": "data.azurerm_client_config.current",
+      "mode": "data",
+      "type": "azurerm_client_config",
+      "name": "current",
+      "change": {"actions": ["read"], "after": {"tenant_id": "00000000-0000-0000-0000-000000000000"}}
+    }
+  ]
+}

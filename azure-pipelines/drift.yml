@@ -1,6 +1,7 @@
 # sterlingline-drift: SR-18, "no infrastructure exists outside reviewed code".
 # Every night it plans dev with the read-only identity. A difference means someone changed
 # Azure by hand (or something changed it); the run fails and opens an Azure Boards issue.
+# The same run reviews who holds powerful roles in the subscription (slsec azure-rbac).
 # Pipeline definition and permissions: platform/pipelines.tf.
 
 trigger: none
@@ -47,3 +48,34 @@ jobs:
           ARM_OIDC_REQUEST_URL: $(System.OIDCRequestUri)
           # The run's own token, scoped to this project, opens the work item.
           SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+
+  - job: rbac_review
+    displayName: Powerful roles held by people (slsec azure-rbac)
+    steps:
+      - checkout: self
+        fetchDepth: 1
+
+      - bash: tools/ci/install-tools.sh slsec
+        displayName: Install slsec
+
+      - task: AzureCLI@2
+        displayName: slsec azure-rbac
+        inputs:
+          # Reader on the subscription can list role assignments; nothing more is needed.
+          azureSubscription: sc-sterlingline-dev-plan
+          scriptType: bash
+          scriptLocation: inlineScript
+          inlineScript: |
+            set -euo pipefail
+            slsec azure-rbac --subscription "$(ARM_SUBSCRIPTION_ID)" \
+              --exceptions tools/slsec/rbac-exceptions.toml \
+              --junit "$(Common.TestResultsDirectory)/slsec-rbac-junit.xml"
+
+      - task: PublishTestResults@2
+        displayName: Publish role review
+        condition: succeededOrFailed()
+        inputs:
+          testResultsFormat: JUnit
+          testResultsFiles: "$(Common.TestResultsDirectory)/slsec-rbac-junit.xml"
+          testRunTitle: Role assignment review
+          failTaskOnMissingResultsFile: false

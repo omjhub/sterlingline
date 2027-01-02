@@ -1,0 +1,62 @@
+# sterlingline-slsec: tests for SterlingLine's own security tool (tools/slsec).
+# Runs only when the tool changes. The checks themselves run inside sterlingline-infra
+# (iac-check) and sterlingline-drift (azure-rbac). Definition: platform/pipelines.tf.
+
+trigger:
+  branches:
+    include: [main]
+  paths:
+    include: [tools/slsec]
+
+pr:
+  branches:
+    include: [main]
+  paths:
+    include: [tools/slsec]
+  drafts: false
+
+pool:
+  name: sterlingline-lab
+
+jobs:
+  - job: test
+    displayName: slsec tests and coverage
+    steps:
+      - checkout: self
+        fetchDepth: 1
+
+      - bash: |
+          set -euo pipefail
+          python3 -m venv "$(Agent.TempDirectory)/slsec-dev"
+          "$(Agent.TempDirectory)/slsec-dev/bin/pip" install --quiet --disable-pip-version-check --no-cache-dir \
+            --require-hashes --only-binary :all: --no-deps -r tools/slsec/requirements-dev.txt
+        displayName: Install pinned test dependencies
+
+      - bash: |
+          set -euo pipefail
+          cd tools/slsec
+          PYTHONPATH=src "$(Agent.TempDirectory)/slsec-dev/bin/python" -m pytest \
+            --cov --cov-report=term-missing --cov-report=xml:coverage.xml \
+            --junitxml="$(Common.TestResultsDirectory)/slsec-tests-junit.xml"
+        displayName: pytest (coverage must stay at 90% or more)
+
+      - bash: |
+          set -euo pipefail
+          # The tool must pass on a plan shaped like dev's, and fail on incident 2.
+          cd tools/slsec
+          PYTHONPATH=src "$(Agent.TempDirectory)/slsec-dev/bin/python" -m slsec iac-check tests/fixtures/dev-plan.json
+        displayName: Smoke test on the dev-shaped plan
+
+      - task: PublishTestResults@2
+        displayName: Publish test results
+        condition: succeededOrFailed()
+        inputs:
+          testResultsFormat: JUnit
+          testResultsFiles: "$(Common.TestResultsDirectory)/slsec-tests-junit.xml"
+          testRunTitle: slsec
+
+      - task: PublishCodeCoverageResults@2
+        displayName: Publish coverage
+        condition: succeededOrFailed()
+        inputs:
+          summaryFileLocation: tools/slsec/coverage.xml

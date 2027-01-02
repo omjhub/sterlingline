@@ -3,7 +3,7 @@
 # SHA-256 written in this file (reviewed code), never against a checksum fetched at the
 # same time as the file. A tampered or swapped download fails the job.
 #
-# Usage: tools/ci/install-tools.sh terraform tflint conftest opa gitleaks checkov semgrep
+# Usage: tools/ci/install-tools.sh terraform tflint conftest opa gitleaks checkov semgrep slsec
 #
 # Tools are cached per version in the agent's tool directory, so later runs skip the
 # download. In Azure Pipelines each tool's folder is added to PATH for the next steps.
@@ -104,6 +104,31 @@ install_python_tool() {
   add_to_path "$dir/bin"
 }
 
+# install_slsec: SterlingLine's own checks (tools/slsec). Its pinned dependencies go into a
+# cached virtual environment; a small `slsec` command runs the checkout's own source with
+# them, so the code under review is what runs, and nothing is built on the agent.
+install_slsec() {
+  local reqs="$here/../slsec/requirements.txt"
+  local stamp
+  stamp="$(sha256sum "$reqs" | cut -c1-12)"
+  local dir="$root/slsec-$stamp-$arch"
+  if [[ ! -x "$dir/venv/bin/python" ]]; then
+    rm -rf "$dir"
+    python3 -m venv "$dir/venv"
+    "$dir/venv/bin/pip" install --quiet --disable-pip-version-check --no-cache-dir \
+      --require-hashes --only-binary :all: --no-deps -r "$reqs"
+  fi
+  mkdir -p "$dir/shim"
+  cat > "$dir/shim/slsec" <<SHIM
+#!/bin/sh
+# Runs slsec from the current checkout (or \$SLSEC_SRC) with its pinned dependencies.
+src="\${SLSEC_SRC:-\$(git rev-parse --show-toplevel 2>/dev/null)/tools/slsec/src}"
+PYTHONPATH="\$src" exec "$dir/venv/bin/python" -m slsec "\$@"
+SHIM
+  chmod 0755 "$dir/shim/slsec"
+  add_to_path "$dir/shim"
+}
+
 for tool in "$@"; do
   case "$tool" in
     terraform)
@@ -154,6 +179,7 @@ for tool in "$@"; do
       ;;
     checkov) install_python_tool checkov "$here/checkov-requirements.txt" ;;
     semgrep) install_python_tool semgrep "$here/semgrep-requirements.txt" ;;
+    slsec) install_slsec ;;
     *) echo "Unknown tool: $tool" >&2; exit 1 ;;
   esac
 done
