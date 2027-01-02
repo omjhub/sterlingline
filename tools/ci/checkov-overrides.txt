@@ -1,0 +1,5 @@
+# Forced versions for checkov-requirements.txt. Each one fixes a published advisory that
+# the upstream pin still carries; remove a line once upstream moves past it.
+# asteval 1.0.6 (pinned by checkov 3.4.20): sandbox escape and SystemExit from expressions,
+# CVE-2026-55244, fixed in 1.0.9. 1.0.10 is a patch release of the same API.
+asteval==1.0.10

@@ -1,0 +1,5 @@
+# Forced versions for semgrep-requirements.txt. Each one fixes a published advisory that
+# the upstream pin still carries; remove a line once upstream moves past it.
+# mcp 1.29.0 (pinned by semgrep 1.190.0): five advisories incl. CVE-2026-59951, fixed in
+# 1.30.0, a minor release. SterlingLine never runs `semgrep mcp`, but the fix is free.
+mcp==1.30.0

@@ -87,7 +87,9 @@ install_binary() {
 }
 
 # install_python_tool NAME REQUIREMENTS_FILE: its own virtual environment, hashes required,
-# wheels only (nothing is compiled on the agent).
+# wheels only (nothing is compiled on the agent), and --no-deps: the locked file already
+# lists every package, including versions forced past an upstream pin to fix an advisory
+# (tools/ci/*-overrides.txt), so pip must not re-resolve them.
 install_python_tool() {
   local name="$1" reqs="$2"
   local stamp
@@ -97,7 +99,7 @@ install_python_tool() {
     rm -rf "$dir"
     python3 -m venv "$dir"
     "$dir/bin/pip" install --quiet --disable-pip-version-check --no-cache-dir \
-      --require-hashes --only-binary :all: -r "$reqs"
+      --require-hashes --only-binary :all: --no-deps -r "$reqs"
   fi
   add_to_path "$dir/bin"
 }
