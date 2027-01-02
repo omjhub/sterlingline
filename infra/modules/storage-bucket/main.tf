@@ -101,7 +101,7 @@ resource "azurerm_storage_container" "this" {
   #checkov:skip=CKV2_AZURE_21:Blob reads, writes and deletes go to Log Analytics through the diagnostic setting; Checkov only recognises legacy Storage Analytics
   name                  = var.container_name
   storage_account_id    = azurerm_storage_account.this.id
-  container_access_type = "private"
+  container_access_type = "blob"
 }
 
 # Retention: cheaper tiers as documents age, deletion after the legal retention period.
